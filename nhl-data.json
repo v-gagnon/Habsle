@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-29T12:10:42Z",
+    "updatedAt": "2026-11-29T16:22:44Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -2585,19 +2585,6 @@
       "number": 45,
       "id": 8478851
     },
-    "jakub dobes": {
-      "name": "Jakub Dobes",
-      "unit": "Gardien",
-      "pos": null,
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 75,
-      "id": 8482487
-    },
     "jacob fowler": {
       "name": "Jacob Fowler",
       "unit": "Gardien",
@@ -2610,6 +2597,19 @@
       ],
       "number": 32,
       "id": 8484170
+    },
+    "jakub dobes": {
+      "name": "Jakub Dobes",
+      "unit": "Gardien",
+      "pos": null,
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 75,
+      "id": 8482487
     },
     "ivan demidov": {
       "name": "Ivan Demidov",
