@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-30T20:22:16Z",
+    "updatedAt": "2026-12-01T21:30:46Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -718,7 +718,7 @@
           "default": "Danault"
         },
         "positionCode": "C",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 3,
         "assists": 6,
         "points": 9,
@@ -728,11 +728,11 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 39,
-        "shootingPctg": 0.076923,
-        "avgTimeOnIcePerGame": 1024.7407,
-        "avgShiftsPerGame": 21.0741,
-        "faceoffWinPctg": 0.569482
+        "shots": 40,
+        "shootingPctg": 0.075,
+        "avgTimeOnIcePerGame": 1021.2143,
+        "avgShiftsPerGame": 21.0357,
+        "faceoffWinPctg": 0.567639
       },
       {
         "playerId": 8476875,
@@ -796,21 +796,21 @@
           "default": "Larkin"
         },
         "positionCode": "C",
-        "gamesPlayed": 3,
+        "gamesPlayed": 4,
         "goals": 0,
         "assists": 2,
         "points": 2,
-        "plusMinus": -4,
+        "plusMinus": -5,
         "penaltyMinutes": 0,
         "powerPlayGoals": 0,
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 9,
+        "shots": 11,
         "shootingPctg": 0.0,
-        "avgTimeOnIcePerGame": 1086.0,
-        "avgShiftsPerGame": 21.0,
-        "faceoffWinPctg": 0.526316
+        "avgTimeOnIcePerGame": 1090.75,
+        "avgShiftsPerGame": 21.25,
+        "faceoffWinPctg": 0.521127
       },
       {
         "playerId": 8478133,
@@ -822,7 +822,7 @@
           "default": "Evans"
         },
         "positionCode": "C",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 4,
         "assists": 7,
         "points": 11,
@@ -832,11 +832,11 @@
         "shorthandedGoals": 1,
         "gameWinningGoals": 3,
         "overtimeGoals": 0,
-        "shots": 23,
-        "shootingPctg": 0.173913,
-        "avgTimeOnIcePerGame": 953.7037,
-        "avgShiftsPerGame": 19.2963,
-        "faceoffWinPctg": 0.554318
+        "shots": 26,
+        "shootingPctg": 0.153846,
+        "avgTimeOnIcePerGame": 954.5,
+        "avgShiftsPerGame": 19.3214,
+        "faceoffWinPctg": 0.557377
       },
       {
         "playerId": 8478851,
@@ -848,7 +848,7 @@
           "default": "Carrier"
         },
         "positionCode": "D",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 1,
         "assists": 7,
         "points": 8,
@@ -858,10 +858,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 1,
         "overtimeGoals": 0,
-        "shots": 17,
-        "shootingPctg": 0.058824,
-        "avgTimeOnIcePerGame": 1236.7037,
-        "avgShiftsPerGame": 24.9259,
+        "shots": 18,
+        "shootingPctg": 0.055556,
+        "avgTimeOnIcePerGame": 1238.1429,
+        "avgShiftsPerGame": 24.9286,
         "faceoffWinPctg": 0.0
       },
       {
@@ -874,7 +874,7 @@
           "default": "Suzuki"
         },
         "positionCode": "C",
-        "gamesPlayed": 21,
+        "gamesPlayed": 22,
         "goals": 10,
         "assists": 11,
         "points": 21,
@@ -884,11 +884,11 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 55,
-        "shootingPctg": 0.181818,
-        "avgTimeOnIcePerGame": 1230.4286,
-        "avgShiftsPerGame": 21.8571,
-        "faceoffWinPctg": 0.537396
+        "shots": 58,
+        "shootingPctg": 0.172414,
+        "avgTimeOnIcePerGame": 1230.8182,
+        "avgShiftsPerGame": 22.0455,
+        "faceoffWinPctg": 0.533693
       },
       {
         "playerId": 8480074,
@@ -900,7 +900,7 @@
           "default": "Texier"
         },
         "positionCode": "L",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 2,
         "assists": 4,
         "points": 6,
@@ -910,10 +910,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 52,
-        "shootingPctg": 0.038462,
-        "avgTimeOnIcePerGame": 838.2963,
-        "avgShiftsPerGame": 17.2963,
+        "shots": 54,
+        "shootingPctg": 0.037037,
+        "avgTimeOnIcePerGame": 839.25,
+        "avgShiftsPerGame": 17.2857,
         "faceoffWinPctg": 0.0
       },
       {
@@ -926,20 +926,20 @@
           "default": "Dobson"
         },
         "positionCode": "D",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 0,
         "assists": 9,
         "points": 9,
-        "plusMinus": -6,
+        "plusMinus": -7,
         "penaltyMinutes": 18,
         "powerPlayGoals": 0,
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 52,
+        "shots": 56,
         "shootingPctg": 0.0,
-        "avgTimeOnIcePerGame": 1269.8889,
-        "avgShiftsPerGame": 25.7407,
+        "avgTimeOnIcePerGame": 1272.2143,
+        "avgShiftsPerGame": 25.8214,
         "faceoffWinPctg": 0.0
       },
       {
@@ -978,7 +978,7 @@
           "default": "Caufield"
         },
         "positionCode": "R",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 12,
         "assists": 9,
         "points": 21,
@@ -988,10 +988,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 3,
         "overtimeGoals": 2,
-        "shots": 83,
-        "shootingPctg": 0.144578,
-        "avgTimeOnIcePerGame": 1106.6296,
-        "avgShiftsPerGame": 20.9259,
+        "shots": 84,
+        "shootingPctg": 0.142857,
+        "avgTimeOnIcePerGame": 1111.2143,
+        "avgShiftsPerGame": 20.9286,
         "faceoffWinPctg": 0.714286
       },
       {
@@ -1030,21 +1030,21 @@
           "default": "Newhook"
         },
         "positionCode": "C",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 7,
         "assists": 6,
         "points": 13,
         "plusMinus": -4,
-        "penaltyMinutes": 14,
+        "penaltyMinutes": 16,
         "powerPlayGoals": 0,
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 32,
-        "shootingPctg": 0.21875,
-        "avgTimeOnIcePerGame": 989.963,
-        "avgShiftsPerGame": 20.5926,
-        "faceoffWinPctg": 0.506073
+        "shots": 33,
+        "shootingPctg": 0.212121,
+        "avgTimeOnIcePerGame": 991.0,
+        "avgShiftsPerGame": 20.7143,
+        "faceoffWinPctg": 0.5
       },
       {
         "playerId": 8482087,
@@ -1134,7 +1134,7 @@
           "default": "Kapanen"
         },
         "positionCode": "C",
-        "gamesPlayed": 20,
+        "gamesPlayed": 21,
         "goals": 2,
         "assists": 2,
         "points": 4,
@@ -1146,9 +1146,9 @@
         "overtimeGoals": 0,
         "shots": 23,
         "shootingPctg": 0.086957,
-        "avgTimeOnIcePerGame": 671.5,
-        "avgShiftsPerGame": 15.25,
-        "faceoffWinPctg": 0.466019
+        "avgTimeOnIcePerGame": 670.0952,
+        "avgShiftsPerGame": 15.2381,
+        "faceoffWinPctg": 0.466667
       },
       {
         "playerId": 8482964,
@@ -1160,7 +1160,7 @@
           "default": "Xhekaj"
         },
         "positionCode": "D",
-        "gamesPlayed": 26,
+        "gamesPlayed": 27,
         "goals": 1,
         "assists": 4,
         "points": 5,
@@ -1170,10 +1170,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 24,
-        "shootingPctg": 0.041667,
-        "avgTimeOnIcePerGame": 764.2692,
-        "avgShiftsPerGame": 15.9615,
+        "shots": 25,
+        "shootingPctg": 0.04,
+        "avgTimeOnIcePerGame": 781.5556,
+        "avgShiftsPerGame": 16.2222,
         "faceoffWinPctg": 0.0
       },
       {
@@ -1186,7 +1186,7 @@
           "default": "Beck"
         },
         "positionCode": "C",
-        "gamesPlayed": 13,
+        "gamesPlayed": 14,
         "goals": 2,
         "assists": 2,
         "points": 4,
@@ -1196,10 +1196,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 11,
-        "shootingPctg": 0.181818,
-        "avgTimeOnIcePerGame": 533.4615,
-        "avgShiftsPerGame": 11.8462,
+        "shots": 14,
+        "shootingPctg": 0.142857,
+        "avgTimeOnIcePerGame": 532.5714,
+        "avgShiftsPerGame": 11.8571,
         "faceoffWinPctg": 0.5
       },
       {
@@ -1212,7 +1212,7 @@
           "default": "Hutson"
         },
         "positionCode": "D",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 5,
         "assists": 19,
         "points": 24,
@@ -1222,10 +1222,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 1,
         "overtimeGoals": 1,
-        "shots": 56,
-        "shootingPctg": 0.089286,
-        "avgTimeOnIcePerGame": 1520.5556,
-        "avgShiftsPerGame": 25.6667,
+        "shots": 60,
+        "shootingPctg": 0.083333,
+        "avgTimeOnIcePerGame": 1526.7857,
+        "avgShiftsPerGame": 25.8214,
         "faceoffWinPctg": 0.0
       },
       {
@@ -1238,7 +1238,7 @@
           "default": "Slafkovský"
         },
         "positionCode": "L",
-        "gamesPlayed": 27,
+        "gamesPlayed": 28,
         "goals": 3,
         "assists": 12,
         "points": 15,
@@ -1250,9 +1250,9 @@
         "overtimeGoals": 0,
         "shots": 61,
         "shootingPctg": 0.04918,
-        "avgTimeOnIcePerGame": 1100.5556,
-        "avgShiftsPerGame": 19.8889,
-        "faceoffWinPctg": 0.333333
+        "avgTimeOnIcePerGame": 1101.5,
+        "avgShiftsPerGame": 19.9286,
+        "faceoffWinPctg": 0.304348
       },
       {
         "playerId": 8483686,
@@ -1264,7 +1264,7 @@
           "default": "Engstrom"
         },
         "positionCode": "D",
-        "gamesPlayed": 19,
+        "gamesPlayed": 20,
         "goals": 1,
         "assists": 1,
         "points": 2,
@@ -1276,8 +1276,8 @@
         "overtimeGoals": 0,
         "shots": 16,
         "shootingPctg": 0.0625,
-        "avgTimeOnIcePerGame": 743.7368,
-        "avgShiftsPerGame": 17.1053,
+        "avgTimeOnIcePerGame": 750.0,
+        "avgShiftsPerGame": 17.15,
         "faceoffWinPctg": 0.0
       },
       {
@@ -1290,7 +1290,7 @@
           "default": "Reinbacher"
         },
         "positionCode": "D",
-        "gamesPlayed": 3,
+        "gamesPlayed": 4,
         "goals": 0,
         "assists": 0,
         "points": 0,
@@ -1300,10 +1300,10 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 5,
+        "shots": 6,
         "shootingPctg": 0.0,
-        "avgTimeOnIcePerGame": 765.0,
-        "avgShiftsPerGame": 18.3333,
+        "avgTimeOnIcePerGame": 801.0,
+        "avgShiftsPerGame": 18.5,
         "faceoffWinPctg": 0.0
       },
       {
@@ -1316,7 +1316,7 @@
           "default": "Xhekaj"
         },
         "positionCode": "L",
-        "gamesPlayed": 13,
+        "gamesPlayed": 14,
         "goals": 1,
         "assists": 2,
         "points": 3,
@@ -1326,11 +1326,11 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 15,
-        "shootingPctg": 0.066667,
-        "avgTimeOnIcePerGame": 470.0769,
-        "avgShiftsPerGame": 10.4615,
-        "faceoffWinPctg": 0.4
+        "shots": 16,
+        "shootingPctg": 0.0625,
+        "avgTimeOnIcePerGame": 472.9286,
+        "avgShiftsPerGame": 10.5714,
+        "faceoffWinPctg": 0.416667
       },
       {
         "playerId": 8484984,
@@ -1342,20 +1342,20 @@
           "default": "Demidov"
         },
         "positionCode": "R",
-        "gamesPlayed": 2,
+        "gamesPlayed": 3,
         "goals": 1,
         "assists": 1,
         "points": 2,
-        "plusMinus": 0,
+        "plusMinus": -1,
         "penaltyMinutes": 2,
         "powerPlayGoals": 0,
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 4,
-        "shootingPctg": 0.25,
-        "avgTimeOnIcePerGame": 937.0,
-        "avgShiftsPerGame": 19.5,
+        "shots": 8,
+        "shootingPctg": 0.125,
+        "avgTimeOnIcePerGame": 989.6667,
+        "avgShiftsPerGame": 21.3333,
         "faceoffWinPctg": 0.0
       }
     ],
@@ -1395,22 +1395,22 @@
         "lastName": {
           "default": "Fowler"
         },
-        "gamesPlayed": 16,
-        "gamesStarted": 16,
+        "gamesPlayed": 17,
+        "gamesStarted": 17,
         "wins": 10,
         "losses": 4,
-        "overtimeLosses": 2,
-        "goalsAgainstAverage": 2.542723,
-        "savePercentage": 0.911447,
-        "shotsAgainst": 463,
-        "saves": 422,
-        "goalsAgainst": 41,
+        "overtimeLosses": 3,
+        "goalsAgainstAverage": 2.443439,
+        "savePercentage": 0.913223,
+        "shotsAgainst": 484,
+        "saves": 442,
+        "goalsAgainst": 42,
         "shutouts": 2,
         "goals": 0,
         "assists": 0,
         "points": 0,
         "penaltyMinutes": 2,
-        "timeOnIce": 58048
+        "timeOnIce": 61880
       }
     ]
   },
@@ -1438,7 +1438,7 @@
       "avgToi": "17:03",
       "faceoffWinningPctg": 0.5333,
       "gameWinningGoals": 20,
-      "gamesPlayed": 813,
+      "gamesPlayed": 814,
       "goals": 134,
       "otGoals": 2,
       "pim": 349,
@@ -1446,10 +1446,10 @@
       "points": 420,
       "powerPlayGoals": 10,
       "powerPlayPoints": 46,
-      "shootingPctg": 0.096,
+      "shootingPctg": 0.0959,
       "shorthandedGoals": 2,
       "shorthandedPoints": 15,
-      "shots": 1395
+      "shots": 1396
     },
     "8476875": {
       "assists": 225,
@@ -1490,9 +1490,9 @@
     "8478133": {
       "assists": 107,
       "avgToi": "14:58",
-      "faceoffWinningPctg": 0.525,
+      "faceoffWinningPctg": 0.5253,
       "gameWinningGoals": 11,
-      "gamesPlayed": 445,
+      "gamesPlayed": 446,
       "goals": 56,
       "otGoals": 1,
       "pim": 145,
@@ -1500,10 +1500,10 @@
       "points": 163,
       "powerPlayGoals": 1,
       "powerPlayPoints": 1,
-      "shootingPctg": 0.1104,
+      "shootingPctg": 0.10980000000000001,
       "shorthandedGoals": 8,
       "shorthandedPoints": 15,
-      "shots": 507
+      "shots": 510
     },
     "8478470": {
       "assists": 4,
@@ -1526,7 +1526,7 @@
       "avgToi": "19:37",
       "faceoffWinningPctg": 0.0,
       "gameWinningGoals": 4,
-      "gamesPlayed": 396,
+      "gamesPlayed": 397,
       "goals": 21,
       "otGoals": 1,
       "pim": 219,
@@ -1534,17 +1534,17 @@
       "points": 117,
       "powerPlayGoals": 1,
       "powerPlayPoints": 5,
-      "shootingPctg": 0.051,
+      "shootingPctg": 0.0509,
       "shorthandedGoals": 1,
       "shorthandedPoints": 3,
-      "shots": 411
+      "shots": 412
     },
     "8480018": {
       "assists": 320,
       "avgToi": "19:53",
-      "faceoffWinningPctg": 0.49520000000000003,
+      "faceoffWinningPctg": 0.4951,
       "gameWinningGoals": 20,
-      "gamesPlayed": 558,
+      "gamesPlayed": 559,
       "goals": 177,
       "otGoals": 7,
       "pim": 169,
@@ -1552,17 +1552,17 @@
       "points": 497,
       "powerPlayGoals": 55,
       "powerPlayPoints": 169,
-      "shootingPctg": 0.14859999999999998,
+      "shootingPctg": 0.1482,
       "shorthandedGoals": 8,
       "shorthandedPoints": 11,
-      "shots": 1191
+      "shots": 1194
     },
     "8480074": {
       "assists": 67,
       "avgToi": "14:18",
       "faceoffWinningPctg": 0.34950000000000003,
       "gameWinningGoals": 4,
-      "gamesPlayed": 310,
+      "gamesPlayed": 311,
       "goals": 50,
       "otGoals": 1,
       "pim": 134,
@@ -1570,27 +1570,27 @@
       "points": 117,
       "powerPlayGoals": 1,
       "powerPlayPoints": 7,
-      "shootingPctg": 0.1054,
+      "shootingPctg": 0.105,
       "shorthandedGoals": 3,
       "shorthandedPoints": 4,
-      "shots": 474
+      "shots": 476
     },
     "8480865": {
       "assists": 224,
       "avgToi": "21:09",
       "gameWinningGoals": 12,
-      "gamesPlayed": 495,
+      "gamesPlayed": 496,
       "goals": 62,
       "otGoals": 2,
       "pim": 170,
-      "plusMinus": -4,
+      "plusMinus": -5,
       "points": 286,
       "powerPlayGoals": 12,
       "powerPlayPoints": 91,
-      "shootingPctg": 0.057300000000000004,
+      "shootingPctg": 0.057,
       "shorthandedGoals": 0,
       "shorthandedPoints": 3,
-      "shots": 1082
+      "shots": 1086
     },
     "8481523": {
       "assists": 91,
@@ -1612,10 +1612,10 @@
     },
     "8481540": {
       "assists": 147,
-      "avgToi": "18:03",
+      "avgToi": "18:04",
       "faceoffWinningPctg": 0.4393,
       "gameWinningGoals": 38,
-      "gamesPlayed": 395,
+      "gamesPlayed": 396,
       "goals": 181,
       "otGoals": 15,
       "pim": 68,
@@ -1623,45 +1623,45 @@
       "points": 328,
       "powerPlayGoals": 44,
       "powerPlayPoints": 94,
-      "shootingPctg": 0.1424,
+      "shootingPctg": 0.1422,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 1271
+      "shots": 1272
     },
     "8481593": {
       "assists": 31,
-      "avgToi": "15:07",
+      "avgToi": "15:08",
       "gameWinningGoals": 1,
-      "gamesPlayed": 196,
+      "gamesPlayed": 197,
       "goals": 11,
       "otGoals": 0,
       "pim": 174,
-      "plusMinus": 9,
+      "plusMinus": 8,
       "points": 42,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.08199999999999999,
+      "shootingPctg": 0.0814,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 134
+      "shots": 135
     },
     "8481618": {
       "assists": 87,
       "avgToi": "14:50",
-      "faceoffWinningPctg": 0.4326,
+      "faceoffWinningPctg": 0.4322,
       "gameWinningGoals": 15,
-      "gamesPlayed": 365,
+      "gamesPlayed": 366,
       "goals": 77,
       "otGoals": 1,
-      "pim": 102,
+      "pim": 104,
       "plusMinus": -11,
       "points": 164,
       "powerPlayGoals": 9,
       "powerPlayPoints": 25,
-      "shootingPctg": 0.1444,
+      "shootingPctg": 0.1441,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 533
+      "shots": 534
     },
     "8482087": {
       "assists": 55,
@@ -1734,10 +1734,10 @@
     },
     "8482775": {
       "assists": 19,
-      "avgToi": "13:23",
-      "faceoffWinningPctg": 0.4548,
+      "avgToi": "13:22",
+      "faceoffWinningPctg": 0.4549,
       "gameWinningGoals": 2,
-      "gamesPlayed": 120,
+      "gamesPlayed": 121,
       "goals": 24,
       "otGoals": 0,
       "pim": 32,
@@ -1752,9 +1752,9 @@
     },
     "8482964": {
       "assists": 27,
-      "avgToi": "13:58",
+      "avgToi": "14:00",
       "gameWinningGoals": 0,
-      "gamesPlayed": 256,
+      "gamesPlayed": 257,
       "goals": 11,
       "otGoals": 0,
       "pim": 468,
@@ -1762,17 +1762,17 @@
       "points": 38,
       "powerPlayGoals": 2,
       "powerPlayPoints": 3,
-      "shootingPctg": 0.0408,
+      "shootingPctg": 0.0407,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 269
+      "shots": 270
     },
     "8483424": {
       "assists": 3,
-      "avgToi": "9:21",
+      "avgToi": "9:20",
       "faceoffWinningPctg": 0.5581,
       "gameWinningGoals": 0,
-      "gamesPlayed": 41,
+      "gamesPlayed": 42,
       "goals": 3,
       "otGoals": 0,
       "pim": 15,
@@ -1780,16 +1780,16 @@
       "points": 6,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.09369999999999999,
+      "shootingPctg": 0.0857,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 32
+      "shots": 35
     },
     "8483457": {
       "assists": 147,
-      "avgToi": "23:32",
+      "avgToi": "23:34",
       "gameWinningGoals": 4,
-      "gamesPlayed": 193,
+      "gamesPlayed": 194,
       "goals": 23,
       "otGoals": 2,
       "pim": 84,
@@ -1797,17 +1797,17 @@
       "points": 170,
       "powerPlayGoals": 4,
       "powerPlayPoints": 52,
-      "shootingPctg": 0.0839,
+      "shootingPctg": 0.0827,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 274
+      "shots": 278
     },
     "8483515": {
       "assists": 124,
       "avgToi": "17:16",
-      "faceoffWinningPctg": 0.35869999999999996,
+      "faceoffWinningPctg": 0.3533,
       "gameWinningGoals": 7,
-      "gamesPlayed": 309,
+      "gamesPlayed": 310,
       "goals": 75,
       "otGoals": 0,
       "pim": 203,
@@ -1822,9 +1822,9 @@
     },
     "8483686": {
       "assists": 2,
-      "avgToi": "12:41",
+      "avgToi": "12:44",
       "gameWinningGoals": 0,
-      "gamesPlayed": 34,
+      "gamesPlayed": 35,
       "goals": 1,
       "otGoals": 0,
       "pim": 12,
@@ -1839,25 +1839,25 @@
     },
     "8484170": {
       "assists": 0,
-      "gamesPlayed": 33,
-      "gamesStarted": 33,
+      "gamesPlayed": 34,
+      "gamesStarted": 34,
       "goals": 0,
-      "goalsAgainst": 82,
-      "goalsAgainstAvg": 2.48715,
+      "goalsAgainst": 83,
+      "goalsAgainstAvg": 2.438744,
       "losses": 10,
-      "otLosses": 4,
+      "otLosses": 5,
       "pim": 2,
-      "savePctg": 0.909989,
-      "shotsAgainst": 911,
+      "savePctg": 0.910944,
+      "shotsAgainst": 932,
       "shutouts": 3,
-      "timeOnIce": "1978:10",
+      "timeOnIce": "2042:02",
       "wins": 19
     },
     "8484220": {
       "assists": 1,
-      "avgToi": "12:54",
+      "avgToi": "13:17",
       "gameWinningGoals": 0,
-      "gamesPlayed": 5,
+      "gamesPlayed": 6,
       "goals": 0,
       "otGoals": 0,
       "pim": 0,
@@ -1868,14 +1868,14 @@
       "shootingPctg": 0.0,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 8
+      "shots": 9
     },
     "8484403": {
       "assists": 3,
-      "avgToi": "8:19",
-      "faceoffWinningPctg": 0.4,
+      "avgToi": "8:20",
+      "faceoffWinningPctg": 0.41659999999999997,
       "gameWinningGoals": 0,
-      "gamesPlayed": 18,
+      "gamesPlayed": 19,
       "goals": 1,
       "otGoals": 0,
       "pim": 51,
@@ -1883,67 +1883,67 @@
       "points": 4,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.0526,
+      "shootingPctg": 0.05,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 19
+      "shots": 20
     },
     "8484984": {
       "assists": 45,
-      "avgToi": "15:28",
+      "avgToi": "15:29",
       "faceoffWinningPctg": 0.0,
       "gameWinningGoals": 4,
-      "gamesPlayed": 86,
+      "gamesPlayed": 87,
       "goals": 21,
       "otGoals": 0,
       "pim": 36,
-      "plusMinus": 4,
+      "plusMinus": 3,
       "points": 66,
       "powerPlayGoals": 7,
       "powerPlayPoints": 20,
-      "shootingPctg": 0.15439999999999998,
+      "shootingPctg": 0.15,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 136
+      "shots": 140
     },
     "8477946": {
       "assists": 373,
       "avgToi": "19:33",
       "faceoffWinningPctg": 0.5275,
       "gameWinningGoals": 40,
-      "gamesPlayed": 821,
+      "gamesPlayed": 822,
       "goals": 278,
       "otGoals": 13,
       "pim": 503,
-      "plusMinus": -101,
+      "plusMinus": -102,
       "points": 651,
       "powerPlayGoals": 86,
       "powerPlayPoints": 179,
       "shootingPctg": 0.1131,
       "shorthandedGoals": 9,
       "shorthandedPoints": 12,
-      "shots": 2456
+      "shots": 2458
     }
   },
   "realtime": {
     "season": {
       "8476479": {
-        "hits": 22,
+        "hits": 23,
         "blockedShots": 14,
-        "takeaways": 3,
+        "takeaways": 4,
         "giveaways": 19
       },
       "8480074": {
-        "hits": 29,
-        "blockedShots": 12,
+        "hits": 30,
+        "blockedShots": 13,
         "takeaways": 7,
-        "giveaways": 15
+        "giveaways": 16
       },
       "8482775": {
-        "hits": 8,
+        "hits": 9,
         "blockedShots": 7,
         "takeaways": 3,
-        "giveaways": 8
+        "giveaways": 9
       },
       "8476981": {
         "hits": 42,
@@ -1952,26 +1952,26 @@
         "giveaways": 11
       },
       "8483515": {
-        "hits": 28,
-        "blockedShots": 26,
+        "hits": 30,
+        "blockedShots": 28,
         "takeaways": 3,
         "giveaways": 36
       },
       "8484984": {
         "hits": 3,
-        "blockedShots": 0,
+        "blockedShots": 1,
         "takeaways": 0,
         "giveaways": 1
       },
       "8483686": {
-        "hits": 4,
+        "hits": 5,
         "blockedShots": 8,
         "takeaways": 2,
-        "giveaways": 18
+        "giveaways": 21
       },
       "8478851": {
-        "hits": 25,
-        "blockedShots": 50,
+        "hits": 27,
+        "blockedShots": 51,
         "takeaways": 7,
         "giveaways": 21
       },
@@ -1988,13 +1988,13 @@
         "giveaways": 16
       },
       "8481593": {
-        "hits": 61,
-        "blockedShots": 29,
+        "hits": 66,
+        "blockedShots": 30,
         "takeaways": 6,
-        "giveaways": 23
+        "giveaways": 24
       },
       "8484403": {
-        "hits": 42,
+        "hits": 47,
         "blockedShots": 5,
         "takeaways": 0,
         "giveaways": 7
@@ -2006,8 +2006,8 @@
         "giveaways": 2
       },
       "8477946": {
-        "hits": 7,
-        "blockedShots": 9,
+        "hits": 10,
+        "blockedShots": 10,
         "takeaways": 4,
         "giveaways": 24
       },
@@ -2019,9 +2019,9 @@
       },
       "8480018": {
         "hits": 29,
-        "blockedShots": 12,
-        "takeaways": 8,
-        "giveaways": 26
+        "blockedShots": 14,
+        "takeaways": 9,
+        "giveaways": 27
       },
       "8482737": {
         "hits": 39,
@@ -2030,25 +2030,25 @@
         "giveaways": 28
       },
       "8484220": {
-        "hits": 6,
+        "hits": 7,
         "blockedShots": 1,
         "takeaways": 0,
         "giveaways": 4
       },
       "8483424": {
-        "hits": 27,
+        "hits": 29,
         "blockedShots": 9,
         "takeaways": 3,
         "giveaways": 6
       },
       "8478133": {
-        "hits": 18,
+        "hits": 21,
         "blockedShots": 14,
         "takeaways": 15,
-        "giveaways": 25
+        "giveaways": 26
       },
       "8481618": {
-        "hits": 25,
+        "hits": 28,
         "blockedShots": 22,
         "takeaways": 2,
         "giveaways": 16
@@ -2056,7 +2056,7 @@
       "8483457": {
         "hits": 9,
         "blockedShots": 46,
-        "takeaways": 13,
+        "takeaways": 14,
         "giveaways": 47
       },
       "8481523": {
@@ -2073,29 +2073,29 @@
       },
       "8480865": {
         "hits": 30,
-        "blockedShots": 37,
+        "blockedShots": 39,
         "takeaways": 9,
         "giveaways": 35
       },
       "8482964": {
-        "hits": 63,
+        "hits": 70,
         "blockedShots": 18,
-        "takeaways": 2,
-        "giveaways": 14
+        "takeaways": 3,
+        "giveaways": 15
       }
     },
     "career": {
       "8481618": {
-        "hits": 301,
+        "hits": 304,
         "blockedShots": 165,
         "takeaways": 88,
         "giveaways": 130
       },
       "8478133": {
-        "hits": 527,
+        "hits": 530,
         "blockedShots": 298,
         "takeaways": 147,
-        "giveaways": 246
+        "giveaways": 247
       },
       "8476981": {
         "hits": 1549,
@@ -2110,7 +2110,7 @@
         "giveaways": 193
       },
       "8484220": {
-        "hits": 7,
+        "hits": 8,
         "blockedShots": 3,
         "takeaways": 0,
         "giveaways": 6
@@ -2122,22 +2122,34 @@
         "giveaways": 29
       },
       "8483686": {
-        "hits": 11,
+        "hits": 12,
         "blockedShots": 16,
         "takeaways": 4,
-        "giveaways": 25
+        "giveaways": 28
       },
       "8478851": {
-        "hits": 372,
-        "blockedShots": 734,
+        "hits": 374,
+        "blockedShots": 735,
         "takeaways": 124,
         "giveaways": 217
       },
       "8483424": {
-        "hits": 74,
+        "hits": 76,
         "blockedShots": 26,
         "takeaways": 6,
         "giveaways": 27
+      },
+      "8482775": {
+        "hits": 42,
+        "blockedShots": 83,
+        "takeaways": 18,
+        "giveaways": 55
+      },
+      "8483457": {
+        "hits": 81,
+        "blockedShots": 306,
+        "takeaways": 116,
+        "giveaways": 253
       },
       "8476875": {
         "hits": 606,
@@ -2145,27 +2157,15 @@
         "takeaways": 448,
         "giveaways": 777
       },
-      "8483457": {
-        "hits": 81,
-        "blockedShots": 306,
-        "takeaways": 115,
-        "giveaways": 253
-      },
-      "8482775": {
-        "hits": 41,
-        "blockedShots": 83,
-        "takeaways": 18,
-        "giveaways": 54
-      },
       "8484984": {
         "hits": 33,
-        "blockedShots": 26,
+        "blockedShots": 27,
         "takeaways": 22,
         "giveaways": 74
       },
       "8480865": {
         "hits": 436,
-        "blockedShots": 879,
+        "blockedShots": 881,
         "takeaways": 200,
         "giveaways": 478
       },
@@ -2176,16 +2176,16 @@
         "giveaways": 557
       },
       "8477946": {
-        "hits": 642,
-        "blockedShots": 353,
+        "hits": 645,
+        "blockedShots": 354,
         "takeaways": 484,
         "giveaways": 708
       },
       "8480018": {
         "hits": 496,
-        "blockedShots": 381,
-        "takeaways": 262,
-        "giveaways": 448
+        "blockedShots": 383,
+        "takeaways": 263,
+        "giveaways": 449
       },
       "8482737": {
         "hits": 329,
@@ -2194,7 +2194,7 @@
         "giveaways": 163
       },
       "8484403": {
-        "hits": 51,
+        "hits": 56,
         "blockedShots": 9,
         "takeaways": 0,
         "giveaways": 11
@@ -2206,28 +2206,28 @@
         "giveaways": 230
       },
       "8483515": {
-        "hits": 532,
-        "blockedShots": 261,
+        "hits": 534,
+        "blockedShots": 263,
         "takeaways": 81,
         "giveaways": 244
       },
       "8480074": {
-        "hits": 255,
-        "blockedShots": 113,
+        "hits": 256,
+        "blockedShots": 114,
         "takeaways": 95,
-        "giveaways": 99
+        "giveaways": 100
       },
       "8482964": {
-        "hits": 705,
+        "hits": 712,
         "blockedShots": 219,
-        "takeaways": 38,
-        "giveaways": 174
+        "takeaways": 39,
+        "giveaways": 175
       },
       "8481593": {
-        "hits": 421,
-        "blockedShots": 168,
+        "hits": 426,
+        "blockedShots": 169,
         "takeaways": 64,
-        "giveaways": 160
+        "giveaways": 161
       },
       "8481523": {
         "hits": 327,
@@ -2236,9 +2236,9 @@
         "giveaways": 139
       },
       "8476479": {
-        "hits": 876,
+        "hits": 877,
         "blockedShots": 554,
-        "takeaways": 313,
+        "takeaways": 314,
         "giveaways": 453
       }
     }
@@ -2254,7 +2254,7 @@
     },
     "8478133": {
       "skatingSpeedKmh": 35.8,
-      "shotSpeedKmh": 127.2
+      "shotSpeedKmh": 131.8
     },
     "8475184": {
       "skatingSpeedKmh": 35.4,
@@ -2270,14 +2270,14 @@
     },
     "8480018": {
       "skatingSpeedKmh": 35.5,
-      "shotSpeedKmh": 134.8
+      "shotSpeedKmh": 135.1
     },
     "8480074": {
       "skatingSpeedKmh": 35.2,
       "shotSpeedKmh": 146.2
     },
     "8480865": {
-      "skatingSpeedKmh": 35.3,
+      "skatingSpeedKmh": 35.8,
       "shotSpeedKmh": 147.0
     },
     "8481540": {
@@ -2326,7 +2326,7 @@
     },
     "8484220": {
       "skatingSpeedKmh": 33.9,
-      "shotSpeedKmh": 124.9
+      "shotSpeedKmh": 132.9
     },
     "8483686": {
       "skatingSpeedKmh": 34.8,
@@ -2338,7 +2338,7 @@
     },
     "8484403": {
       "skatingSpeedKmh": 34.6,
-      "shotSpeedKmh": 131.7
+      "shotSpeedKmh": 139.3
     },
     "8484984": {
       "skatingSpeedKmh": 32.9,
@@ -2385,7 +2385,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "SN 1"
       ],
       "id": 8484984
     },
@@ -2424,7 +2424,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 2"
       ],
       "number": 20,
       "id": 8483515
