@@ -1466,7 +1466,29 @@ customizeCluesBtn.addEventListener("click", openCustomConfigPanel);
 endCustomizeCluesBtn.addEventListener("click", openCustomConfigPanel);
 
 // --- BOUTONS D'ACTION EN PARTIE ---
-document.getElementById("header-home-trigger").addEventListener("click", () => switchView("menu"));
+const headerHomeTrigger = document.getElementById("header-home-trigger");
+let adminTapCount = 0;
+let adminTapResetTimer = null;
+
+headerHomeTrigger.addEventListener("click", () => {
+  adminTapCount++;
+  clearTimeout(adminTapResetTimer);
+
+  if (adminTapCount >= 5) {
+    adminTapCount = 0;
+    openServiceStatusModal();
+    return;
+  }
+
+  adminTapResetTimer = setTimeout(() => {
+    adminTapCount = 0;
+  }, 1500);
+
+  if (currentView !== "menu") {
+    switchView("menu");
+  }
+});
+
 newGameBtn.addEventListener("click", restartCurrentGameSameType);
 playAgainBtn.addEventListener("click", restartCurrentGameSameType);
 backToMenuBtn.addEventListener("click", () => switchView("menu"));

@@ -45,6 +45,9 @@ body {
   align-items: center;
   gap: 1rem;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .logo-badge {
