@@ -797,7 +797,7 @@ function renderBoardHeader(columns, extendedClose = false) {
     const def = CLUE_DEFINITIONS[colKey];
     const intervalText = formatClueInterval(def, { extendedClose });
     const div = document.createElement("div");
-    div.className = `header-col-cell ${def.isStat ? "stat-col-header" : ""}`;
+    div.className = "header-col-cell";
     div.innerHTML = `
       <span>${def.label}</span>
       ${intervalText ? `<span class="header-interval">${intervalText}</span>` : ""}
@@ -854,7 +854,7 @@ function renderActiveGameSession() {
   const isCustom = activeGameMode === "custom";
   const isChallenge = isChallengeMode(activeGameMode);
   const imageMode = isImageSession(session);
-  const expertMode = isExpertSession(session);
+  const extendedClose = hasExtendedClose(session);
   const isSurvival = activeGameMode === "survival";
 
   // Titres et bannières
@@ -905,14 +905,14 @@ function renderActiveGameSession() {
   setChallengeEndScreenVisibility(false);
   boardHeaderEl.classList.toggle("hidden", imageMode);
   if (legendExtendedCloseEl) {
-    legendExtendedCloseEl.classList.toggle("hidden", !expertMode);
+    legendExtendedCloseEl.classList.toggle("hidden", !extendedClose);
   }
 
   if (imageMode) {
     boardHeaderEl.parentElement.style.setProperty("--board-min-width", "100%");
     updateImageStageDOM(session);
   } else {
-    renderBoardHeader(session.columns, expertMode);
+    renderBoardHeader(session.columns, extendedClose);
   }
 
   attemptCountEl.textContent = `${session.guesses.length} / ${getMaxAttempts(session)}`;
@@ -926,7 +926,7 @@ function renderActiveGameSession() {
     if (imageMode) {
       appendImageGuessRowDOM(player, session.secretPlayer, index + 1);
     } else {
-      appendGuessRowDOM(player, session.secretPlayer, session.columns, false, session.hideArrows, expertMode);
+      appendGuessRowDOM(player, session.secretPlayer, session.columns, false, session.hideArrows, extendedClose);
     }
   });
 
@@ -1035,7 +1035,7 @@ function submitGuess(player) {
       session.columns,
       true,
       session.hideArrows,
-      isExpertSession(session)
+      hasExtendedClose(session)
     );
   }
 

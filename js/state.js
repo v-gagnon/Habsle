@@ -311,6 +311,23 @@ function isExpertSession(session) {
   return Boolean(session && session.variant === "expert");
 }
 
+function hasExtendedClose(session) {
+  if (!session) return false;
+  if (isExpertSession(session)) return true;
+
+  if (
+    session === sessions.survival &&
+    (session.variant === "classic" || session.variant === "remix")
+  ) {
+    const finalTierAttempts = getSurvivalMaxAttempts(session.variant, Infinity);
+    const currentAttempts =
+      session.maxAttempts || getSurvivalMaxAttempts(session.variant, session.roundNumber || 1);
+    return currentAttempts <= finalTierAttempts;
+  }
+
+  return false;
+}
+
 function getTodayKey() {
   const now = new Date();
   const y = now.getFullYear();
