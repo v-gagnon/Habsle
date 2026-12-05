@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-05T16:27:35Z",
+    "updatedAt": "2026-12-05T20:36:24Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1956,17 +1956,17 @@
         "takeaways": 2,
         "giveaways": 9
       },
-      "8482087": {
-        "hits": 48,
-        "blockedShots": 37,
-        "takeaways": 13,
-        "giveaways": 16
-      },
       "8481593": {
         "hits": 66,
         "blockedShots": 31,
         "takeaways": 6,
         "giveaways": 25
+      },
+      "8482087": {
+        "hits": 48,
+        "blockedShots": 37,
+        "takeaways": 13,
+        "giveaways": 16
       },
       "8484403": {
         "hits": 49,
@@ -1991,12 +1991,6 @@
         "blockedShots": 3,
         "takeaways": 9,
         "giveaways": 23
-      },
-      "8480018": {
-        "hits": 29,
-        "blockedShots": 15,
-        "takeaways": 9,
-        "giveaways": 29
       },
       "8482737": {
         "hits": 39,
@@ -2028,6 +2022,12 @@
         "takeaways": 4,
         "giveaways": 16
       },
+      "8480018": {
+        "hits": 29,
+        "blockedShots": 15,
+        "takeaways": 9,
+        "giveaways": 29
+      },
       "8483457": {
         "hits": 10,
         "blockedShots": 46,
@@ -2040,12 +2040,6 @@
         "takeaways": 4,
         "giveaways": 16
       },
-      "8476875": {
-        "hits": 5,
-        "blockedShots": 16,
-        "takeaways": 3,
-        "giveaways": 14
-      },
       "8480865": {
         "hits": 31,
         "blockedShots": 40,
@@ -2057,6 +2051,12 @@
         "blockedShots": 18,
         "takeaways": 3,
         "giveaways": 15
+      },
+      "8476875": {
+        "hits": 5,
+        "blockedShots": 16,
+        "takeaways": 3,
+        "giveaways": 14
       }
     },
     "career": {
@@ -2120,17 +2120,17 @@
         "takeaways": 448,
         "giveaways": 777
       },
-      "8483457": {
-        "hits": 82,
-        "blockedShots": 306,
-        "takeaways": 116,
-        "giveaways": 254
-      },
       "8482775": {
         "hits": 43,
         "blockedShots": 84,
         "takeaways": 18,
         "giveaways": 55
+      },
+      "8483457": {
+        "hits": 82,
+        "blockedShots": 306,
+        "takeaways": 116,
+        "giveaways": 254
       },
       "8484984": {
         "hits": 33,
@@ -2325,19 +2325,18 @@
     }
   },
   "lines": {
-    "alex newhook": {
-      "name": "Alex Newhook",
+    "cole caufield": {
+      "name": "Cole Caufield",
       "unit": "Trio 1",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
-        "IN 2"
+        "SN 1"
       ],
-      "number": 15,
-      "id": 8481618
+      "number": 13,
+      "id": 8481540
     },
     "nick suzuki": {
       "name": "Nick Suzuki",
@@ -2352,30 +2351,32 @@
       "number": 14,
       "id": 8480018
     },
-    "ivan demidov": {
-      "name": "Ivan Demidov",
+    "juraj slafkovsky": {
+      "name": "Juraj Slafkovsky",
       "unit": "Trio 1",
       "pos": "AD",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 2"
       ],
-      "id": 8484984
+      "number": 20,
+      "id": 8483515
     },
-    "cole caufield": {
-      "name": "Cole Caufield",
+    "alex newhook": {
+      "name": "Alex Newhook",
       "unit": "Trio 2",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 2",
+        "IN 2"
       ],
-      "number": 13,
-      "id": 8481540
+      "number": 15,
+      "id": 8481618
     },
     "dylan larkin": {
       "name": "Dylan Larkin",
@@ -2391,18 +2392,17 @@
       "number": 89,
       "id": 8477946
     },
-    "juraj slafkovsky": {
-      "name": "Juraj Slafkovsky",
+    "ivan demidov": {
+      "name": "Ivan Demidov",
       "unit": "Trio 2",
       "pos": "AD",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "SN 1"
       ],
-      "number": 20,
-      "id": 8483515
+      "id": 8484984
     },
     "jake evans": {
       "name": "Jake Evans",
@@ -2443,8 +2443,8 @@
       "number": 17,
       "id": 8476981
     },
-    "florian xhekaj": {
-      "name": "Florian Xhekaj",
+    "owen beck": {
+      "name": "Owen Beck",
       "unit": "Trio 4",
       "pos": "AG",
       "injured": false,
@@ -2453,8 +2453,7 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 63,
-      "id": 8484403
+      "id": 8483424
     },
     "oliver kapanen": {
       "name": "Oliver Kapanen",
