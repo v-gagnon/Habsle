@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T16:05:19Z",
+    "updatedAt": "2026-12-05T12:14:25Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1944,6 +1944,30 @@
         "takeaways": 2,
         "giveaways": 21
       },
+      "8478851": {
+        "hits": 29,
+        "blockedShots": 51,
+        "takeaways": 8,
+        "giveaways": 21
+      },
+      "8475184": {
+        "hits": 21,
+        "blockedShots": 8,
+        "takeaways": 2,
+        "giveaways": 9
+      },
+      "8482087": {
+        "hits": 48,
+        "blockedShots": 37,
+        "takeaways": 13,
+        "giveaways": 16
+      },
+      "8481593": {
+        "hits": 66,
+        "blockedShots": 31,
+        "takeaways": 6,
+        "giveaways": 25
+      },
       "8484403": {
         "hits": 49,
         "blockedShots": 5,
@@ -1961,6 +1985,18 @@
         "blockedShots": 11,
         "takeaways": 4,
         "giveaways": 25
+      },
+      "8481540": {
+        "hits": 23,
+        "blockedShots": 3,
+        "takeaways": 9,
+        "giveaways": 23
+      },
+      "8480018": {
+        "hits": 29,
+        "blockedShots": 15,
+        "takeaways": 9,
+        "giveaways": 29
       },
       "8482737": {
         "hits": 39,
@@ -1992,36 +2028,6 @@
         "takeaways": 4,
         "giveaways": 16
       },
-      "8480018": {
-        "hits": 29,
-        "blockedShots": 15,
-        "takeaways": 9,
-        "giveaways": 29
-      },
-      "8478851": {
-        "hits": 29,
-        "blockedShots": 51,
-        "takeaways": 8,
-        "giveaways": 21
-      },
-      "8475184": {
-        "hits": 21,
-        "blockedShots": 8,
-        "takeaways": 2,
-        "giveaways": 9
-      },
-      "8481593": {
-        "hits": 66,
-        "blockedShots": 31,
-        "takeaways": 6,
-        "giveaways": 25
-      },
-      "8482087": {
-        "hits": 48,
-        "blockedShots": 37,
-        "takeaways": 13,
-        "giveaways": 16
-      },
       "8483457": {
         "hits": 10,
         "blockedShots": 46,
@@ -2034,6 +2040,12 @@
         "takeaways": 4,
         "giveaways": 16
       },
+      "8476875": {
+        "hits": 5,
+        "blockedShots": 16,
+        "takeaways": 3,
+        "giveaways": 14
+      },
       "8480865": {
         "hits": 31,
         "blockedShots": 40,
@@ -2045,18 +2057,6 @@
         "blockedShots": 18,
         "takeaways": 3,
         "giveaways": 15
-      },
-      "8476875": {
-        "hits": 5,
-        "blockedShots": 16,
-        "takeaways": 3,
-        "giveaways": 14
-      },
-      "8481540": {
-        "hits": 23,
-        "blockedShots": 3,
-        "takeaways": 9,
-        "giveaways": 23
       }
     },
     "career": {
