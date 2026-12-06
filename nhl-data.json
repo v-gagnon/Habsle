@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-06T12:12:02Z",
+    "updatedAt": "2026-12-06T16:27:35Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 23,
-        "detail": "Opérationnel (20 alignés, 3 blessés, 0 laissés de côté)"
+        "count": 24,
+        "detail": "Opérationnel (20 alignés, 4 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": true,
@@ -2386,8 +2386,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1",
-        "IN 2"
+        "SN 1"
       ],
       "number": 89,
       "id": 8477946
@@ -2438,7 +2437,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "IN 2"
       ],
       "number": 17,
       "id": 8476981
@@ -2501,7 +2500,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "IN 2"
       ],
       "number": 64,
       "id": 8484220
@@ -2527,8 +2526,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
-        "IN 2"
+        "SN 2"
       ],
       "number": 8,
       "id": 8480865
@@ -2597,6 +2595,19 @@
       ],
       "number": 8,
       "id": 8476875
+    },
+    "chris kreider": {
+      "name": "Chris Kreider",
+      "unit": "Hors alignement",
+      "pos": null,
+      "injured": true,
+      "scratched": false,
+      "outStatus": "Blessé",
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 22,
+      "id": 8475184
     },
     "kaiden guhle": {
       "name": "Kaiden Guhle",
