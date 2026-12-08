@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T20:52:19Z",
+    "updatedAt": "2026-12-08T14:40:15Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1683,8 +1683,8 @@
       "losses": 20,
       "otLosses": 9,
       "pim": 6,
-      "savePctg": 0.897036,
-      "shotsAgainst": 1923,
+      "savePctg": 0.896982,
+      "shotsAgainst": 1922,
       "shutouts": 1,
       "timeOnIce": "4109:08",
       "wins": 40
@@ -2114,12 +2114,6 @@
         "takeaways": 6,
         "giveaways": 28
       },
-      "8476875": {
-        "hits": 606,
-        "blockedShots": 1162,
-        "takeaways": 448,
-        "giveaways": 777
-      },
       "8483457": {
         "hits": 83,
         "blockedShots": 309,
@@ -2131,6 +2125,12 @@
         "blockedShots": 84,
         "takeaways": 18,
         "giveaways": 55
+      },
+      "8476875": {
+        "hits": 606,
+        "blockedShots": 1162,
+        "takeaways": 448,
+        "giveaways": 777
       },
       "8484984": {
         "hits": 37,
