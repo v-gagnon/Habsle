@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-08T14:40:15Z",
+    "updatedAt": "2026-12-08T19:37:17Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 25,
-        "detail": "Opérationnel (20 alignés, 5 blessés, 0 laissés de côté)"
+        "count": 23,
+        "detail": "Opérationnel (20 alignés, 3 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": true,
@@ -2114,6 +2114,12 @@
         "takeaways": 6,
         "giveaways": 28
       },
+      "8476875": {
+        "hits": 606,
+        "blockedShots": 1162,
+        "takeaways": 448,
+        "giveaways": 777
+      },
       "8483457": {
         "hits": 83,
         "blockedShots": 309,
@@ -2125,12 +2131,6 @@
         "blockedShots": 84,
         "takeaways": 18,
         "giveaways": 55
-      },
-      "8476875": {
-        "hits": 606,
-        "blockedShots": 1162,
-        "takeaways": 448,
-        "giveaways": 777
       },
       "8484984": {
         "hits": 37,
@@ -2359,7 +2359,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 2"
       ],
       "number": 20,
       "id": 8483515
@@ -2391,18 +2391,17 @@
       "number": 89,
       "id": 8477946
     },
-    "alexandre texier": {
-      "name": "Alexandre Texier",
+    "ivan demidov": {
+      "name": "Ivan Demidov",
       "unit": "Trio 2",
       "pos": "AD",
-      "injured": false,
+      "injured": true,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "SN 1"
       ],
-      "number": 85,
-      "id": 8480074
+      "id": 8484984
     },
     "jake evans": {
       "name": "Jake Evans",
@@ -2444,8 +2443,8 @@
       "number": 17,
       "id": 8476981
     },
-    "florian xhekaj": {
-      "name": "Florian Xhekaj",
+    "owen beck": {
+      "name": "Owen Beck",
       "unit": "Trio 4",
       "pos": "AG",
       "injured": false,
@@ -2454,8 +2453,7 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 63,
-      "id": 8484403
+      "id": 8483424
     },
     "oliver kapanen": {
       "name": "Oliver Kapanen",
@@ -2465,21 +2463,22 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "Aucune"
       ],
       "id": 8482775
     },
-    "owen beck": {
-      "name": "Owen Beck",
+    "alexandre texier": {
+      "name": "Alexandre Texier",
       "unit": "Trio 4",
       "pos": "AD",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "SN 2"
       ],
-      "id": 8483424
+      "number": 85,
+      "id": 8480074
     },
     "lane hutson": {
       "name": "Lane Hutson",
@@ -2507,18 +2506,18 @@
       "number": 64,
       "id": 8484220
     },
-    "adam engstrom": {
-      "name": "Adam Engstrom",
+    "kaiden guhle": {
+      "name": "Kaiden Guhle",
       "unit": "Paire 2",
       "pos": "D",
-      "injured": false,
+      "injured": true,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 2"
+        "IN 1"
       ],
-      "number": 42,
-      "id": 8483686
+      "number": 21,
+      "id": 8482087
     },
     "noah dobson": {
       "name": "Noah Dobson",
@@ -2541,7 +2540,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "IN 2"
       ],
       "number": 72,
       "id": 8482964
@@ -2611,19 +2610,6 @@
       "number": 22,
       "id": 8475184
     },
-    "kaiden guhle": {
-      "name": "Kaiden Guhle",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 21,
-      "id": 8482087
-    },
     "zack bolduc": {
       "name": "Zack Bolduc",
       "unit": "Hors alignement",
@@ -2636,18 +2622,6 @@
       ],
       "number": 76,
       "id": 8482737
-    },
-    "ivan demidov": {
-      "name": "Ivan Demidov",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "id": 8484984
     }
   }
 }
