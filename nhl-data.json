@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-09T16:59:38Z",
+    "updatedAt": "2026-12-09T22:34:31Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1932,24 +1932,6 @@
         "takeaways": 3,
         "giveaways": 38
       },
-      "8484984": {
-        "hits": 7,
-        "blockedShots": 1,
-        "takeaways": 0,
-        "giveaways": 4
-      },
-      "8483686": {
-        "hits": 7,
-        "blockedShots": 11,
-        "takeaways": 3,
-        "giveaways": 24
-      },
-      "8478851": {
-        "hits": 34,
-        "blockedShots": 56,
-        "takeaways": 9,
-        "giveaways": 21
-      },
       "8475184": {
         "hits": 21,
         "blockedShots": 8,
@@ -1968,6 +1950,12 @@
         "takeaways": 6,
         "giveaways": 27
       },
+      "8478851": {
+        "hits": 34,
+        "blockedShots": 56,
+        "takeaways": 9,
+        "giveaways": 21
+      },
       "8484403": {
         "hits": 58,
         "blockedShots": 5,
@@ -1979,6 +1967,18 @@
         "blockedShots": 1,
         "takeaways": 0,
         "giveaways": 2
+      },
+      "8484984": {
+        "hits": 7,
+        "blockedShots": 1,
+        "takeaways": 0,
+        "giveaways": 4
+      },
+      "8483686": {
+        "hits": 7,
+        "blockedShots": 11,
+        "takeaways": 3,
+        "giveaways": 24
       },
       "8477946": {
         "hits": 11,
