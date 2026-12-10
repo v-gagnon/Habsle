@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-09T22:34:31Z",
+    "updatedAt": "2026-12-10T18:33:15Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1569,14 +1569,14 @@
     },
     "8481523": {
       "assists": 91,
-      "avgToi": "16:01",
-      "faceoffWinningPctg": 0.3664,
+      "avgToi": "16:00",
+      "faceoffWinningPctg": 0.36700000000000005,
       "gameWinningGoals": 6,
-      "gamesPlayed": 334,
+      "gamesPlayed": 335,
       "goals": 53,
       "otGoals": 1,
       "pim": 197,
-      "plusMinus": -55,
+      "plusMinus": -57,
       "points": 144,
       "powerPlayGoals": 11,
       "powerPlayPoints": 37,
@@ -1932,6 +1932,24 @@
         "takeaways": 3,
         "giveaways": 38
       },
+      "8484984": {
+        "hits": 7,
+        "blockedShots": 1,
+        "takeaways": 0,
+        "giveaways": 4
+      },
+      "8483686": {
+        "hits": 7,
+        "blockedShots": 11,
+        "takeaways": 3,
+        "giveaways": 24
+      },
+      "8478851": {
+        "hits": 34,
+        "blockedShots": 56,
+        "takeaways": 9,
+        "giveaways": 21
+      },
       "8475184": {
         "hits": 21,
         "blockedShots": 8,
@@ -1950,12 +1968,6 @@
         "takeaways": 6,
         "giveaways": 27
       },
-      "8478851": {
-        "hits": 34,
-        "blockedShots": 56,
-        "takeaways": 9,
-        "giveaways": 21
-      },
       "8484403": {
         "hits": 58,
         "blockedShots": 5,
@@ -1967,18 +1979,6 @@
         "blockedShots": 1,
         "takeaways": 0,
         "giveaways": 2
-      },
-      "8484984": {
-        "hits": 7,
-        "blockedShots": 1,
-        "takeaways": 0,
-        "giveaways": 4
-      },
-      "8483686": {
-        "hits": 7,
-        "blockedShots": 11,
-        "takeaways": 3,
-        "giveaways": 24
       },
       "8477946": {
         "hits": 11,
@@ -2114,12 +2114,6 @@
         "takeaways": 6,
         "giveaways": 28
       },
-      "8476875": {
-        "hits": 606,
-        "blockedShots": 1162,
-        "takeaways": 448,
-        "giveaways": 777
-      },
       "8483457": {
         "hits": 83,
         "blockedShots": 310,
@@ -2131,6 +2125,12 @@
         "blockedShots": 84,
         "takeaways": 18,
         "giveaways": 55
+      },
+      "8476875": {
+        "hits": 606,
+        "blockedShots": 1162,
+        "takeaways": 448,
+        "giveaways": 777
       },
       "8484984": {
         "hits": 37,
@@ -2493,35 +2493,9 @@
       "number": 48,
       "id": 8483457
     },
-    "david reinbacher": {
-      "name": "David Reinbacher",
-      "unit": "Paire 1",
-      "pos": "D",
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 64,
-      "id": 8484220
-    },
-    "kaiden guhle": {
-      "name": "Kaiden Guhle",
-      "unit": "Paire 2",
-      "pos": "D",
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "IN 1"
-      ],
-      "number": 21,
-      "id": 8482087
-    },
     "noah dobson": {
       "name": "Noah Dobson",
-      "unit": "Paire 2",
+      "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
@@ -2533,6 +2507,32 @@
       "number": 8,
       "id": 8480865
     },
+    "mike matheson": {
+      "name": "Mike Matheson",
+      "unit": "Paire 2",
+      "pos": "D",
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "IN 1"
+      ],
+      "number": 8,
+      "id": 8476875
+    },
+    "kaiden guhle": {
+      "name": "Kaiden Guhle",
+      "unit": "Paire 2",
+      "pos": "D",
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "IN 2"
+      ],
+      "number": 21,
+      "id": 8482087
+    },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
       "unit": "Paire 3",
@@ -2541,7 +2541,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 2"
+        "Aucune"
       ],
       "number": 72,
       "id": 8482964
@@ -2585,19 +2585,6 @@
       "number": 75,
       "id": 8482487
     },
-    "mike matheson": {
-      "name": "Mike Matheson",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 8,
-      "id": 8476875
-    },
     "chris kreider": {
       "name": "Chris Kreider",
       "unit": "Hors alignement",
@@ -2635,6 +2622,19 @@
         "Aucune"
       ],
       "id": 8484984
+    },
+    "david reinbacher": {
+      "name": "David Reinbacher",
+      "unit": "Hors alignement",
+      "pos": null,
+      "injured": true,
+      "scratched": false,
+      "outStatus": "Blessé",
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 64,
+      "id": 8484220
     }
   }
 }
