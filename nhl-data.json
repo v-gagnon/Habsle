@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-12T00:38:03Z",
+    "updatedAt": "2026-12-12T18:13:20Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 24,
-        "detail": "Opérationnel (20 alignés, 4 blessés, 0 laissés de côté)"
+        "count": 22,
+        "detail": "Opérationnel (20 alignés, 2 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": true,
@@ -1570,9 +1570,9 @@
     "8481523": {
       "assists": 91,
       "avgToi": "16:00",
-      "faceoffWinningPctg": 0.36700000000000005,
+      "faceoffWinningPctg": 0.3675,
       "gameWinningGoals": 6,
-      "gamesPlayed": 335,
+      "gamesPlayed": 336,
       "goals": 53,
       "otGoals": 1,
       "pim": 197,
@@ -1580,10 +1580,10 @@
       "points": 144,
       "powerPlayGoals": 11,
       "powerPlayPoints": 37,
-      "shootingPctg": 0.10490000000000001,
+      "shootingPctg": 0.1047,
       "shorthandedGoals": 0,
       "shorthandedPoints": 3,
-      "shots": 505
+      "shots": 506
     },
     "8481540": {
       "assists": 148,
@@ -2035,7 +2035,7 @@
         "giveaways": 53
       },
       "8481523": {
-        "hits": 33,
+        "hits": 34,
         "blockedShots": 18,
         "takeaways": 4,
         "giveaways": 17
@@ -2060,95 +2060,11 @@
       }
     },
     "career": {
-      "8483515": {
-        "hits": 548,
-        "blockedShots": 268,
-        "takeaways": 81,
-        "giveaways": 247
-      },
-      "8483686": {
-        "hits": 14,
-        "blockedShots": 19,
-        "takeaways": 5,
-        "giveaways": 31
-      },
-      "8480865": {
-        "hits": 440,
-        "blockedShots": 890,
-        "takeaways": 200,
-        "giveaways": 483
-      },
-      "8477946": {
-        "hits": 646,
-        "blockedShots": 355,
-        "takeaways": 487,
-        "giveaways": 711
-      },
-      "8482087": {
-        "hits": 441,
-        "blockedShots": 482,
-        "takeaways": 96,
-        "giveaways": 195
-      },
-      "8482737": {
-        "hits": 329,
-        "blockedShots": 100,
-        "takeaways": 53,
-        "giveaways": 163
-      },
-      "8481523": {
-        "hits": 331,
-        "blockedShots": 201,
-        "takeaways": 151,
-        "giveaways": 141
-      },
       "8481618": {
         "hits": 312,
         "blockedShots": 170,
         "takeaways": 91,
         "giveaways": 133
-      },
-      "8484403": {
-        "hits": 72,
-        "blockedShots": 10,
-        "takeaways": 0,
-        "giveaways": 13
-      },
-      "8480018": {
-        "hits": 503,
-        "blockedShots": 386,
-        "takeaways": 264,
-        "giveaways": 456
-      },
-      "8475184": {
-        "hits": 1683,
-        "blockedShots": 391,
-        "takeaways": 285,
-        "giveaways": 557
-      },
-      "8483457": {
-        "hits": 83,
-        "blockedShots": 311,
-        "takeaways": 119,
-        "giveaways": 259
-      },
-      "8478851": {
-        "hits": 383,
-        "blockedShots": 742,
-        "takeaways": 126,
-        "giveaways": 218
-      },
-      "8476479": {
-        "hits": 880,
-        "blockedShots": 558,
-        "takeaways": 317,
-        "giveaways": 458
-      },
-      "8480074": {
-        "hits": 263,
-        "blockedShots": 115,
-        "takeaways": 95,
-        "giveaways": 103
       },
       "8478133": {
         "hits": 541,
@@ -2162,47 +2078,11 @@
         "takeaways": 257,
         "giveaways": 249
       },
-      "8476875": {
-        "hits": 607,
-        "blockedShots": 1166,
-        "takeaways": 449,
-        "giveaways": 780
-      },
-      "8483424": {
-        "hits": 85,
-        "blockedShots": 27,
-        "takeaways": 7,
-        "giveaways": 30
-      },
-      "8482964": {
-        "hits": 739,
-        "blockedShots": 223,
-        "takeaways": 42,
-        "giveaways": 177
-      },
-      "8484984": {
-        "hits": 37,
-        "blockedShots": 27,
-        "takeaways": 22,
-        "giveaways": 77
-      },
-      "8482775": {
-        "hits": 46,
-        "blockedShots": 84,
-        "takeaways": 18,
-        "giveaways": 56
-      },
-      "8481540": {
-        "hits": 234,
-        "blockedShots": 96,
-        "takeaways": 141,
-        "giveaways": 234
-      },
-      "8482132": {
-        "hits": 73,
-        "blockedShots": 30,
-        "takeaways": 8,
-        "giveaways": 29
+      "8482087": {
+        "hits": 441,
+        "blockedShots": 482,
+        "takeaways": 96,
+        "giveaways": 195
       },
       "8484220": {
         "hits": 14,
@@ -2210,11 +2090,131 @@
         "takeaways": 0,
         "giveaways": 8
       },
+      "8482132": {
+        "hits": 73,
+        "blockedShots": 30,
+        "takeaways": 8,
+        "giveaways": 29
+      },
+      "8483686": {
+        "hits": 14,
+        "blockedShots": 19,
+        "takeaways": 5,
+        "giveaways": 31
+      },
+      "8478851": {
+        "hits": 383,
+        "blockedShots": 742,
+        "takeaways": 126,
+        "giveaways": 218
+      },
+      "8483424": {
+        "hits": 85,
+        "blockedShots": 27,
+        "takeaways": 7,
+        "giveaways": 30
+      },
+      "8476875": {
+        "hits": 607,
+        "blockedShots": 1166,
+        "takeaways": 449,
+        "giveaways": 780
+      },
+      "8483457": {
+        "hits": 83,
+        "blockedShots": 311,
+        "takeaways": 119,
+        "giveaways": 259
+      },
+      "8482775": {
+        "hits": 46,
+        "blockedShots": 84,
+        "takeaways": 18,
+        "giveaways": 56
+      },
+      "8484984": {
+        "hits": 37,
+        "blockedShots": 27,
+        "takeaways": 22,
+        "giveaways": 77
+      },
+      "8480865": {
+        "hits": 440,
+        "blockedShots": 890,
+        "takeaways": 200,
+        "giveaways": 483
+      },
+      "8475184": {
+        "hits": 1683,
+        "blockedShots": 391,
+        "takeaways": 285,
+        "giveaways": 557
+      },
+      "8477946": {
+        "hits": 646,
+        "blockedShots": 355,
+        "takeaways": 487,
+        "giveaways": 711
+      },
+      "8480018": {
+        "hits": 503,
+        "blockedShots": 386,
+        "takeaways": 264,
+        "giveaways": 456
+      },
+      "8482737": {
+        "hits": 329,
+        "blockedShots": 100,
+        "takeaways": 53,
+        "giveaways": 163
+      },
+      "8484403": {
+        "hits": 72,
+        "blockedShots": 10,
+        "takeaways": 0,
+        "giveaways": 13
+      },
+      "8481540": {
+        "hits": 234,
+        "blockedShots": 96,
+        "takeaways": 141,
+        "giveaways": 234
+      },
+      "8483515": {
+        "hits": 548,
+        "blockedShots": 268,
+        "takeaways": 81,
+        "giveaways": 247
+      },
+      "8480074": {
+        "hits": 263,
+        "blockedShots": 115,
+        "takeaways": 95,
+        "giveaways": 103
+      },
+      "8482964": {
+        "hits": 739,
+        "blockedShots": 223,
+        "takeaways": 42,
+        "giveaways": 177
+      },
       "8481593": {
         "hits": 440,
         "blockedShots": 170,
         "takeaways": 64,
         "giveaways": 167
+      },
+      "8481523": {
+        "hits": 332,
+        "blockedShots": 201,
+        "takeaways": 151,
+        "giveaways": 141
+      },
+      "8476479": {
+        "hits": 880,
+        "blockedShots": 558,
+        "takeaways": 317,
+        "giveaways": 458
       }
     }
   },
@@ -2391,8 +2391,8 @@
       "number": 89,
       "id": 8477946
     },
-    "alexandre texier": {
-      "name": "Alexandre Texier",
+    "oliver kapanen": {
+      "name": "Oliver Kapanen",
       "unit": "Trio 2",
       "pos": "AD",
       "injured": false,
@@ -2401,24 +2401,22 @@
       "specialTeams": [
         "SN 2"
       ],
-      "number": 85,
-      "id": 8480074
+      "id": 8482775
     },
-    "jake evans": {
-      "name": "Jake Evans",
+    "owen beck": {
+      "name": "Owen Beck",
       "unit": "Trio 3",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "Aucune"
       ],
-      "number": 71,
-      "id": 8478133
+      "id": 8483424
     },
-    "phillip danault": {
-      "name": "Phillip Danault",
+    "jake evans": {
+      "name": "Jake Evans",
       "unit": "Trio 3",
       "pos": "C",
       "injured": false,
@@ -2427,8 +2425,8 @@
       "specialTeams": [
         "IN 1"
       ],
-      "number": 24,
-      "id": 8476479
+      "number": 71,
+      "id": 8478133
     },
     "josh anderson": {
       "name": "Josh Anderson",
@@ -2443,33 +2441,34 @@
       "number": 17,
       "id": 8476981
     },
-    "florian xhekaj": {
-      "name": "Florian Xhekaj",
+    "zack bolduc": {
+      "name": "Zack Bolduc",
       "unit": "Trio 4",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "SN 2"
       ],
-      "number": 63,
-      "id": 8484403
+      "number": 76,
+      "id": 8482737
     },
-    "oliver kapanen": {
-      "name": "Oliver Kapanen",
+    "phillip danault": {
+      "name": "Phillip Danault",
       "unit": "Trio 4",
       "pos": "C",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "IN 1"
       ],
-      "id": 8482775
+      "number": 24,
+      "id": 8476479
     },
-    "owen beck": {
-      "name": "Owen Beck",
+    "alexandre texier": {
+      "name": "Alexandre Texier",
       "unit": "Trio 4",
       "pos": "AD",
       "injured": false,
@@ -2478,7 +2477,8 @@
       "specialTeams": [
         "SN 2"
       ],
-      "id": 8483424
+      "number": 85,
+      "id": 8480074
     },
     "lane hutson": {
       "name": "Lane Hutson",
@@ -2493,19 +2493,18 @@
       "number": 48,
       "id": 8483457
     },
-    "noah dobson": {
-      "name": "Noah Dobson",
+    "david reinbacher": {
+      "name": "David Reinbacher",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
         "IN 2"
       ],
-      "number": 8,
-      "id": 8480865
+      "number": 64,
+      "id": 8484220
     },
     "mike matheson": {
       "name": "Mike Matheson",
@@ -2520,18 +2519,19 @@
       "number": 8,
       "id": 8476875
     },
-    "kaiden guhle": {
-      "name": "Kaiden Guhle",
+    "noah dobson": {
+      "name": "Noah Dobson",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
+        "SN 2",
         "IN 2"
       ],
-      "number": 21,
-      "id": 8482087
+      "number": 8,
+      "id": 8480865
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2598,19 +2598,6 @@
       "number": 22,
       "id": 8475184
     },
-    "zack bolduc": {
-      "name": "Zack Bolduc",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 76,
-      "id": 8482737
-    },
     "ivan demidov": {
       "name": "Ivan Demidov",
       "unit": "Hors alignement",
@@ -2622,19 +2609,6 @@
         "Aucune"
       ],
       "id": 8484984
-    },
-    "david reinbacher": {
-      "name": "David Reinbacher",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 64,
-      "id": 8484220
     }
   }
 }
