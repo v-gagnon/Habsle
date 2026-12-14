@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-13T22:56:47Z",
+    "updatedAt": "2026-12-14T19:38:22Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -833,8 +833,8 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 1,
         "overtimeGoals": 0,
-        "shots": 23,
-        "shootingPctg": 0.043478,
+        "shots": 24,
+        "shootingPctg": 0.041667,
         "avgTimeOnIcePerGame": 1211.7059,
         "avgShiftsPerGame": 24.5882,
         "faceoffWinPctg": 0.0
@@ -1956,17 +1956,17 @@
         "takeaways": 2,
         "giveaways": 9
       },
-      "8482087": {
-        "hits": 51,
-        "blockedShots": 40,
-        "takeaways": 13,
-        "giveaways": 18
-      },
       "8481593": {
         "hits": 82,
         "blockedShots": 31,
         "takeaways": 6,
         "giveaways": 32
+      },
+      "8482087": {
+        "hits": 51,
+        "blockedShots": 40,
+        "takeaways": 13,
+        "giveaways": 18
       },
       "8484403": {
         "hits": 63,
@@ -1991,12 +1991,6 @@
         "blockedShots": 3,
         "takeaways": 9,
         "giveaways": 27
-      },
-      "8480018": {
-        "hits": 36,
-        "blockedShots": 18,
-        "takeaways": 10,
-        "giveaways": 34
       },
       "8482737": {
         "hits": 41,
@@ -2028,6 +2022,12 @@
         "takeaways": 5,
         "giveaways": 19
       },
+      "8480018": {
+        "hits": 36,
+        "blockedShots": 18,
+        "takeaways": 10,
+        "giveaways": 34
+      },
       "8483457": {
         "hits": 11,
         "blockedShots": 52,
@@ -2037,12 +2037,6 @@
       "8481523": {
         "hits": 36,
         "blockedShots": 20,
-        "takeaways": 4,
-        "giveaways": 18
-      },
-      "8476875": {
-        "hits": 6,
-        "blockedShots": 23,
         "takeaways": 4,
         "giveaways": 18
       },
@@ -2057,6 +2051,12 @@
         "blockedShots": 24,
         "takeaways": 6,
         "giveaways": 17
+      },
+      "8476875": {
+        "hits": 6,
+        "blockedShots": 23,
+        "takeaways": 4,
+        "giveaways": 18
       }
     },
     "career": {
@@ -2493,18 +2493,19 @@
       "number": 48,
       "id": 8483457
     },
-    "david reinbacher": {
-      "name": "David Reinbacher",
+    "noah dobson": {
+      "name": "Noah Dobson",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "SN 2",
+        "IN 2"
       ],
-      "number": 64,
-      "id": 8484220
+      "number": 8,
+      "id": 8480865
     },
     "mike matheson": {
       "name": "Mike Matheson",
@@ -2519,19 +2520,18 @@
       "number": 8,
       "id": 8476875
     },
-    "noah dobson": {
-      "name": "Noah Dobson",
+    "alexandre carrier": {
+      "name": "Alexandre Carrier",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
-        "IN 2"
+        "IN 1"
       ],
-      "number": 8,
-      "id": 8480865
+      "number": 45,
+      "id": 8478851
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2546,31 +2546,18 @@
       "number": 72,
       "id": 8482964
     },
-    "alexandre carrier": {
-      "name": "Alexandre Carrier",
+    "adam engstrom": {
+      "name": "Adam Engstrom",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
-      ],
-      "number": 45,
-      "id": 8478851
-    },
-    "jacob fowler": {
-      "name": "Jacob Fowler",
-      "unit": "Gardien",
-      "pos": null,
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
         "Aucune"
       ],
-      "number": 32,
-      "id": 8484170
+      "number": 42,
+      "id": 8483686
     },
     "jakub dobes": {
       "name": "Jakub Dobes",
@@ -2584,6 +2571,19 @@
       ],
       "number": 75,
       "id": 8482487
+    },
+    "jacob fowler": {
+      "name": "Jacob Fowler",
+      "unit": "Gardien",
+      "pos": null,
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 32,
+      "id": 8484170
     },
     "chris kreider": {
       "name": "Chris Kreider",
