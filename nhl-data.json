@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-14T19:38:22Z",
+    "updatedAt": "2026-12-15T01:15:59Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1509,10 +1509,10 @@
       "points": 117,
       "powerPlayGoals": 1,
       "powerPlayPoints": 5,
-      "shootingPctg": 0.050300000000000004,
+      "shootingPctg": 0.050199999999999995,
       "shorthandedGoals": 1,
       "shorthandedPoints": 3,
-      "shots": 417
+      "shots": 418
     },
     "8480018": {
       "assists": 327,
@@ -1956,17 +1956,17 @@
         "takeaways": 2,
         "giveaways": 9
       },
-      "8481593": {
-        "hits": 82,
-        "blockedShots": 31,
-        "takeaways": 6,
-        "giveaways": 32
-      },
       "8482087": {
         "hits": 51,
         "blockedShots": 40,
         "takeaways": 13,
         "giveaways": 18
+      },
+      "8481593": {
+        "hits": 82,
+        "blockedShots": 31,
+        "takeaways": 6,
+        "giveaways": 32
       },
       "8484403": {
         "hits": 63,
@@ -1991,6 +1991,12 @@
         "blockedShots": 3,
         "takeaways": 9,
         "giveaways": 27
+      },
+      "8480018": {
+        "hits": 36,
+        "blockedShots": 18,
+        "takeaways": 10,
+        "giveaways": 34
       },
       "8482737": {
         "hits": 41,
@@ -2022,12 +2028,6 @@
         "takeaways": 5,
         "giveaways": 19
       },
-      "8480018": {
-        "hits": 36,
-        "blockedShots": 18,
-        "takeaways": 10,
-        "giveaways": 34
-      },
       "8483457": {
         "hits": 11,
         "blockedShots": 52,
@@ -2037,6 +2037,12 @@
       "8481523": {
         "hits": 36,
         "blockedShots": 20,
+        "takeaways": 4,
+        "giveaways": 18
+      },
+      "8476875": {
+        "hits": 6,
+        "blockedShots": 23,
         "takeaways": 4,
         "giveaways": 18
       },
@@ -2051,12 +2057,6 @@
         "blockedShots": 24,
         "takeaways": 6,
         "giveaways": 17
-      },
-      "8476875": {
-        "hits": 6,
-        "blockedShots": 23,
-        "takeaways": 4,
-        "giveaways": 18
       }
     },
     "career": {
