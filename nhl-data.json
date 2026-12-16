@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-16T02:59:37Z",
+    "updatedAt": "2026-12-16T14:35:42Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1569,10 +1569,10 @@
     },
     "8481523": {
       "assists": 91,
-      "avgToi": "15:59",
-      "faceoffWinningPctg": 0.3676,
+      "avgToi": "15:58",
+      "faceoffWinningPctg": 0.368,
       "gameWinningGoals": 6,
-      "gamesPlayed": 337,
+      "gamesPlayed": 338,
       "goals": 53,
       "otGoals": 1,
       "pim": 197,
@@ -1580,10 +1580,10 @@
       "points": 144,
       "powerPlayGoals": 11,
       "powerPlayPoints": 37,
-      "shootingPctg": 0.1047,
+      "shootingPctg": 0.1045,
       "shorthandedGoals": 0,
       "shorthandedPoints": 3,
-      "shots": 506
+      "shots": 507
     },
     "8481540": {
       "assists": 149,
@@ -1605,9 +1605,9 @@
     },
     "8481593": {
       "assists": 32,
-      "avgToi": "15:13",
+      "avgToi": "15:14",
       "gameWinningGoals": 1,
-      "gamesPlayed": 203,
+      "gamesPlayed": 204,
       "goals": 12,
       "otGoals": 0,
       "pim": 174,
@@ -1615,10 +1615,10 @@
       "points": 44,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.08689999999999999,
+      "shootingPctg": 0.0863,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 138
+      "shots": 139
     },
     "8481618": {
       "assists": 89,
@@ -1963,10 +1963,10 @@
         "giveaways": 18
       },
       "8481593": {
-        "hits": 82,
-        "blockedShots": 31,
+        "hits": 84,
+        "blockedShots": 32,
         "takeaways": 6,
-        "giveaways": 32
+        "giveaways": 34
       },
       "8484403": {
         "hits": 63,
@@ -2199,10 +2199,10 @@
         "giveaways": 177
       },
       "8481593": {
-        "hits": 442,
-        "blockedShots": 170,
+        "hits": 444,
+        "blockedShots": 171,
         "takeaways": 64,
-        "giveaways": 169
+        "giveaways": 171
       },
       "8481523": {
         "hits": 334,
