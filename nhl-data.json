@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-16T18:06:38Z",
+    "updatedAt": "2026-12-17T10:04:28Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1908,35 +1908,17 @@
         "takeaways": 10,
         "giveaways": 27
       },
-      "8480074": {
-        "hits": 38,
-        "blockedShots": 14,
-        "takeaways": 8,
-        "giveaways": 21
-      },
       "8482775": {
         "hits": 14,
         "blockedShots": 8,
         "takeaways": 3,
         "giveaways": 12
       },
-      "8476981": {
-        "hits": 57,
-        "blockedShots": 14,
-        "takeaways": 3,
-        "giveaways": 13
-      },
       "8483515": {
         "hits": 49,
         "blockedShots": 35,
         "takeaways": 4,
         "giveaways": 41
-      },
-      "8484984": {
-        "hits": 7,
-        "blockedShots": 1,
-        "takeaways": 0,
-        "giveaways": 4
       },
       "8483686": {
         "hits": 8,
@@ -1956,11 +1938,23 @@
         "takeaways": 2,
         "giveaways": 9
       },
-      "8482087": {
-        "hits": 51,
-        "blockedShots": 40,
-        "takeaways": 13,
-        "giveaways": 18
+      "8476981": {
+        "hits": 57,
+        "blockedShots": 14,
+        "takeaways": 3,
+        "giveaways": 13
+      },
+      "8480074": {
+        "hits": 38,
+        "blockedShots": 14,
+        "takeaways": 8,
+        "giveaways": 21
+      },
+      "8484984": {
+        "hits": 7,
+        "blockedShots": 1,
+        "takeaways": 0,
+        "giveaways": 4
       },
       "8481593": {
         "hits": 84,
@@ -1968,17 +1962,17 @@
         "takeaways": 6,
         "giveaways": 34
       },
+      "8482087": {
+        "hits": 51,
+        "blockedShots": 40,
+        "takeaways": 13,
+        "giveaways": 18
+      },
       "8484403": {
         "hits": 63,
         "blockedShots": 6,
         "takeaways": 0,
         "giveaways": 9
-      },
-      "8482132": {
-        "hits": 3,
-        "blockedShots": 1,
-        "takeaways": 0,
-        "giveaways": 2
       },
       "8477946": {
         "hits": 11,
@@ -1998,41 +1992,11 @@
         "takeaways": 10,
         "giveaways": 35
       },
-      "8482737": {
-        "hits": 43,
-        "blockedShots": 10,
-        "takeaways": 3,
-        "giveaways": 28
-      },
-      "8484220": {
-        "hits": 13,
-        "blockedShots": 3,
-        "takeaways": 0,
-        "giveaways": 7
-      },
-      "8483424": {
-        "hits": 43,
-        "blockedShots": 14,
-        "takeaways": 4,
-        "giveaways": 10
-      },
       "8478133": {
         "hits": 33,
         "blockedShots": 17,
         "takeaways": 15,
         "giveaways": 30
-      },
-      "8481618": {
-        "hits": 40,
-        "blockedShots": 29,
-        "takeaways": 5,
-        "giveaways": 19
-      },
-      "8483457": {
-        "hits": 11,
-        "blockedShots": 54,
-        "takeaways": 18,
-        "giveaways": 54
       },
       "8481523": {
         "hits": 36,
@@ -2040,11 +2004,41 @@
         "takeaways": 4,
         "giveaways": 18
       },
-      "8476875": {
-        "hits": 6,
+      "8482964": {
+        "hits": 98,
         "blockedShots": 25,
-        "takeaways": 4,
+        "takeaways": 6,
+        "giveaways": 17
+      },
+      "8482132": {
+        "hits": 3,
+        "blockedShots": 1,
+        "takeaways": 0,
+        "giveaways": 2
+      },
+      "8481618": {
+        "hits": 40,
+        "blockedShots": 29,
+        "takeaways": 5,
         "giveaways": 19
+      },
+      "8482737": {
+        "hits": 43,
+        "blockedShots": 10,
+        "takeaways": 3,
+        "giveaways": 28
+      },
+      "8483424": {
+        "hits": 43,
+        "blockedShots": 14,
+        "takeaways": 4,
+        "giveaways": 10
+      },
+      "8483457": {
+        "hits": 11,
+        "blockedShots": 54,
+        "takeaways": 18,
+        "giveaways": 54
       },
       "8480865": {
         "hits": 35,
@@ -2052,11 +2046,17 @@
         "takeaways": 11,
         "giveaways": 41
       },
-      "8482964": {
-        "hits": 98,
+      "8484220": {
+        "hits": 13,
+        "blockedShots": 3,
+        "takeaways": 0,
+        "giveaways": 7
+      },
+      "8476875": {
+        "hits": 6,
         "blockedShots": 25,
-        "takeaways": 6,
-        "giveaways": 17
+        "takeaways": 4,
+        "giveaways": 19
       }
     },
     "career": {
