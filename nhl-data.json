@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-17T10:04:28Z",
+    "updatedAt": "2026-12-17T14:28:29Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -23,9 +23,9 @@
         "detail": "Opérationnel (20 alignés, 2 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
-        "ok": true,
-        "count": 26,
-        "detail": "Opérationnel (26 saison, 26 carrière)"
+        "ok": false,
+        "count": 0,
+        "detail": "Opérationnel (0 saison, 0 carrière)"
       },
       "nhlEdge": {
         "ok": true,
