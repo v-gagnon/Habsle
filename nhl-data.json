@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-19T13:23:18Z",
+    "updatedAt": "2026-12-19T23:52:33Z",
     "services": {
       "nhlRoster": {
         "ok": true,
-        "count": 25,
-        "detail": "Opérationnel (25 joueurs reçus)"
+        "count": 24,
+        "detail": "Opérationnel (24 joueurs reçus)"
       },
       "nhlStats": {
         "ok": true,
@@ -379,31 +379,6 @@
           "default": "Saint-Martin-d'Hères"
         },
         "birthCountry": "FRA"
-      },
-      {
-        "id": 8484403,
-        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8484403.png",
-        "firstName": {
-          "default": "Florian"
-        },
-        "lastName": {
-          "default": "Xhekaj"
-        },
-        "sweaterNumber": 63,
-        "positionCode": "L",
-        "shootsCatches": "L",
-        "heightInInches": 75,
-        "weightInPounds": 195,
-        "heightInCentimeters": 191,
-        "weightInKilograms": 88,
-        "birthDate": "2004-06-27",
-        "birthCity": {
-          "default": "Hamilton"
-        },
-        "birthCountry": "CAN",
-        "birthStateProvince": {
-          "default": "ON"
-        }
       }
     ],
     "defensemen": [
@@ -2480,18 +2455,18 @@
       "number": 85,
       "id": 8480074
     },
-    "lane hutson": {
-      "name": "Lane Hutson",
+    "mike matheson": {
+      "name": "Mike Matheson",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "IN 1"
       ],
-      "number": 48,
-      "id": 8483457
+      "number": 8,
+      "id": 8476875
     },
     "noah dobson": {
       "name": "Noah Dobson",
@@ -2507,31 +2482,31 @@
       "number": 8,
       "id": 8480865
     },
-    "mike matheson": {
-      "name": "Mike Matheson",
+    "lane hutson": {
+      "name": "Lane Hutson",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "SN 1"
       ],
-      "number": 8,
-      "id": 8476875
+      "number": 48,
+      "id": 8483457
     },
-    "alexandre carrier": {
-      "name": "Alexandre Carrier",
+    "david reinbacher": {
+      "name": "David Reinbacher",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "Aucune"
       ],
-      "number": 45,
-      "id": 8478851
+      "number": 64,
+      "id": 8484220
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2546,18 +2521,18 @@
       "number": 72,
       "id": 8482964
     },
-    "adam engstrom": {
-      "name": "Adam Engstrom",
+    "alexandre carrier": {
+      "name": "Alexandre Carrier",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "IN 1"
       ],
-      "number": 42,
-      "id": 8483686
+      "number": 45,
+      "id": 8478851
     },
     "jacob fowler": {
       "name": "Jacob Fowler",
