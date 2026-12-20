@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-19T23:52:33Z",
+    "updatedAt": "2026-12-20T00:24:45Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -2468,19 +2468,18 @@
       "number": 8,
       "id": 8476875
     },
-    "noah dobson": {
-      "name": "Noah Dobson",
+    "alexandre carrier": {
+      "name": "Alexandre Carrier",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
-        "IN 2"
+        "IN 1"
       ],
-      "number": 8,
-      "id": 8480865
+      "number": 45,
+      "id": 8478851
     },
     "lane hutson": {
       "name": "Lane Hutson",
@@ -2495,18 +2494,19 @@
       "number": 48,
       "id": 8483457
     },
-    "david reinbacher": {
-      "name": "David Reinbacher",
+    "noah dobson": {
+      "name": "Noah Dobson",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "SN 2",
+        "IN 2"
       ],
-      "number": 64,
-      "id": 8484220
+      "number": 8,
+      "id": 8480865
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2521,18 +2521,18 @@
       "number": 72,
       "id": 8482964
     },
-    "alexandre carrier": {
-      "name": "Alexandre Carrier",
+    "adam engstrom": {
+      "name": "Adam Engstrom",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "Aucune"
       ],
-      "number": 45,
-      "id": 8478851
+      "number": 42,
+      "id": 8483686
     },
     "jacob fowler": {
       "name": "Jacob Fowler",
