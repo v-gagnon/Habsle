@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-20T09:32:54Z",
+    "updatedAt": "2026-12-20T13:32:47Z",
     "services": {
       "nhlRoster": {
         "ok": true,
-        "count": 24,
-        "detail": "Opérationnel (24 joueurs reçus)"
+        "count": 23,
+        "detail": "Opérationnel (23 joueurs reçus)"
       },
       "nhlStats": {
         "ok": true,
@@ -434,28 +434,6 @@
         }
       },
       {
-        "id": 8483686,
-        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483686.png",
-        "firstName": {
-          "default": "Adam"
-        },
-        "lastName": {
-          "default": "Engstrom"
-        },
-        "sweaterNumber": 42,
-        "positionCode": "D",
-        "shootsCatches": "L",
-        "heightInInches": 74,
-        "weightInPounds": 193,
-        "heightInCentimeters": 188,
-        "weightInKilograms": 88,
-        "birthDate": "2003-11-17",
-        "birthCity": {
-          "default": "Jarna"
-        },
-        "birthCountry": "SWE"
-      },
-      {
         "id": 8482087,
         "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8482087.png",
         "firstName": {
@@ -576,6 +554,27 @@
         "birthStateProvince": {
           "default": "ON"
         }
+      },
+      {
+        "id": 8483686,
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483686.png",
+        "firstName": {
+          "default": "Adam"
+        },
+        "lastName": {
+          "default": "Engstrom"
+        },
+        "sweaterNumber": 42,
+        "positionCode": "D",
+        "shootsCatches": "L",
+        "heightInInches": 74,
+        "weightInPounds": 193,
+        "birthDate": "2003-11-17",
+        "birthCity": {
+          "default": "Jarna"
+        },
+        "birthCountry": "SWE",
+        "birthStateProvince": null
       }
     ],
     "goalies": [
