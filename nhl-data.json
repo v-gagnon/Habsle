@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-20T13:32:47Z",
+    "updatedAt": "2026-12-21T10:52:35Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1542,18 +1542,18 @@
       "shots": 1105
     },
     "8481523": {
-      "assists": 93,
+      "assists": 95,
       "avgToi": "15:57",
-      "faceoffWinningPctg": 0.3678,
+      "faceoffWinningPctg": 0.36869999999999997,
       "gameWinningGoals": 6,
-      "gamesPlayed": 340,
+      "gamesPlayed": 341,
       "goals": 53,
       "otGoals": 1,
       "pim": 199,
       "plusMinus": -58,
-      "points": 146,
+      "points": 148,
       "powerPlayGoals": 11,
-      "powerPlayPoints": 37,
+      "powerPlayPoints": 39,
       "shootingPctg": 0.1045,
       "shorthandedGoals": 0,
       "shorthandedPoints": 3,
@@ -1579,20 +1579,20 @@
     },
     "8481593": {
       "assists": 32,
-      "avgToi": "15:16",
+      "avgToi": "15:17",
       "gameWinningGoals": 1,
-      "gamesPlayed": 205,
+      "gamesPlayed": 206,
       "goals": 12,
       "otGoals": 0,
       "pim": 174,
-      "plusMinus": 11,
+      "plusMinus": 10,
       "points": 44,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.0863,
+      "shootingPctg": 0.0839,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 139
+      "shots": 143
     },
     "8481618": {
       "assists": 90,
