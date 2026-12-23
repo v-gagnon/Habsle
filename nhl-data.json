@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T15:06:42Z",
+    "updatedAt": "2026-12-23T01:07:32Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 22,
-        "detail": "Opérationnel (20 alignés, 2 blessés, 0 laissés de côté)"
+        "count": 21,
+        "detail": "Opérationnel (20 alignés, 1 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": false,
@@ -554,27 +554,6 @@
         "birthStateProvince": {
           "default": "ON"
         }
-      },
-      {
-        "id": 8483686,
-        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483686.png",
-        "firstName": {
-          "default": "Adam"
-        },
-        "lastName": {
-          "default": "Engstrom"
-        },
-        "sweaterNumber": 42,
-        "positionCode": "D",
-        "shootsCatches": "L",
-        "heightInInches": 74,
-        "weightInPounds": 193,
-        "birthDate": "2003-11-17",
-        "birthCity": {
-          "default": "Jarna"
-        },
-        "birthCountry": "SWE",
-        "birthStateProvince": null
       }
     ],
     "goalies": [
@@ -2377,17 +2356,18 @@
       ],
       "id": 8482775
     },
-    "owen beck": {
-      "name": "Owen Beck",
+    "chris kreider": {
+      "name": "Chris Kreider",
       "unit": "Trio 3",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "SN 2"
       ],
-      "id": 8483424
+      "number": 22,
+      "id": 8475184
     },
     "jake evans": {
       "name": "Jake Evans",
@@ -2441,18 +2421,17 @@
       "number": 24,
       "id": 8476479
     },
-    "alexandre texier": {
-      "name": "Alexandre Texier",
+    "owen beck": {
+      "name": "Owen Beck",
       "unit": "Trio 4",
       "pos": "AD",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "Aucune"
       ],
-      "number": 85,
-      "id": 8480074
+      "id": 8483424
     },
     "mike matheson": {
       "name": "Mike Matheson",
@@ -2467,18 +2446,19 @@
       "number": 8,
       "id": 8476875
     },
-    "alexandre carrier": {
-      "name": "Alexandre Carrier",
+    "noah dobson": {
+      "name": "Noah Dobson",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "SN 2",
+        "IN 2"
       ],
-      "number": 45,
-      "id": 8478851
+      "number": 8,
+      "id": 8480865
     },
     "lane hutson": {
       "name": "Lane Hutson",
@@ -2493,19 +2473,18 @@
       "number": 48,
       "id": 8483457
     },
-    "noah dobson": {
-      "name": "Noah Dobson",
+    "david reinbacher": {
+      "name": "David Reinbacher",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
-        "IN 2"
+        "Aucune"
       ],
-      "number": 8,
-      "id": 8480865
+      "number": 64,
+      "id": 8484220
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2520,18 +2499,18 @@
       "number": 72,
       "id": 8482964
     },
-    "adam engstrom": {
-      "name": "Adam Engstrom",
+    "alexandre carrier": {
+      "name": "Alexandre Carrier",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "IN 1"
       ],
-      "number": 42,
-      "id": 8483686
+      "number": 45,
+      "id": 8478851
     },
     "jakub dobes": {
       "name": "Jakub Dobes",
@@ -2558,19 +2537,6 @@
       ],
       "number": 32,
       "id": 8484170
-    },
-    "chris kreider": {
-      "name": "Chris Kreider",
-      "unit": "Hors alignement",
-      "pos": null,
-      "injured": true,
-      "scratched": false,
-      "outStatus": "Blessé",
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 22,
-      "id": 8475184
     },
     "ivan demidov": {
       "name": "Ivan Demidov",
