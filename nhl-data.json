@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T14:41:00Z",
+    "updatedAt": "2026-12-28T01:09:50Z",
     "services": {
       "nhlRoster": {
         "ok": true,
-        "count": 23,
-        "detail": "Opérationnel (23 joueurs reçus)"
+        "count": 24,
+        "detail": "Opérationnel (24 joueurs reçus)"
       },
       "nhlStats": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 21,
-        "detail": "Opérationnel (20 alignés, 1 blessés, 0 laissés de côté)"
+        "count": 23,
+        "detail": "Opérationnel (20 alignés, 3 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": false,
@@ -84,6 +84,31 @@
         "birthCountry": "CAN",
         "birthStateProvince": {
           "default": "ON"
+        }
+      },
+      {
+        "id": 8482132,
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8482132.png",
+        "firstName": {
+          "default": "Brett"
+        },
+        "lastName": {
+          "default": "Berard"
+        },
+        "sweaterNumber": 37,
+        "positionCode": "L",
+        "shootsCatches": "L",
+        "heightInInches": 69,
+        "weightInPounds": 175,
+        "heightInCentimeters": 175,
+        "weightInKilograms": 79,
+        "birthDate": "2002-09-09",
+        "birthCity": {
+          "default": "Providence"
+        },
+        "birthCountry": "USA",
+        "birthStateProvince": {
+          "default": "RI"
         }
       },
       {
@@ -2304,8 +2329,8 @@
       "number": 14,
       "id": 8480018
     },
-    "juraj slafkovsky": {
-      "name": "Juraj Slafkovsky",
+    "zack bolduc": {
+      "name": "Zack Bolduc",
       "unit": "Trio 1",
       "pos": "AD",
       "injured": false,
@@ -2314,13 +2339,26 @@
       "specialTeams": [
         "SN 1"
       ],
-      "number": 20,
-      "id": 8483515
+      "number": 76,
+      "id": 8482737
+    },
+    "alexandre texier": {
+      "name": "Alexandre Texier",
+      "unit": "Trio 2",
+      "pos": "AG",
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "SN 2"
+      ],
+      "number": 85,
+      "id": 8480074
     },
     "alex newhook": {
       "name": "Alex Newhook",
       "unit": "Trio 2",
-      "pos": "AG",
+      "pos": "C",
       "injured": false,
       "scratched": false,
       "outStatus": null,
@@ -2330,19 +2368,6 @@
       ],
       "number": 15,
       "id": 8481618
-    },
-    "dylan larkin": {
-      "name": "Dylan Larkin",
-      "unit": "Trio 2",
-      "pos": "C",
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "SN 1"
-      ],
-      "number": 89,
-      "id": 8477946
     },
     "oliver kapanen": {
       "name": "Oliver Kapanen",
@@ -2364,7 +2389,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "SN 1"
       ],
       "number": 22,
       "id": 8475184
@@ -2395,18 +2420,18 @@
       "number": 17,
       "id": 8476981
     },
-    "zack bolduc": {
-      "name": "Zack Bolduc",
+    "brett berard": {
+      "name": "Brett Berard",
       "unit": "Trio 4",
       "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2"
+        "Aucune"
       ],
-      "number": 76,
-      "id": 8482737
+      "number": 65,
+      "id": 8482132
     },
     "phillip danault": {
       "name": "Phillip Danault",
@@ -2421,8 +2446,8 @@
       "number": 24,
       "id": 8476479
     },
-    "alexandre texier": {
-      "name": "Alexandre Texier",
+    "owen beck": {
+      "name": "Owen Beck",
       "unit": "Trio 4",
       "pos": "AD",
       "injured": false,
@@ -2431,8 +2456,7 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 85,
-      "id": 8480074
+      "id": 8483424
     },
     "mike matheson": {
       "name": "Mike Matheson",
@@ -2442,6 +2466,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
+        "SN 2",
         "IN 1"
       ],
       "number": 8,
@@ -2550,6 +2575,32 @@
         "Aucune"
       ],
       "id": 8484984
+    },
+    "juraj slafkovsky": {
+      "name": "Juraj Slafkovsky",
+      "unit": "Hors alignement",
+      "pos": null,
+      "injured": true,
+      "scratched": false,
+      "outStatus": "Blessé",
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 20,
+      "id": 8483515
+    },
+    "dylan larkin": {
+      "name": "Dylan Larkin",
+      "unit": "Hors alignement",
+      "pos": null,
+      "injured": true,
+      "scratched": false,
+      "outStatus": "Blessé",
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 89,
+      "id": 8477946
     }
   }
 }
