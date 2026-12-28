@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-28T11:51:33Z",
+    "updatedAt": "2026-12-28T17:56:31Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -707,8 +707,8 @@
         "shorthandedGoals": 0,
         "gameWinningGoals": 0,
         "overtimeGoals": 0,
-        "shots": 28,
-        "shootingPctg": 0.071429,
+        "shots": 29,
+        "shootingPctg": 0.068966,
         "avgTimeOnIcePerGame": 1433.3529,
         "avgShiftsPerGame": 26.8235,
         "faceoffWinPctg": 0.0
@@ -2324,7 +2324,8 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 1",
+        "SN 2"
       ],
       "number": 14,
       "id": 8480018
@@ -2466,7 +2467,6 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
         "IN 1"
       ],
       "number": 8,
