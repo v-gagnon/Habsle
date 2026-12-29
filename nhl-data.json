@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-28T17:56:31Z",
+    "updatedAt": "2026-12-29T11:18:24Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -1417,10 +1417,10 @@
       "points": 309,
       "powerPlayGoals": 8,
       "powerPlayPoints": 64,
-      "shootingPctg": 0.0587,
+      "shootingPctg": 0.058600000000000006,
       "shorthandedGoals": 3,
       "shorthandedPoints": 11,
-      "shots": 1413
+      "shots": 1414
     },
     "8476981": {
       "assists": 117,
@@ -1546,22 +1546,22 @@
       "shots": 1110
     },
     "8481523": {
-      "assists": 97,
+      "assists": 98,
       "avgToi": "15:55",
-      "faceoffWinningPctg": 0.368,
+      "faceoffWinningPctg": 0.3688,
       "gameWinningGoals": 6,
-      "gamesPlayed": 343,
+      "gamesPlayed": 344,
       "goals": 54,
       "otGoals": 1,
-      "pim": 201,
-      "plusMinus": -56,
-      "points": 151,
+      "pim": 203,
+      "plusMinus": -54,
+      "points": 152,
       "powerPlayGoals": 11,
       "powerPlayPoints": 40,
-      "shootingPctg": 0.1052,
+      "shootingPctg": 0.105,
       "shorthandedGoals": 0,
       "shorthandedPoints": 3,
-      "shots": 513
+      "shots": 514
     },
     "8481540": {
       "assists": 152,
@@ -1583,20 +1583,20 @@
     },
     "8481593": {
       "assists": 32,
-      "avgToi": "15:20",
+      "avgToi": "15:21",
       "gameWinningGoals": 1,
-      "gamesPlayed": 208,
+      "gamesPlayed": 209,
       "goals": 12,
       "otGoals": 0,
-      "pim": 174,
-      "plusMinus": 9,
+      "pim": 176,
+      "plusMinus": 8,
       "points": 44,
       "powerPlayGoals": 0,
       "powerPlayPoints": 0,
-      "shootingPctg": 0.0833,
+      "shootingPctg": 0.0827,
       "shorthandedGoals": 0,
       "shorthandedPoints": 0,
-      "shots": 144
+      "shots": 145
     },
     "8481618": {
       "assists": 90,
