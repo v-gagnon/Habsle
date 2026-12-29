@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T11:18:24Z",
+    "updatedAt": "2026-12-29T15:51:38Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -19,8 +19,8 @@
       },
       "dailyFaceoff": {
         "ok": true,
-        "count": 23,
-        "detail": "Opérationnel (20 alignés, 3 blessés, 0 laissés de côté)"
+        "count": 24,
+        "detail": "Opérationnel (20 alignés, 4 blessés, 0 laissés de côté)"
       },
       "nhlRealtime": {
         "ok": false,
@@ -2538,19 +2538,6 @@
       "number": 45,
       "id": 8478851
     },
-    "jacob fowler": {
-      "name": "Jacob Fowler",
-      "unit": "Gardien",
-      "pos": null,
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "Aucune"
-      ],
-      "number": 32,
-      "id": 8484170
-    },
     "jakub dobes": {
       "name": "Jakub Dobes",
       "unit": "Gardien",
@@ -2563,6 +2550,19 @@
       ],
       "number": 75,
       "id": 8482487
+    },
+    "jacob fowler": {
+      "name": "Jacob Fowler",
+      "unit": "Gardien",
+      "pos": null,
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 32,
+      "id": 8484170
     },
     "ivan demidov": {
       "name": "Ivan Demidov",
@@ -2601,6 +2601,19 @@
       ],
       "number": 89,
       "id": 8477946
+    },
+    "kaiden guhle": {
+      "name": "Kaiden Guhle",
+      "unit": "Hors alignement",
+      "pos": null,
+      "injured": true,
+      "scratched": false,
+      "outStatus": "Blessé",
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 21,
+      "id": 8482087
     }
   }
 }
