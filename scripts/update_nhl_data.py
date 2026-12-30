@@ -13,6 +13,7 @@ Script quotidien pour Habsle :
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+import argparse
 import json
 import re
 import sys
@@ -840,56 +841,82 @@ def enrich_missing_df_players(lines_data: dict, roster_data: dict, career_data: 
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Mise à jour des données Habsle.")
+    parser.add_argument(
+        "--mode",
+        choices=("full", "lines", "stats"),
+        default="full",
+        help="full = complet, lines = alignement + Daily Faceoff, stats = stats + matchs + classements",
+    )
+    args = parser.parse_args()
+    mode = args.mode
+
+    run_lines = mode in ("full", "lines")
+    run_stats = mode in ("full", "stats")
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     prev = load_previous_nhl_data()
+    prev_services = (prev.get("meta") or {}).get("services") or {}
     services_status = {}
 
     # 1. Alignement LNH
-    try:
-        roster_data = fetch_json(NHL_ROSTER_URL)
-        r_count = (
-            len(roster_data.get("forwards", []))
-            + len(roster_data.get("defensemen", []))
-            + len(roster_data.get("goalies", []))
-        )
-        services_status["nhlRoster"] = {
-            "ok": r_count > 0,
-            "count": r_count,
-            "detail": f"Opérationnel ({r_count} joueurs reçus)",
-        }
-    except Exception as e:
-        print(f"[Roster LNH] Erreur: {e}", file=sys.stderr)
+    if run_lines or not prev.get("roster"):
+        try:
+            roster_data = fetch_json(NHL_ROSTER_URL)
+            r_count = (
+                len(roster_data.get("forwards", []))
+                + len(roster_data.get("defensemen", []))
+                + len(roster_data.get("goalies", []))
+            )
+            services_status["nhlRoster"] = {
+                "ok": r_count > 0,
+                "count": r_count,
+                "detail": f"Opérationnel ({r_count} joueurs reçus)",
+            }
+        except Exception as e:
+            print(f"[Roster LNH] Erreur: {e}", file=sys.stderr)
+            roster_data = prev.get("roster", {})
+            services_status["nhlRoster"] = {
+                "ok": False,
+                "count": 0,
+                "detail": f"Échec API ({e}) — cache conservé",
+            }
+    else:
         roster_data = prev.get("roster", {})
-        services_status["nhlRoster"] = {
-            "ok": False,
-            "count": 0,
-            "detail": f"Échec API ({e}) — cache conservé",
-        }
+        services_status["nhlRoster"] = prev_services.get(
+            "nhlRoster", {"ok": True, "detail": "Cache conservé (mode stats)"}
+        )
 
     # 2. Statistiques Saison LNH (avec conservation des joueurs suivis renvoyés à Laval)
     tracked_ids = extract_ids_from_players_js()
-    try:
-        fresh_stats = fetch_json(NHL_STATS_URL)
-        stats_data = merge_preserved_club_stats(fresh_stats, prev.get("stats", {}), tracked_ids)
-        s_count = len(stats_data.get("skaters", [])) + len(stats_data.get("goalies", []))
-        services_status["nhlStats"] = {
-            "ok": s_count > 0,
-            "count": s_count,
-            "detail": f"Opérationnel ({s_count} fiches de saison)",
-        }
-    except Exception as e:
-        print(f"[Stats LNH] Erreur: {e}", file=sys.stderr)
+    if run_stats or not prev.get("stats"):
+        try:
+            fresh_stats = fetch_json(NHL_STATS_URL)
+            stats_data = merge_preserved_club_stats(fresh_stats, prev.get("stats", {}), tracked_ids)
+            s_count = len(stats_data.get("skaters", [])) + len(stats_data.get("goalies", []))
+            services_status["nhlStats"] = {
+                "ok": s_count > 0,
+                "count": s_count,
+                "detail": f"Opérationnel ({s_count} fiches de saison)",
+            }
+        except Exception as e:
+            print(f"[Stats LNH] Erreur: {e}", file=sys.stderr)
+            stats_data = prev.get("stats", {})
+            services_status["nhlStats"] = {
+                "ok": False,
+                "count": 0,
+                "detail": f"Échec API ({e}) — cache conservé",
+            }
+    else:
         stats_data = prev.get("stats", {})
-        services_status["nhlStats"] = {
-            "ok": False,
-            "count": 0,
-            "detail": f"Échec API ({e}) — cache conservé",
-        }
+        services_status["nhlStats"] = prev_services.get(
+            "nhlStats", {"ok": True, "detail": "Cache conservé (mode lines)"}
+        )
 
     season_id = str(stats_data.get("season", "20262027"))
     game_type = int(stats_data.get("gameType", 2))
 
-    # 3. Fiches joueur : Carrière LNH + Stats LAH (Rocket) + Portraits (en parallèle)
+    # 3. Fiches joueur : Carrière LNH + Stats LAH (Rocket) + Portraits
     all_ids = set(tracked_ids)
     for group in ("forwards", "defensemen", "goalies"):
         for p in roster_data.get(group, []):
@@ -903,144 +930,179 @@ def main():
     career_data = dict(prev.get("career", {}))
     ahl_data = dict(prev.get("ahlStats", {}))
     profiles_data = dict(prev.get("profiles", {}))
-    fetched_career_count = 0
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [
-            pool.submit(fetch_player_landing_bundle, pid, season_id)
-            for pid in sorted(all_ids)
-        ]
-        for fut in as_completed(futures):
-            pid_str, reg, ahl, profile = fut.result()
-            if reg is not None:
-                career_data[pid_str] = reg
-                fetched_career_count += 1
-            if ahl is not None:
-                ahl_data[pid_str] = ahl
-            if profile is not None:
-                profiles_data[pid_str] = profile
+    if run_stats:
+        fetched_career_count = 0
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futures = [
+                pool.submit(fetch_player_landing_bundle, pid, season_id)
+                for pid in sorted(all_ids)
+            ]
+            for fut in as_completed(futures):
+                pid_str, reg, ahl, profile = fut.result()
+                if reg is not None:
+                    career_data[pid_str] = reg
+                    fetched_career_count += 1
+                if ahl is not None:
+                    ahl_data[pid_str] = ahl
+                if profile is not None:
+                    profiles_data[pid_str] = profile
 
-    services_status["nhlCareer"] = {
-        "ok": fetched_career_count > 0,
-        "count": fetched_career_count,
-        "detail": f"Opérationnel ({fetched_career_count}/{len(all_ids)} carrière, {len(ahl_data)} fiches LAH)",
-    }
+        services_status["nhlCareer"] = {
+            "ok": fetched_career_count > 0,
+            "count": fetched_career_count,
+            "detail": f"Opérationnel ({fetched_career_count}/{len(all_ids)} carrière, {len(ahl_data)} fiches LAH)",
+        }
+    else:
+        services_status["nhlCareer"] = prev_services.get(
+            "nhlCareer", {"ok": True, "detail": "Cache conservé (mode lines)"}
+        )
 
     # 4. Daily Faceoff (Trios, Hors alignement, SN/IN)
-    try:
-        lines_data = fetch_daily_faceoff_lines()
-        enrich_missing_df_players(lines_data, roster_data, career_data, ahl_data, season_id)
-        for group in ("forwards", "defensemen", "goalies"):
-            for p in roster_data.get(group, []):
-                if "id" in p:
-                    all_ids.add(int(p["id"]))
-        active_count = sum(1 for v in lines_data.values() if v.get("unit") and v.get("unit") != "Hors alignement")
-        injured_count = sum(1 for v in lines_data.values() if v.get("unit") == "Hors alignement" and v.get("outStatus") == "Blessé")
-        scratched_count = sum(1 for v in lines_data.values() if v.get("unit") == "Hors alignement" and v.get("outStatus") != "Blessé")
-        services_status["dailyFaceoff"] = {
-            "ok": len(lines_data) > 0,
-            "count": len(lines_data),
-            "detail": f"Opérationnel ({active_count} alignés, {injured_count} blessés, {scratched_count} laissés de côté)",
-        }
-    except Exception as e:
-        print(f"[Daily Faceoff] Erreur: {e}", file=sys.stderr)
+    if run_lines:
+        try:
+            lines_data = fetch_daily_faceoff_lines()
+            enrich_missing_df_players(lines_data, roster_data, career_data, ahl_data, season_id)
+            for group in ("forwards", "defensemen", "goalies"):
+                for p in roster_data.get(group, []):
+                    if "id" in p:
+                        all_ids.add(int(p["id"]))
+            active_count = sum(1 for v in lines_data.values() if v.get("unit") and v.get("unit") != "Hors alignement")
+            injured_count = sum(1 for v in lines_data.values() if v.get("unit") == "Hors alignement" and v.get("outStatus") == "Blessé")
+            scratched_count = sum(1 for v in lines_data.values() if v.get("unit") == "Hors alignement" and v.get("outStatus") != "Blessé")
+            services_status["dailyFaceoff"] = {
+                "ok": len(lines_data) > 0,
+                "count": len(lines_data),
+                "detail": f"Opérationnel ({active_count} alignés, {injured_count} blessés, {scratched_count} laissés de côté)",
+            }
+        except Exception as e:
+            print(f"[Daily Faceoff] Erreur: {e}", file=sys.stderr)
+            lines_data = prev.get("lines", {})
+            services_status["dailyFaceoff"] = {
+                "ok": False,
+                "count": len(lines_data),
+                "detail": f"Échec d'extraction ({e}) — cache conservé",
+            }
+    else:
         lines_data = prev.get("lines", {})
-        services_status["dailyFaceoff"] = {
-            "ok": False,
-            "count": len(lines_data),
-            "detail": f"Échec d'extraction ({e}) — cache conservé",
-        }
+        services_status["dailyFaceoff"] = prev_services.get(
+            "dailyFaceoff", {"ok": True, "detail": "Cache conservé (mode stats)"}
+        )
 
-    # 5. Statistiques temps réel (mises en échec, tirs bloqués, revirements)
+    # 5. Statistiques temps réel
     goalie_ids = {int(p["id"]) for p in roster_data.get("goalies", []) if "id" in p}
     goalie_ids.update(int(g["playerId"]) for g in stats_data.get("goalies", []) if "playerId" in g)
     skater_ids = {pid for pid in all_ids if pid not in goalie_ids}
 
     prev_realtime = prev.get("realtime", {"season": {}, "career": {}})
-    try:
-        realtime_data, fresh_rt_count = fetch_realtime_stats(
-            skater_ids, season_id, game_type, prev_realtime
+    if run_stats:
+        try:
+            realtime_data, fresh_rt_count = fetch_realtime_stats(
+                skater_ids, season_id, game_type, prev_realtime
+            )
+            rt_season_count = len(realtime_data.get("season", {}))
+            rt_career_count = len(realtime_data.get("career", {}))
+            services_status["nhlRealtime"] = {
+                "ok": fresh_rt_count > 0,
+                "count": fresh_rt_count,
+                "detail": (
+                    f"Opérationnel ({fresh_rt_count} à jour, {rt_season_count} saison, {rt_career_count} carrière)"
+                    if fresh_rt_count > 0
+                    else "Échec API — cache conservé"
+                ),
+            }
+        except Exception as e:
+            print(f"[Realtime LNH] Erreur: {e}", file=sys.stderr)
+            realtime_data = prev_realtime
+            services_status["nhlRealtime"] = {
+                "ok": False,
+                "count": 0,
+                "detail": f"Échec API ({e}) — cache conservé",
+            }
+    else:
+        realtime_data = prev_realtime
+        services_status["nhlRealtime"] = prev_services.get(
+            "nhlRealtime", {"ok": True, "detail": "Cache conservé (mode lines)"}
         )
-        rt_season_count = len(realtime_data.get("season", {}))
-        rt_career_count = len(realtime_data.get("career", {}))
-        services_status["nhlRealtime"] = {
-            "ok": fresh_rt_count > 0,
-            "count": fresh_rt_count,
+
+    # 6. Données NHL EDGE
+    edge_data = dict(prev.get("edge", {}))
+    if run_stats:
+        fetched_edge_count = 0
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futures = [
+                pool.submit(fetch_edge_for_skater, pid, season_id, game_type)
+                for pid in sorted(skater_ids)
+            ]
+            for fut in as_completed(futures):
+                pid_str, entry = fut.result()
+                if entry is not None:
+                    edge_data[pid_str] = entry
+                    fetched_edge_count += 1
+
+        services_status["nhlEdge"] = {
+            "ok": fetched_edge_count > 0,
+            "count": fetched_edge_count,
             "detail": (
-                f"Opérationnel ({fresh_rt_count} à jour, {rt_season_count} saison, {rt_career_count} carrière)"
-                if fresh_rt_count > 0
-                else "Échec API — cache conservé"
+                f"Opérationnel ({fetched_edge_count}/{len(skater_ids)} fiches EDGE)"
+                if fetched_edge_count > 0
+                else "Non disponible — cache conservé"
             ),
         }
-    except Exception as e:
-        print(f"[Realtime LNH] Erreur: {e}", file=sys.stderr)
-        realtime_data = prev_realtime
-        services_status["nhlRealtime"] = {
-            "ok": False,
-            "count": 0,
-            "detail": f"Échec API ({e}) — cache conservé",
-        }
-
-    # 6. Données NHL EDGE (vitesse de patinage & vitesse de tir)
-    edge_data = dict(prev.get("edge", {}))
-    fetched_edge_count = 0
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [
-            pool.submit(fetch_edge_for_skater, pid, season_id, game_type)
-            for pid in sorted(skater_ids)
-        ]
-        for fut in as_completed(futures):
-            pid_str, entry = fut.result()
-            if entry is not None:
-                edge_data[pid_str] = entry
-                fetched_edge_count += 1
-
-    services_status["nhlEdge"] = {
-        "ok": fetched_edge_count > 0,
-        "count": fetched_edge_count,
-        "detail": (
-            f"Opérationnel ({fetched_edge_count}/{len(skater_ids)} fiches EDGE)"
-            if fetched_edge_count > 0
-            else "Non disponible — cache conservé"
-        ),
-    }
+    else:
+        services_status["nhlEdge"] = prev_services.get(
+            "nhlEdge", {"ok": True, "detail": "Cache conservé (mode lines)"}
+        )
 
     # 7. Classements LNH (32 équipes + teamGP)
     mtl_gp = None
-    try:
-        standings_data, mtl_gp = fetch_standings()
-        services_status["nhlStandings"] = {
-            "ok": len(standings_data) > 0,
-            "count": len(standings_data),
-            "detail": f"Opérationnel ({len(standings_data)} équipes classées)",
-        }
-    except Exception as e:
-        print(f"[Classements LNH] Erreur: {e}", file=sys.stderr)
+    if run_stats:
+        try:
+            standings_data, mtl_gp = fetch_standings()
+            services_status["nhlStandings"] = {
+                "ok": len(standings_data) > 0,
+                "count": len(standings_data),
+                "detail": f"Opérationnel ({len(standings_data)} équipes classées)",
+            }
+        except Exception as e:
+            print(f"[Classements LNH] Erreur: {e}", file=sys.stderr)
+            standings_data = prev.get("standings", [])
+            services_status["nhlStandings"] = {
+                "ok": False,
+                "count": len(standings_data),
+                "detail": f"Échec API ({e}) — cache conservé",
+            }
+    else:
         standings_data = prev.get("standings", [])
-        services_status["nhlStandings"] = {
-            "ok": False,
-            "count": len(standings_data),
-            "detail": f"Échec API ({e}) — cache conservé",
-        }
+        mtl_gp = prev.get("teamGP")
+        services_status["nhlStandings"] = prev_services.get(
+            "nhlStandings", {"ok": True, "detail": "Cache conservé (mode lines)"}
+        )
 
-    # 8. Matchs précédents des Canadiens (mise à jour incrémentale)
-    try:
-        games_data, new_games_fetched = fetch_mtl_games(prev.get("games", []))
-        services_status["nhlSchedule"] = {
-            "ok": True,
-            "count": len(games_data),
-            "detail": f"Opérationnel ({len(games_data)} matchs, {new_games_fetched} téléchargés)",
-        }
-    except Exception as e:
-        print(f"[Calendrier LNH] Erreur: {e}", file=sys.stderr)
+    # 8. Matchs précédents des Canadiens
+    if run_stats:
+        try:
+            games_data, new_games_fetched = fetch_mtl_games(prev.get("games", []))
+            services_status["nhlSchedule"] = {
+                "ok": True,
+                "count": len(games_data),
+                "detail": f"Opérationnel ({len(games_data)} matchs, {new_games_fetched} téléchargés)",
+            }
+        except Exception as e:
+            print(f"[Calendrier LNH] Erreur: {e}", file=sys.stderr)
+            games_data = prev.get("games", [])
+            services_status["nhlSchedule"] = {
+                "ok": False,
+                "count": len(games_data),
+                "detail": f"Échec API ({e}) — cache conservé",
+            }
+    else:
         games_data = prev.get("games", [])
-        services_status["nhlSchedule"] = {
-            "ok": False,
-            "count": len(games_data),
-            "detail": f"Échec API ({e}) — cache conservé",
-        }
+        services_status["nhlSchedule"] = prev_services.get(
+            "nhlSchedule", {"ok": True, "detail": "Cache conservé (mode lines)"}
+        )
 
-    # Calcul de teamGP (nombre de matchs joués par le CH pour les bornes dynamiques)
+    # Calcul de teamGP
     if mtl_gp is None:
         reg_games = sum(1 for g in games_data if g.get("gameType") == 2)
         if reg_games > 0:
@@ -1052,6 +1114,7 @@ def main():
     output = {
         "meta": {
             "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "mode": mode,
             "services": services_status,
         },
         "teamGP": mtl_gp,
@@ -1072,7 +1135,7 @@ def main():
         encoding="utf-8",
     )
     print(
-        f"data/nhl-live.json généré avec succès "
+        f"data/nhl-live.json généré [mode={mode}] "
         f"({len(all_ids)} joueurs, {len(games_data)} matchs, {len(standings_data)} équipes, teamGP={mtl_gp})."
     )
 
