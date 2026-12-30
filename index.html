@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Habsle | Le Wordle du Canadien de Montréal</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="images/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Habsle" />
   <meta name="theme-color" content="#0f1424" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/menu.css" />
-  <link rel="stylesheet" href="css/game.css" />
-  <link rel="stylesheet" href="css/study-modals.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
   <header class="app-header">
@@ -73,7 +70,27 @@
         </div>
       </div>
 
-      <button class="nav-tab" data-target="study">Étude</button>
+      <!-- Groupe Étude -->
+      <div class="nav-dropdown" id="nav-dropdown-study">
+        <button type="button" class="nav-tab nav-dropdown-trigger" id="nav-study-trigger" aria-expanded="false">
+          <span id="nav-study-label">Étude</span>
+          <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu hidden" id="nav-study-menu">
+          <button type="button" class="nav-dropdown-item" data-study-section="roster">
+            <span class="dropdown-dot classic-dot"></span> Alignement
+          </button>
+          <button type="button" class="nav-dropdown-item" data-study-section="games">
+            <span class="dropdown-dot remix-dot"></span> Matchs précédents
+          </button>
+          <button type="button" class="nav-dropdown-item" data-study-section="standings">
+            <span class="dropdown-dot expert-dot"></span> Classements
+          </button>
+          <button type="button" class="nav-dropdown-item" data-study-section="rules">
+            <span class="dropdown-dot image-dot"></span> Règles LNH
+          </button>
+        </div>
+      </div>
 
       <!-- Groupe Survie -->
       <div class="nav-dropdown" id="nav-dropdown-survival">
@@ -179,11 +196,20 @@
       <div class="menu-card menu-card-static" id="menu-card-study">
         <div class="menu-card-top">
           <h3>Étude</h3>
-          <p>Consulte les fiches, photos, numéros, âges, trios et statistiques de l'alignement complet.</p>
+          <p>Consulte l'alignement et les statistiques, les matchs précédents, les classements LNH et le guide des règlements.</p>
         </div>
         <div class="menu-card-actions">
-          <button id="menu-start-study-btn" class="menu-action-btn primary-action">
-            Explorer l'équipe &rarr;
+          <button id="menu-start-study-roster-btn" class="menu-action-btn primary-action">
+            Alignement &amp; joueurs &rarr;
+          </button>
+          <button id="menu-start-study-games-btn" class="menu-action-btn remix-action">
+            Matchs précédents &rarr;
+          </button>
+          <button id="menu-start-study-standings-btn" class="menu-action-btn expert-action">
+            Classements LNH &rarr;
+          </button>
+          <button id="menu-start-study-rules-btn" class="menu-action-btn image-action">
+            Règles de la LNH &rarr;
           </button>
         </div>
       </div>
@@ -373,7 +399,7 @@
       <div id="guesses-container" class="guesses-body"></div>
     </div>
 
-   <!-- Carte finale -->
+    <!-- Carte finale -->
     <section id="result-card" class="result-card hidden">
       <div class="result-banner" id="result-banner"></div>
       <div id="challenge-end-summary" class="challenge-end-summary hidden">
@@ -424,38 +450,113 @@
     </section>
   </main>
 
-  <!-- VUE 3 : MODE ÉTUDE -->
+  <!-- VUE 3 : MODE ÉTUDE (4 sous-vues pilotées par le menu déroulant Étude) -->
   <section id="study-view" class="study-container hidden">
-    <div class="study-header">
-      <div>
-        <h2>Mode Étude — Alignement des Canadiens</h2>
+    <!-- Sous-vue 3.1 : Alignement des Canadiens -->
+    <div id="study-panel-roster" class="study-subpanel" data-study-panel="roster">
+      <div class="study-header">
+        <div>
+          <h2>Mode Étude — Alignement des Canadiens</h2>
+        </div>
+        <div class="study-header-controls">
+          <input
+            type="text"
+            id="study-search-input"
+            class="study-search"
+            placeholder="Filtrer par nom, numéro ou position..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="study-refresh-btn"
+            class="secondary-btn study-refresh-btn"
+            title="Recharger les dernières données depuis GitHub"
+          >
+            Actualiser
+          </button>
+        </div>
       </div>
-      <div class="study-header-controls">
-        <input
-          type="text"
-          id="study-search-input"
-          class="study-search"
-          placeholder="Filtrer par nom, numéro ou position..."
-          autocomplete="off"
-        />
-        <button
-          type="button"
-          id="study-refresh-btn"
-          class="secondary-btn study-refresh-btn"
-          title="Recharger les dernières données depuis GitHub"
-        >
-          Actualiser
-        </button>
-      </div>
+      <div id="study-directory-content" class="study-sections"></div>
     </div>
-    <div id="study-directory-content" class="study-sections"></div>
+
+    <!-- Sous-vue 3.2 : Matchs précédents -->
+    <div id="study-panel-games" class="study-subpanel hidden" data-study-panel="games">
+      <div class="study-header">
+        <div class="study-title-row">
+          <h2>Matchs précédents — Canadiens</h2>
+          <span id="study-games-record-pill" class="hud-pill hidden"></span>
+        </div>
+        <div class="study-header-controls study-header-controls-compact">
+          <button
+            type="button"
+            id="study-games-refresh-btn"
+            class="secondary-btn study-refresh-btn"
+            title="Recharger les dernières données depuis GitHub"
+          >
+            Actualiser
+          </button>
+        </div>
+      </div>
+      <div id="study-games-list" class="games-list"></div>
+    </div>
+
+    <!-- Sous-vue 3.3 : Classements LNH -->
+    <div id="study-panel-standings" class="study-subpanel hidden" data-study-panel="standings">
+      <div class="study-header">
+        <div>
+          <h2>Classements LNH</h2>
+        </div>
+        <div class="study-header-controls study-header-controls-compact">
+          <div id="standings-mode-toggle" class="stats-scope-toggle" role="group" aria-label="Mode d'affichage du classement">
+            <button type="button" class="scope-toggle-btn active" data-standings-mode="division">Par division</button>
+            <button type="button" class="scope-toggle-btn" data-standings-mode="league">Toutes les équipes</button>
+          </div>
+          <button
+            type="button"
+            id="study-standings-refresh-btn"
+            class="secondary-btn study-refresh-btn"
+            title="Recharger les dernières données depuis GitHub"
+          >
+            Actualiser
+          </button>
+        </div>
+      </div>
+      <div id="study-standings-content" class="standings-sections"></div>
+    </div>
+
+    <!-- Sous-vue 3.4 : Règles de la LNH -->
+    <div id="study-panel-rules" class="study-subpanel hidden" data-study-panel="rules">
+      <div class="study-header">
+        <div>
+          <h2>Règles de la LNH</h2>
+        </div>
+        <div class="study-header-controls">
+          <input
+            type="text"
+            id="rules-search-input"
+            class="study-search"
+            placeholder="Chercher en français ou anglais (ex: hors-jeu, icing, 69)..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="rules-collapse-all-btn"
+            class="secondary-btn study-refresh-btn"
+          >
+            Tout replier
+          </button>
+        </div>
+      </div>
+      <div id="rules-category-filters" class="rules-category-filters" role="group" aria-label="Filtrer par catégorie de règles"></div>
+      <div id="study-rules-content" class="rules-list"></div>
+    </div>
   </section>
 
   <!-- Fenêtre modale 1 : Liste rapide des joueurs (pendant une partie) -->
   <div id="roster-modal" class="modal-overlay hidden">
     <div class="modal-window">
       <div class="modal-header">
-        <h2>Alignement des Canadiens (25 joueurs)</h2>
+        <h2>Alignement des Canadiens</h2>
         <button id="close-modal-btn" class="close-btn" aria-label="Fermer">&times;</button>
       </div>
       <div id="roster-list-content" class="roster-sections"></div>
@@ -501,9 +602,14 @@
     </div>
   </div>
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/state.js"></script>
-  <script defer src="js/ui-components.js"></script>
-  <script defer src="js/game.js"></script>
+  <script defer src="js/data/players.js"></script>
+  <script defer src="js/data/clues.js"></script>
+  <script defer src="js/data/sync.js"></script>
+  <script defer src="js/game/state.js"></script>
+  <script defer src="js/game/challenges.js"></script>
+  <script defer src="js/study/modals.js"></script>
+  <script defer src="js/study/study-views.js"></script>
+  <script defer src="js/game/game.js"></script>
+  <script defer src="js/navigation.js"></script>
 </body>
 </html>

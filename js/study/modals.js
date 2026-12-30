@@ -1,6 +1,4 @@
-function normalizeStr(str) {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
+// Tri des unités, grilles de statistiques (LNH / Carrière / LAH), modales et Easter egg Arber Xhekaj
 
 const POS_SORT_ORDER = { AG: 1, C: 2, AD: 3, D: 4, G: 5 };
 const SHOOTS_SORT_ORDER = { G: 1, D: 2 };
@@ -32,8 +30,43 @@ function sortPlayersForUnit(players) {
   });
 }
 
-// --- CONSTRUCTION DES GRILLES DE STATISTIQUES HTML ---
+// --- GRILLES DE STATISTIQUES (LNH SAISON, CARRIÈRE, LAH / ROCKET) ---
+function buildAhlStatsHTML(player, compact = false) {
+  const ahl = getPlayerAhlStats(player);
+  if (!ahl) {
+    return `<div class="stat-box"><div class="stat-label">LAH 26-27</div><div class="stat-val">Aucune donnée</div></div>`;
+  }
+
+  if (ahl.isGoalie || player.posGroup === "GAR") {
+    const record = `${ahl.w ?? 0}-${ahl.l ?? 0}-${ahl.otl ?? 0}`;
+    return `
+      <div class="stat-box highlight-stat"><div class="stat-label">${compact ? "MJ" : "Matchs joués"}</div><div class="stat-val">${ahl.gp ?? 0}</div></div>
+      <div class="stat-box highlight-stat"><div class="stat-label">Fiche (V-D-DP)</div><div class="stat-val">${record}</div></div>
+      <div class="stat-box highlight-stat"><div class="stat-label">${compact ? "MOY" : "Moy. buts alloués"}</div><div class="stat-val">${ahl.gaa ?? "—"}</div></div>
+      <div class="stat-box highlight-stat"><div class="stat-label">% Arrêts</div><div class="stat-val">${ahl.svPct ?? "—"}</div></div>
+      <div class="stat-box"><div class="stat-label">Blanchis&shy;sages</div><div class="stat-val">${ahl.so ?? 0}</div></div>
+    `;
+  }
+
+  const pmVal = typeof ahl.plusMinus === "number"
+    ? (ahl.plusMinus > 0 ? `+${ahl.plusMinus}` : `${ahl.plusMinus}`)
+    : "—";
+
+  return `
+    <div class="stat-box"><div class="stat-label">${compact ? "MJ" : "Matchs joués"}</div><div class="stat-val">${ahl.gp ?? 0}</div></div>
+    <div class="stat-box highlight-stat"><div class="stat-label">Buts</div><div class="stat-val">${ahl.g ?? 0}</div></div>
+    <div class="stat-box highlight-stat"><div class="stat-label">Passes</div><div class="stat-val">${ahl.a ?? 0}</div></div>
+    <div class="stat-box highlight-stat"><div class="stat-label">Points</div><div class="stat-val">${ahl.pts ?? 0}</div></div>
+    <div class="stat-box"><div class="stat-label">${compact ? "+/-" : "Différen&shy;tiel (+/-)"}</div><div class="stat-val">${pmVal}</div></div>
+    <div class="stat-box"><div class="stat-label">${compact ? "PUN" : "Punitions (PUN)"}</div><div class="stat-val">${ahl.pim ?? 0} min</div></div>
+  `;
+}
+
 function buildSeasonStatsHTML(player, compact = false, scope = "season") {
+  if (scope === "ahl") {
+    return buildAhlStatsHTML(player, compact);
+  }
+
   const st = (scope === "career" ? player.careerStats : player.stats) || player.stats || {};
   if (player.posGroup === "GAR") {
     const record = `${st.w ?? 0}-${st.l ?? 0}-${st.otl ?? 0}`;
@@ -96,9 +129,12 @@ function buildSeasonStatsHTML(player, compact = false, scope = "season") {
   `;
 }
 
-// --- FENÊTRE MODALE 1 : LISTE DES JOUEURS EN PARTIE ---
+// --- MODALE 1 : LISTE RAPIDE DES JOUEURS EN PARTIE ---
+const rosterModal = document.getElementById("roster-modal");
+const studyProfileModal = document.getElementById("study-profile-modal");
+const statusModal = document.getElementById("status-modal");
+
 function openRosterModal() {
-  const rosterModal = document.getElementById("roster-modal");
   const rosterListContent = document.getElementById("roster-list-content");
   const modalHeaderTitle = rosterModal.querySelector(".modal-header h2");
   if (modalHeaderTitle) {
@@ -151,77 +187,8 @@ function openRosterModal() {
   rosterModal.classList.remove("hidden");
 }
 
-// --- VUE ÉTUDE ---
-function renderStudyDirectory(filterText = "") {
-  const studyDirectoryContent = document.getElementById("study-directory-content");
-  const query = normalizeStr(filterText.trim());
-  studyDirectoryContent.innerHTML = "";
-
-  UNITS_ORDER.forEach(unitName => {
-    const unitPlayers = sortPlayersForUnit(
-      PLAYERS.filter(p => {
-        if (p.unit !== unitName) return false;
-        if (!query) return true;
-        const specStr = formatSpecialTeams(p);
-        const outStatusStr = getPlayerOutStatus(p) || "";
-        return (
-          normalizeStr(p.name).includes(query) ||
-          String(p.number).includes(query) ||
-          normalizeStr(p.pos).includes(query) ||
-          normalizeStr(p.unit).includes(query) ||
-          normalizeStr(specStr).includes(query) ||
-          normalizeStr(outStatusStr).includes(query)
-        );
-      })
-    );
-
-    if (unitPlayers.length === 0) return;
-
-    const sectionTitle = UNIT_SECTION_TITLES[unitName] || unitName;
-    const section = document.createElement("div");
-    section.innerHTML = `<div class="unit-group-title">${sectionTitle}</div>`;
-
-    const grid = document.createElement("div");
-    grid.className = "study-cards-grid";
-
-    unitPlayers.forEach(player => {
-      const card = document.createElement("div");
-      card.className = "study-player-card";
-      const mugUrl = getPlayerPhotoUrl(player);
-      const fallbackUrl = getPlayerFallbackPhotoUrl(player);
-      const specText = formatSpecialTeams(player);
-      const outStatus = getPlayerOutStatus(player);
-      const outBadgeHTML = outStatus
-        ? `<div class="study-status-row"><span class="out-status-badge ${outStatus === "Blessé" ? "injured" : "scratched"}">${outStatus}</span></div>`
-        : "";
-
-      card.innerHTML = `
-        <img class="study-avatar" src="${mugUrl}" alt="${player.name}" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
-        <div class="study-info">
-          <div class="study-info-top">
-            <span class="roster-num">#${player.number}</span>
-            <h4>${player.name}</h4>
-          </div>
-          ${outBadgeHTML}
-          <div class="study-specs">
-            ${player.pos} • ${player.age} ans • Lancer ${player.shoots} • Unités spéc. : ${specText}
-          </div>
-          <div class="study-note">${player.note} (${player.hometown})</div>
-        </div>
-      `;
-
-      card.addEventListener("click", () => openStudyProfileModal(player));
-      grid.appendChild(card);
-    });
-
-    section.appendChild(grid);
-    studyDirectoryContent.appendChild(section);
-  });
-}
-
-// --- FENÊTRE MODALE 2 : FICHE AGRANDIE AVEC TOUTES LES STATISTIQUES ---
+// --- MODALE 2 : FICHE DÉTAILLÉE DU JOUEUR (MODE ÉTUDE) ---
 function openStudyProfileModal(player) {
-  const studyProfileModal = document.getElementById("study-profile-modal");
   const profileModalTitle = document.getElementById("profile-modal-title");
   const profileModalBody = document.getElementById("profile-modal-body");
 
@@ -230,11 +197,22 @@ function openStudyProfileModal(player) {
   const specText = formatSpecialTeams(player);
 
   const outStatus = getPlayerOutStatus(player);
-  const unitBadgeClass = outStatus
-    ? (outStatus === "Blessé" ? "status-injured" : "status-scratched")
-    : "";
-  const unitBadgeText = outStatus || player.unit;
-  const unitDetailText = outStatus ? `${player.unit} • ${outStatus}` : player.unit;
+  const inRocket = isPlayerInRocket(player);
+  const ahlStats = getPlayerAhlStats(player);
+
+  let unitBadgeClass = "";
+  let unitBadgeText = player.unit;
+  let unitDetailText = player.unit;
+
+  if (inRocket) {
+    unitBadgeClass = "status-rocket";
+    unitBadgeText = "Rocket de Laval";
+    unitDetailText = "Rocket de Laval (LAH)";
+  } else if (outStatus) {
+    unitBadgeClass = outStatus === "Blessé" ? "status-injured" : "status-scratched";
+    unitBadgeText = outStatus;
+    unitDetailText = `${player.unit} • ${outStatus}`;
+  }
 
   profileModalTitle.textContent = `Profil de ${player.name} (#${player.number})`;
 
@@ -257,7 +235,7 @@ function openStudyProfileModal(player) {
       <div class="profile-section-title">Informations de base</div>
       <div class="stats-grid">
         <div class="stat-box"><div class="stat-label">Position</div><div class="stat-val">${player.pos} (${player.posGroup})</div></div>
-        <div class="stat-box"><div class="stat-label">Unité (${player.unitGroup})</div><div class="stat-val">${unitDetailText}</div></div>
+        <div class="stat-box ${inRocket ? "status-rocket-box" : ""}"><div class="stat-label">Unité (${player.unitGroup})</div><div class="stat-val">${unitDetailText}</div></div>
         <div class="stat-box highlight-stat"><div class="stat-label">Unités spéciales</div><div class="stat-val">${specText}</div></div>
         <div class="stat-box"><div class="stat-label">Âge</div><div class="stat-val">${player.age} ans</div></div>
         <div class="stat-box"><div class="stat-label">Taille / Poids</div><div class="stat-val">${player.height} • ${player.weight} lb</div></div>
@@ -268,10 +246,11 @@ function openStudyProfileModal(player) {
 
     <div>
       <div class="profile-section-header-row">
-        <div class="profile-section-title" id="profile-stats-heading">Statistiques complètes — Saison 2026-2027</div>
+        <div class="profile-section-title" id="profile-stats-heading">Statistiques complètes — Saison 2026-2027 (LNH)</div>
         <div class="stats-scope-toggle" id="profile-stats-toggle" role="group" aria-label="Période des statistiques">
           <button type="button" class="scope-toggle-btn active" data-scope="season">Saison 26-27</button>
           <button type="button" class="scope-toggle-btn" data-scope="career">Carrière</button>
+          ${ahlStats ? `<button type="button" class="scope-toggle-btn" data-scope="ahl">Rocket (LAH)</button>` : ""}
         </div>
       </div>
       <div class="stats-grid season-stats-grid" id="profile-season-stats-grid">
@@ -290,10 +269,16 @@ function openStudyProfileModal(player) {
       toggleContainer.querySelectorAll(".scope-toggle-btn").forEach(b => {
         b.classList.toggle("active", b === btn);
       });
-      statsHeading.textContent =
-        scope === "career"
-          ? "Statistiques complètes — Carrière LNH"
-          : "Statistiques complètes — Saison 2026-2027";
+
+      if (scope === "career") {
+        statsHeading.textContent = "Statistiques complètes — Carrière LNH";
+      } else if (scope === "ahl") {
+        const teamLabel = ahlStats?.teamName || "Rocket de Laval";
+        statsHeading.textContent = `Statistiques — ${teamLabel} (LAH 2026-2027)`;
+      } else {
+        statsHeading.textContent = "Statistiques complètes — Saison 2026-2027 (LNH)";
+      }
+
       statsGrid.innerHTML = buildSeasonStatsHTML(player, false, scope);
 
       if (scope === "career" && typeof fetchPlayerCareerFromAPI === "function") {
@@ -311,11 +296,11 @@ function openStudyProfileModal(player) {
   studyProfileModal.classList.remove("hidden");
 }
 
-// --- FENÊTRE MODALE 3 : TABLEAU DE BORD #ADMIN ---
+// --- MODALE 3 : TABLEAU DE BORD #ADMIN ---
 const adminDispatchState = {
   running: false,
   message: "",
-  tone: "neutral" // "neutral" | "ok" | "err"
+  tone: "neutral"
 };
 
 function setAdminDispatchMessage(message, tone = "neutral") {
@@ -329,8 +314,15 @@ function setAdminDispatchMessage(message, tone = "neutral") {
   statusEl.classList.toggle("hidden", !message);
 }
 
+function closeAdminModal() {
+  if (statusModal) statusModal.classList.add("hidden");
+  if (window.location.hash === "#admin" && typeof buildHashForRoute === "function") {
+    const opt = currentView === "study" ? currentStudySection : null;
+    window.history.replaceState(null, "", buildHashForRoute(currentView, opt));
+  }
+}
+
 function openServiceStatusModal() {
-  const statusModal = document.getElementById("status-modal");
   const statusModalBody = document.getElementById("status-modal-body");
   if (!statusModal || !statusModalBody) return;
 
@@ -346,6 +338,10 @@ function openServiceStatusModal() {
   const injuredPlayers = PLAYERS
     .filter(p => p.unit === INJURED_UNIT)
     .map(p => `${p.name} (${getPlayerOutStatus(p)})`);
+  const rocketPlayers = PLAYERS
+    .filter(p => p.unit === ROCKET_UNIT)
+    .map(p => p.name);
+
   const storedToken = typeof getStoredGitHubToken === "function" ? getStoredGitHubToken() : "";
   const hasToken = Boolean(storedToken);
   const maskedHint = hasToken ? `Jeton enregistré (••••${storedToken.slice(-4)})` : "Colle ton Fine-grained PAT GitHub";
@@ -359,6 +355,10 @@ function openServiceStatusModal() {
       <div class="stat-box">
         <div class="stat-label">Dernière mise à jour (GitHub Actions)</div>
         <div class="stat-val">${formattedDate}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Matchs CH (n bornes)</div>
+        <div class="stat-val">${getTeamGP()} MJ</div>
       </div>
     </div>
 
@@ -397,7 +397,7 @@ function openServiceStatusModal() {
           id="admin-fast-reload-btn"
           class="secondary-btn"
           ${adminDispatchState.running ? "disabled" : ""}
-          title="Télécharge immédiatement le dernier nhl-data.json commité sans attendre GitHub Pages"
+          title="Télécharge immédiatement le dernier data/nhl-live.json commité sans attendre GitHub Pages"
         >
           Recharger depuis GitHub
         </button>
@@ -416,7 +416,7 @@ function openServiceStatusModal() {
       </thead>
       <tbody>
         <tr>
-          <td><strong>API LNH — Alignement & Positions</strong><br><small>api-web.nhle.com/v1/roster/MTL/current</small></td>
+          <td><strong>API LNH — Alignement &amp; Positions</strong><br><small>api-web.nhle.com/v1/roster/MTL/current</small></td>
           <td>${renderBadge(SERVICE_STATUS.nhlRoster?.ok)}</td>
           <td>${SERVICE_STATUS.nhlRoster?.detail || "—"}</td>
         </tr>
@@ -426,7 +426,7 @@ function openServiceStatusModal() {
           <td>${SERVICE_STATUS.nhlStats?.detail || "—"}</td>
         </tr>
         <tr>
-          <td><strong>API LNH — Statistiques Carrière</strong><br><small>api-web.nhle.com/v1/player/{id}/landing</small></td>
+          <td><strong>API LNH — Carrière &amp; LAH</strong><br><small>api-web.nhle.com/v1/player/{id}/landing</small></td>
           <td>${renderBadge(SERVICE_STATUS.nhlCareer?.ok)}</td>
           <td>${SERVICE_STATUS.nhlCareer?.detail || "—"}</td>
         </tr>
@@ -441,7 +441,17 @@ function openServiceStatusModal() {
           <td>${SERVICE_STATUS.nhlEdge?.detail || "—"}</td>
         </tr>
         <tr>
-          <td><strong>Daily Faceoff — Trios, SN/IN & Blessés</strong><br><small>dailyfaceoff.com/.../line-combinations</small></td>
+          <td><strong>API LNH — Classements</strong><br><small>api-web.nhle.com/v1/standings/now</small></td>
+          <td>${renderBadge(SERVICE_STATUS.nhlStandings?.ok)}</td>
+          <td>${SERVICE_STATUS.nhlStandings?.detail || "—"}</td>
+        </tr>
+        <tr>
+          <td><strong>API LNH — Matchs précédents</strong><br><small>api-web.nhle.com/v1/club-schedule-season/MTL/now</small></td>
+          <td>${renderBadge(SERVICE_STATUS.nhlSchedule?.ok)}</td>
+          <td>${SERVICE_STATUS.nhlSchedule?.detail || "—"}</td>
+        </tr>
+        <tr>
+          <td><strong>Daily Faceoff — Trios, SN/IN &amp; Blessés</strong><br><small>dailyfaceoff.com/.../line-combinations</small></td>
           <td>${renderBadge(SERVICE_STATUS.dailyFaceoff?.ok)}</td>
           <td>${SERVICE_STATUS.dailyFaceoff?.detail || "—"}</td>
         </tr>
@@ -449,8 +459,13 @@ function openServiceStatusModal() {
     </table>
 
     <div class="stat-box">
-      <div class="stat-label">Joueurs actuellement dans « Blessés / Hors de l'alignement » (${injuredPlayers.length})</div>
+      <div class="stat-label">Blessés / Hors de l'alignement (${injuredPlayers.length})</div>
       <div class="stat-val">${injuredPlayers.length > 0 ? injuredPlayers.join(", ") : "Aucun joueur hors alignement"}</div>
+    </div>
+
+    <div class="stat-box status-rocket-box">
+      <div class="stat-label">Rocket de Laval (${rocketPlayers.length})</div>
+      <div class="stat-val">${rocketPlayers.length > 0 ? rocketPlayers.join(", ") : "Aucun joueur suivi actuellement à Laval"}</div>
     </div>
   `;
 
@@ -519,13 +534,13 @@ function openServiceStatusModal() {
       adminDispatchState.running = true;
       if (triggerBtn) triggerBtn.disabled = true;
       fastReloadBtn.disabled = true;
-      setAdminDispatchMessage("Téléchargement rapide de nhl-data.json depuis GitHub...", "neutral");
+      setAdminDispatchMessage(`Téléchargement rapide de ${LIVE_DATA_PATH} depuis GitHub...`, "neutral");
 
       try {
         const res = await loadLatestDataFromGitHubRaw();
         adminDispatchState.running = false;
         adminDispatchState.message =
-          `Dernier nhl-data.json chargé depuis GitHub (commit ${res.sha.slice(0, 7)}).`;
+          `Dernier ${LIVE_DATA_PATH} chargé depuis GitHub (commit ${res.sha.slice(0, 7)}).`;
         adminDispatchState.tone = "ok";
         openServiceStatusModal();
       } catch (err) {
@@ -540,25 +555,26 @@ function openServiceStatusModal() {
   statusModal.classList.remove("hidden");
 }
 
-// --- COMPTE À REBOURS DE MINUIT ---
-function updateDailyCountdown() {
-  const dailyCountdownEl = document.getElementById("daily-countdown");
-  if (!dailyCountdownEl) return;
+// Fermeture des modales
+document.getElementById("close-modal-btn").addEventListener("click", () => rosterModal.classList.add("hidden"));
+rosterModal.addEventListener("click", e => {
+  if (e.target === rosterModal) rosterModal.classList.add("hidden");
+});
 
-  const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
-  const diffMs = Math.max(0, midnight - now);
+document.getElementById("close-profile-modal-btn").addEventListener("click", () => studyProfileModal.classList.add("hidden"));
+studyProfileModal.addEventListener("click", e => {
+  if (e.target === studyProfileModal) studyProfileModal.classList.add("hidden");
+});
 
-  const hours = String(Math.floor(diffMs / 3600000)).padStart(2, "0");
-  const minutes = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, "0");
-  const seconds = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, "0");
-
-  dailyCountdownEl.textContent = `${hours}:${minutes}:${seconds}`;
+const closeStatusModalBtn = document.getElementById("close-status-modal-btn");
+if (closeStatusModalBtn) {
+  closeStatusModalBtn.addEventListener("click", closeAdminModal);
 }
-
-setInterval(updateDailyCountdown, 1000);
-updateDailyCountdown();
+if (statusModal) {
+  statusModal.addEventListener("click", e => {
+    if (e.target === statusModal) closeAdminModal();
+  });
+}
 
 // --- EASTER EGG ARBER XHEKAJ (#72) ---
 const ARBER_XHEKAJ_ID = 8482964;

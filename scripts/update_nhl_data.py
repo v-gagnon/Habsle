@@ -3,9 +3,11 @@
 Script quotidien pour Habsle :
 1. Récupère l'alignement (et les positions) depuis l'API LNH (roster/MTL/current)
 2. Récupère les statistiques de la saison depuis l'API LNH (club-stats/MTL/now)
-3. Récupère les statistiques en carrière de chaque joueur en parallèle (player/{id}/landing)
+3. Récupère les fiches joueur (carrière, stats LAH saison courante, portrait) en parallèle (player/{id}/landing)
 4. Récupère les trios, paires, blessés et unités spéciales (SN 1, SN 2, IN 1, IN 2) sur Daily Faceoff
-5. Enregistre le tout dans nhl-data.json avec un rapport d'état (meta) pour #admin.
+5. Récupère les statistiques temps réel et NHL EDGE
+6. Récupère les classements LNH (standings/now) et les matchs précédents du CH (club-schedule-season + gamecenter)
+7. Enregistre le tout dans data/nhl-live.json avec un rapport d'état (meta) pour #admin.
 """
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,10 +20,14 @@ import ssl
 import unicodedata
 import urllib.request
 import urllib.parse
+import urllib.error
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_JS_PATH = ROOT_DIR / "js" / "data.js"
-OUTPUT_JSON_PATH = ROOT_DIR / "nhl-data.json"
+DATA_DIR = ROOT_DIR / "data"
+PLAYERS_JS_PATH = ROOT_DIR / "js" / "data" / "players.js"
+LEGACY_DATA_JS_PATH = ROOT_DIR / "js" / "data.js"
+OUTPUT_JSON_PATH = DATA_DIR / "nhl-live.json"
+LEGACY_JSON_PATH = ROOT_DIR / "nhl-data.json"
 
 NHL_SEARCH_URL = "https://search.d3.nhle.com/api/v1/search/player?culture=en-us&limit=5&q={query}"
 NHL_ROSTER_URL = "https://api-web.nhle.com/v1/roster/MTL/current"
@@ -30,7 +36,14 @@ NHL_PLAYER_URL = "https://api-web.nhle.com/v1/player/{pid}/landing"
 NHL_REALTIME_URL = "https://api.nhle.com/stats/rest/en/skater/realtime"
 NHL_EDGE_SKATER_URL = "https://api-web.nhle.com/v1/edge/skater-detail/{pid}/now"
 NHL_EDGE_SKATER_SEASON_URL = "https://api-web.nhle.com/v1/edge/skater-detail/{pid}/{season}/{game_type}"
+NHL_SCHEDULE_URL = "https://api-web.nhle.com/v1/club-schedule-season/MTL/now"
+NHL_GAMECENTER_LANDING_URL = "https://api-web.nhle.com/v1/gamecenter/{game_id}/landing"
+NHL_STANDINGS_URL = "https://api-web.nhle.com/v1/standings/now"
 DAILY_FACEOFF_URL = "https://www.dailyfaceoff.com/teams/montreal-canadiens/line-combinations"
+
+# 4 joueurs clés suivis entre Montréal et le Rocket de Laval :
+# David Reinbacher (8484220), Florian Xhekaj (8484403), Owen Beck (8483424), Adam Engström (8483686)
+ROCKET_WATCH_IDS = {8484220, 8484403, 8483424, 8483686}
 
 HEADERS = {
     "User-Agent": (
@@ -72,6 +85,15 @@ INJURY_GROUPS = {"ir", "ltir", "out", "injured", "inj"}
 SCRATCH_GROUPS = {"scratch", "scratches", "extra", "extras", "healthy_scratch"}
 
 
+def text_val(val) -> str:
+    """Extrait proprement une chaîne depuis un objet LNH {'default': '...'} ou une str."""
+    if isinstance(val, dict):
+        return str(val.get("default") or val.get("fr") or "").strip()
+    if val is None:
+        return ""
+    return str(val).strip()
+
+
 def normalize_name(name: str) -> str:
     nfd = unicodedata.normalize("NFD", name or "")
     clean = "".join(c for c in nfd if unicodedata.category(c) != "Mn")
@@ -81,7 +103,6 @@ def normalize_name(name: str) -> str:
 
 def create_ssl_context():
     ctx = ssl.create_default_context()
-    # Charge le paquet de certificats système natif de macOS s'il est présent
     macos_cert = Path("/etc/ssl/cert.pem")
     if macos_cert.exists():
         try:
@@ -89,6 +110,7 @@ def create_ssl_context():
         except Exception:
             pass
     return ctx
+
 
 SSL_CTX = create_ssl_context()
 FALLBACK_SSL_CTX = ssl._create_unverified_context()
@@ -115,33 +137,120 @@ def fetch_text(url: str, timeout: int = 15) -> str:
 
 
 def load_previous_nhl_data() -> dict:
-    if OUTPUT_JSON_PATH.exists():
-        try:
-            return json.loads(OUTPUT_JSON_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+    for path in (OUTPUT_JSON_PATH, LEGACY_JSON_PATH):
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                pass
     return {}
 
 
-def extract_ids_from_data_js() -> set[int]:
-    ids = set()
-    if DATA_JS_PATH.exists():
-        content = DATA_JS_PATH.read_text(encoding="utf-8")
+def extract_ids_from_players_js() -> set[int]:
+    ids = set(ROCKET_WATCH_IDS)
+    source_path = PLAYERS_JS_PATH if PLAYERS_JS_PATH.exists() else LEGACY_DATA_JS_PATH
+    if source_path.exists():
+        content = source_path.read_text(encoding="utf-8")
         for match in re.findall(r"id:\s*(\d+)", content):
             ids.add(int(match))
     return ids
 
 
-def fetch_career_for_player(pid: int):
+def _extract_ahl_season_entry(season_totals: list, season_id: str):
+    """Extrait les statistiques LAH de la saison régulière courante depuis seasonTotals."""
+    if not isinstance(season_totals, list):
+        return None
+
+    ahl_rows = [
+        row for row in season_totals
+        if isinstance(row, dict)
+        and str(row.get("season", "")) == str(season_id)
+        and row.get("gameTypeId") == 2
+        and (row.get("leagueAbbrev") or "").upper() == "AHL"
+    ]
+    if not ahl_rows:
+        return None
+
+    # Priorise le Rocket de Laval s'il y a plusieurs entrées (sinon prend la dernière)
+    row = next(
+        (r for r in ahl_rows if "laval" in text_val(r.get("teamName")).lower()),
+        ahl_rows[-1],
+    )
+
+    is_goalie = any(k in row for k in ("goalsAgainstAvg", "savePctg", "wins"))
+    if is_goalie:
+        return {
+            "teamName": text_val(row.get("teamName")) or "Rocket de Laval",
+            "isGoalie": True,
+            "gp": row.get("gamesPlayed", 0),
+            "w": row.get("wins", 0),
+            "l": row.get("losses", 0),
+            "otl": row.get("otLosses", 0),
+            "gaa": f"{row['goalsAgainstAvg']:.2f}" if isinstance(row.get("goalsAgainstAvg"), (int, float)) else "—",
+            "svPct": f"{row['savePctg']:.3f}".lstrip("0") if isinstance(row.get("savePctg"), (int, float)) else "—",
+            "so": row.get("shutouts", 0),
+        }
+
+    return {
+        "teamName": text_val(row.get("teamName")) or "Rocket de Laval",
+        "isGoalie": False,
+        "gp": row.get("gamesPlayed", 0),
+        "g": row.get("goals", 0),
+        "a": row.get("assists", 0),
+        "pts": row.get("points", 0),
+        "plusMinus": row.get("plusMinus"),
+        "pim": row.get("pim", 0),
+    }
+
+
+def fetch_player_landing_bundle(pid: int, season_id: str):
+    """Récupère carrière, stats LAH de la saison et métadonnées portrait en un seul appel."""
     url = NHL_PLAYER_URL.format(pid=pid)
     try:
         data = fetch_json(url, timeout=12)
+        if not isinstance(data, dict):
+            return str(pid), None, None, None
+
         reg = data.get("careerTotals", {}).get("regularSeason")
-        if isinstance(reg, dict):
-            return str(pid), reg
+        career = reg if isinstance(reg, dict) else None
+        ahl = _extract_ahl_season_entry(data.get("seasonTotals", []), season_id)
+
+        profile = {
+            "headshot": data.get("headshot"),
+            "sweaterNumber": data.get("sweaterNumber"),
+            "position": data.get("position"),
+            "shootsCatches": data.get("shootsCatches"),
+            "heightInInches": data.get("heightInInches"),
+            "weightInPounds": data.get("weightInPounds"),
+            "birthDate": data.get("birthDate"),
+            "birthCountry": data.get("birthCountry"),
+        }
+        profile = {k: v for k, v in profile.items() if v is not None}
+
+        return str(pid), career, ahl, (profile or None)
     except Exception as e:
-        print(f"[Carrière LNH] Erreur pour {pid}: {e}", file=sys.stderr)
-    return str(pid), None
+        print(f"[Landing LNH] Erreur pour {pid}: {e}", file=sys.stderr)
+    return str(pid), None, None, None
+
+
+def merge_preserved_club_stats(fresh_stats: dict, prev_stats: dict, tracked_ids: set[int]) -> dict:
+    """Conserve les stats LNH déjà connues d'un joueur suivi s'il disparaît de club-stats."""
+    if not isinstance(fresh_stats, dict) or not isinstance(prev_stats, dict):
+        return fresh_stats
+
+    merged = dict(fresh_stats)
+    for key in ("skaters", "goalies"):
+        fresh_list = list(fresh_stats.get(key) or [])
+        fresh_ids = {int(item["playerId"]) for item in fresh_list if "playerId" in item}
+        for old_item in (prev_stats.get(key) or []):
+            pid = old_item.get("playerId")
+            if pid is not None and int(pid) in tracked_ids and int(pid) not in fresh_ids:
+                fresh_list.append(old_item)
+                fresh_ids.add(int(pid))
+        merged[key] = fresh_list
+
+    return merged
+
 
 def _extract_realtime_map(rows: list) -> dict:
     result = {}
@@ -158,71 +267,105 @@ def _extract_realtime_map(rows: list) -> dict:
     return result
 
 
-def fetch_realtime_stats(player_ids: set[int], season_id: str, game_type: int = 2) -> dict:
-    """Récupère hits, blockedShots et takeaways (saison et carrière) via api.nhle.com."""
-    ids_csv = ",".join(str(pid) for pid in sorted(player_ids))
-    season_map = {}
-    career_map = {}
+def _build_realtime_url(cayenne_exp: str, start: int = 0, limit: int = 100) -> str:
+    sort_param = json.dumps(
+        [
+            {"property": "hits", "direction": "DESC"},
+            {"property": "playerId", "direction": "ASC"},
+        ],
+        separators=(",", ":"),
+    )
+    params = {
+        "isAggregate": "false",
+        "isGame": "false",
+        "sort": sort_param,
+        "start": str(start),
+        "limit": str(limit),
+        "factCayenneExp": "gamesPlayed>=1",
+        "cayenneExp": cayenne_exp,
+    }
+    return f"{NHL_REALTIME_URL}?{urllib.parse.urlencode(params, quote_via=urllib.parse.quote)}"
 
-    # 1. Saison en cours : essai par playerId in (...), repli par franchiseId=1 (MTL)
-    season_queries = [
-        f"seasonId={season_id} and gameTypeId={game_type} and playerId in ({ids_csv})",
-        f"seasonId={season_id} and gameTypeId={game_type} and franchiseId=1",
-    ]
-    for q in season_queries:
+
+def _format_http_error(err: Exception) -> str:
+    if isinstance(err, urllib.error.HTTPError):
         try:
-            url = (
-                f"{NHL_REALTIME_URL}?isAggregate=false&isGame=false&limit=100"
-                f"&cayenneExp={urllib.parse.quote(q)}"
-            )
-            payload = fetch_json(url, timeout=15)
-            rows = payload.get("data", []) if isinstance(payload, dict) else []
-            if rows:
-                season_map = _extract_realtime_map(rows)
-                break
-        except Exception as e:
-            print(f"[Realtime Saison LNH] Essai échoué ({q}): {e}", file=sys.stderr)
+            body = err.read().decode("utf-8", errors="ignore").strip()
+            if body:
+                return f"{err} — {body[:200]}"
+        except Exception:
+            pass
+    return str(err)
 
-    # 2. Carrière (saison régulière agrégée)
+
+def fetch_realtime_stats(
+    player_ids: set[int],
+    season_id: str,
+    game_type: int = 2,
+    prev_realtime: dict | None = None,
+) -> tuple[dict, int]:
+    """Récupère hits, blockedShots et takeaways (format strict NHL.com déc. 2026) et met à jour la carrière par delta."""
+    prev_season = (prev_realtime or {}).get("season") or {}
+    prev_career = (prev_realtime or {}).get("career") or {}
+    wanted_ids = {str(pid) for pid in player_ids}
+    fresh_season_map = {}
+
+    # 1. Essai rapide en 1 requête filtrée sur la franchise des Canadiens (franchiseId=1)
+    mtl_cayenne = (
+        f"franchiseId=1 and gameTypeId={game_type} "
+        f"and seasonId<={season_id} and seasonId>={season_id}"
+    )
     try:
-        q = f"gameTypeId=2 and playerId in ({ids_csv})"
-        url = (
-            f"{NHL_REALTIME_URL}?isAggregate=true&isGame=false&limit=100"
-            f"&cayenneExp={urllib.parse.quote(q)}"
-        )
-        payload = fetch_json(url, timeout=15)
+        payload = fetch_json(_build_realtime_url(mtl_cayenne, start=0, limit=100), timeout=15)
         rows = payload.get("data", []) if isinstance(payload, dict) else []
-        career_map = _extract_realtime_map(rows)
+        if rows:
+            fresh_season_map = _extract_realtime_map(rows)
     except Exception as e:
-        print(f"[Realtime Carrière LNH] Erreur lot : {e}", file=sys.stderr)
+        print(f"[Realtime Saison LNH] Essai MTL échoué : {_format_http_error(e)}", file=sys.stderr)
 
-    # Repli par joueur si la requête groupée carrière n'a rien renvoyé
-    if not career_map and player_ids:
-        def _fetch_one_career_rt(pid: int):
-            q_one = f"gameTypeId=2 and playerId={pid}"
-            url_one = (
-                f"{NHL_REALTIME_URL}?isAggregate=true&isGame=false&limit=1"
-                f"&cayenneExp={urllib.parse.quote(q_one)}"
-            )
+    # 2. Repli paginé (tranches de 100) sur toute la ligue, filtré localement sur nos joueurs
+    if not fresh_season_map:
+        league_cayenne = (
+            f"gameTypeId={game_type} "
+            f"and seasonId<={season_id} and seasonId>={season_id}"
+        )
+        start = 0
+        total = None
+        while total is None or start < total:
             try:
-                p = fetch_json(url_one, timeout=10)
-                r = p.get("data", []) if isinstance(p, dict) else []
-                if r:
-                    return str(pid), _extract_realtime_map(r).get(str(pid))
-            except Exception:
-                pass
-            return str(pid), None
+                payload = fetch_json(_build_realtime_url(league_cayenne, start=start, limit=100), timeout=15)
+                rows = payload.get("data", []) if isinstance(payload, dict) else []
+                total = int(payload.get("total") or 0) if isinstance(payload, dict) else 0
+                if not rows:
+                    break
+                page_map = _extract_realtime_map(rows)
+                for pid_str, entry in page_map.items():
+                    if pid_str in wanted_ids:
+                        fresh_season_map[pid_str] = entry
+                start += 100
+            except Exception as e:
+                print(f"[Realtime Saison LNH] Pagination échouée (start={start}) : {_format_http_error(e)}", file=sys.stderr)
+                break
 
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            for pid_str, entry in pool.map(_fetch_one_career_rt, sorted(player_ids)):
-                if entry:
-                    career_map[pid_str] = entry
+    # Fusionne avec le cache précédent pour préserver les joueurs suivis cédés à Laval
+    merged_season = {k: dict(v) for k, v in prev_season.items() if isinstance(v, dict)}
+    merged_season.update(fresh_season_map)
 
-    return {"season": season_map, "career": career_map}
+    # Mise à jour incrémentale (delta) des totaux en carrière sans perdre les saisons hors-MTL
+    merged_career = {k: dict(v) for k, v in prev_career.items() if isinstance(v, dict)}
+    for pid_str, new_entry in fresh_season_map.items():
+        if pid_str in merged_career and pid_str in prev_season:
+            old_s = prev_season[pid_str]
+            for field in ("hits", "blockedShots", "takeaways", "giveaways"):
+                delta = max(0, (new_entry.get(field) or 0) - (old_s.get(field) or 0))
+                merged_career[pid_str][field] = (merged_career[pid_str].get(field) or 0) + delta
+        elif pid_str not in merged_career:
+            merged_career[pid_str] = dict(new_entry)
+
+    return {"season": merged_season, "career": merged_career}, len(fresh_season_map)
 
 
 def _extract_speed_kmh(val):
-    """Extrait une vitesse en km/h depuis un objet NHL EDGE {metric, imperial} ou un nombre."""
     if isinstance(val, dict):
         if isinstance(val.get("metric"), (int, float)) and val["metric"] > 0:
             return round(float(val["metric"]), 1)
@@ -269,6 +412,217 @@ def fetch_edge_for_skater(pid: int, season_id: str, game_type: int = 2):
             continue
     return str(pid), None
 
+
+def _format_player_name_from_goal(obj: dict) -> str:
+    first = text_val(obj.get("firstName"))
+    last = text_val(obj.get("lastName"))
+    if first and last:
+        return f"{first} {last}"
+    return text_val(obj.get("name")) or "Inconnu"
+
+
+def _compute_result_code(mtl_score: int, opp_score: int, last_period_type: str) -> str:
+    is_win = mtl_score > opp_score
+    pt = (last_period_type or "REG").upper()
+    if pt == "OT":
+        return "V.P." if is_win else "D.P."
+    if pt == "SO":
+        return "V.F." if is_win else "D.F."
+    return "V" if is_win else "D"
+
+
+def _fetch_game_details(game_id: int) -> dict:
+    """Récupère les buts et les 3 étoiles d'un match via gamecenter/{id}/landing."""
+    data = fetch_json(NHL_GAMECENTER_LANDING_URL.format(game_id=game_id), timeout=12)
+    summary = data.get("summary") or {}
+
+    goals = []
+    for period_block in (summary.get("scoring") or []):
+        p_desc = period_block.get("periodDescriptor") or {}
+        p_num = p_desc.get("number", 0)
+        p_type = (p_desc.get("periodType") or "REG").upper()
+
+        for g in (period_block.get("goals") or []):
+            assists = [
+                _format_player_name_from_goal(a)
+                for a in (g.get("assists") or [])
+                if isinstance(a, dict)
+            ]
+            goals.append({
+                "period": p_num,
+                "periodType": p_type,
+                "time": g.get("timeInPeriod") or "",
+                "team": text_val(g.get("teamAbbrev")),
+                "scorer": _format_player_name_from_goal(g),
+                "scorerId": g.get("playerId"),
+                "assists": assists,
+                "strength": (g.get("strength") or "ev").lower(),
+                "goalModifier": (g.get("goalModifier") or "none").lower(),
+            })
+
+    three_stars = []
+    for s in (summary.get("threeStars") or []):
+        if not isinstance(s, dict):
+            continue
+        star_name = text_val(s.get("name")) or _format_player_name_from_goal(s)
+        three_stars.append({
+            "star": s.get("star"),
+            "name": star_name,
+            "team": text_val(s.get("teamAbbrev")),
+            "position": s.get("position") or "",
+            "sweaterNo": s.get("sweaterNo"),
+        })
+
+    three_stars.sort(key=lambda x: x.get("star") or 99)
+    return {"goals": goals, "threeStars": three_stars}
+
+
+def fetch_mtl_games(prev_games: list) -> tuple[list, int]:
+    """Récupère les matchs complétés du CH (du plus récent au plus ancien) de façon incrémentale."""
+    schedule = fetch_json(NHL_SCHEDULE_URL, timeout=15)
+    raw_games = schedule.get("games") or []
+
+    prev_by_id = {
+        int(g["id"]): g
+        for g in (prev_games or [])
+        if isinstance(g, dict) and g.get("id") is not None
+    }
+
+    today_utc = datetime.now(timezone.utc).date()
+    base_games = []
+    to_fetch_ids = []
+
+    for g in raw_games:
+        game_type = g.get("gameType")
+        if game_type not in (2, 3):
+            continue
+        state = (g.get("gameState") or "").upper()
+        if state not in ("OFF", "FINAL"):
+            continue
+
+        gid = int(g["id"])
+        home = g.get("homeTeam") or {}
+        away = g.get("awayTeam") or {}
+        home_abbrev = text_val(home.get("abbrev"))
+        away_abbrev = text_val(away.get("abbrev"))
+        is_home = home_abbrev == "MTL"
+
+        mtl_team = home if is_home else away
+        opp_team = away if is_home else home
+        mtl_score = int(mtl_team.get("score") or 0)
+        opp_score = int(opp_team.get("score") or 0)
+        outcome_type = (
+            (g.get("gameOutcome") or {}).get("lastPeriodType")
+            or (g.get("periodDescriptor") or {}).get("periodType")
+            or "REG"
+        ).upper()
+        game_date = g.get("gameDate") or ""
+
+        entry = {
+            "id": gid,
+            "date": game_date,
+            "gameType": game_type,
+            "isHome": is_home,
+            "opponent": text_val(opp_team.get("abbrev")),
+            "mtlScore": mtl_score,
+            "oppScore": opp_score,
+            "outcome": outcome_type,
+            "result": _compute_result_code(mtl_score, opp_score, outcome_type),
+        }
+
+        cached = prev_by_id.get(gid)
+        is_recent = False
+        if game_date:
+            try:
+                days_ago = (today_utc - datetime.strptime(game_date, "%Y-%m-%d").date()).days
+                is_recent = days_ago <= 2
+            except ValueError:
+                pass
+
+        has_complete_cache = (
+            cached is not None
+            and isinstance(cached.get("goals"), list)
+            and (len(cached.get("threeStars") or []) >= 3 or not is_recent)
+            and cached.get("mtlScore") == mtl_score
+            and cached.get("oppScore") == opp_score
+        )
+
+        if has_complete_cache:
+            entry["goals"] = cached["goals"]
+            entry["threeStars"] = cached.get("threeStars", [])
+        else:
+            to_fetch_ids.append(gid)
+
+        base_games.append(entry)
+
+    fetched_details = {}
+    if to_fetch_ids:
+        def _safe_fetch(gid: int):
+            try:
+                return gid, _fetch_game_details(gid)
+            except Exception as e:
+                print(f"[Gamecenter LNH] Erreur pour {gid}: {e}", file=sys.stderr)
+                return gid, None
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for gid, details in pool.map(_safe_fetch, to_fetch_ids):
+                if details is not None:
+                    fetched_details[gid] = details
+
+    for entry in base_games:
+        gid = entry["id"]
+        if gid in fetched_details:
+            entry["goals"] = fetched_details[gid]["goals"]
+            entry["threeStars"] = fetched_details[gid]["threeStars"]
+        elif "goals" not in entry:
+            cached = prev_by_id.get(gid) or {}
+            entry["goals"] = cached.get("goals", [])
+            entry["threeStars"] = cached.get("threeStars", [])
+
+    # Du plus récent au plus ancien
+    base_games.sort(key=lambda x: (x.get("date", ""), x.get("id", 0)), reverse=True)
+    return base_games, len(fetched_details)
+
+
+def fetch_standings() -> tuple[list, int | None]:
+    """Récupère les classements des 32 équipes via standings/now."""
+    payload = fetch_json(NHL_STANDINGS_URL, timeout=15)
+    raw_rows = payload.get("standings") or []
+
+    standings = []
+    mtl_gp = None
+
+    for row in raw_rows:
+        abbrev = text_val(row.get("teamAbbrev"))
+        if not abbrev:
+            continue
+
+        gp = int(row.get("gamesPlayed") or 0)
+        if abbrev == "MTL":
+            mtl_gp = gp
+
+        standings.append({
+            "abbrev": abbrev,
+            "logo": row.get("teamLogo") or "",
+            "division": row.get("divisionName") or "",
+            "conference": row.get("conferenceName") or "",
+            "divisionSeq": int(row.get("divisionSequence") or 0),
+            "wildcardSeq": int(row.get("wildcardSequence") or 0),
+            "leagueSeq": int(row.get("leagueSequence") or 0),
+            "gp": gp,
+            "w": int(row.get("wins") or 0),
+            "l": int(row.get("losses") or 0),
+            "otl": int(row.get("otLosses") or 0),
+            "pts": int(row.get("points") or 0),
+            "goalDiff": int(row.get("goalDifferential") or 0),
+            "streakCode": row.get("streakCode") or "",
+            "streakCount": int(row.get("streakCount") or 0),
+        })
+
+    standings.sort(key=lambda x: (x["leagueSeq"] or 99, -x["pts"]))
+    return standings, mtl_gp
+
+
 def find_df_players_list(node):
     if isinstance(node, dict):
         if "players" in node and isinstance(node["players"], list) and len(node["players"]) >= 10:
@@ -286,10 +640,10 @@ def find_df_players_list(node):
                 return found
     return None
 
+
 def fetch_daily_faceoff_html() -> str:
     last_err = None
 
-    # 1. Essai avec curl_cffi (imite l'empreinte TLS/HTTP2 de Chrome sur GitHub Actions)
     try:
         from curl_cffi import requests as cffi_requests
         resp = cffi_requests.get(DAILY_FACEOFF_URL, impersonate="chrome", timeout=15)
@@ -301,7 +655,6 @@ def fetch_daily_faceoff_html() -> str:
     except Exception as e:
         last_err = e
 
-    # 2. Essai direct standard (fonctionne directement sur Mac)
     try:
         html = fetch_text(DAILY_FACEOFF_URL, timeout=15)
         if "__NEXT_DATA__" in html:
@@ -309,7 +662,6 @@ def fetch_daily_faceoff_html() -> str:
     except Exception as e:
         last_err = e
 
-    # 3. Repli via relais web si l'IP de GitHub Actions reçoit un 403
     encoded_url = urllib.parse.quote(DAILY_FACEOFF_URL, safe="")
     proxy_urls = [
         f"https://api.allorigins.win/raw?url={encoded_url}",
@@ -324,6 +676,7 @@ def fetch_daily_faceoff_html() -> str:
             last_err = e
 
     raise last_err or RuntimeError("Impossible de récupérer Daily Faceoff")
+
 
 def fetch_daily_faceoff_lines():
     html = fetch_daily_faceoff_html()
@@ -389,7 +742,6 @@ def fetch_daily_faceoff_lines():
             except (ValueError, TypeError):
                 pass
 
-    # Tri SN avant IN et détermination du statut hors alignement
     order = {"SN 1": 1, "SN 2": 2, "IN 1": 3, "IN 2": 4}
     for info in lines.values():
         if info["specialTeams"]:
@@ -405,6 +757,7 @@ def fetch_daily_faceoff_lines():
 
     return lines
 
+
 def names_match(key_a: str, key_b: str) -> bool:
     if not key_a or not key_b:
         return False
@@ -417,7 +770,7 @@ def names_match(key_a: str, key_b: str) -> bool:
     return parts_a[0][0] == parts_b[0][0] and parts_a[-1] == parts_b[-1]
 
 
-def enrich_missing_df_players(lines_data: dict, roster_data: dict, career_data: dict):
+def enrich_missing_df_players(lines_data: dict, roster_data: dict, career_data: dict, ahl_data: dict, season_id: str):
     """Cherche dans l'API LNH tout joueur présent sur Daily Faceoff mais absent de roster_data."""
     if not isinstance(lines_data, dict) or not isinstance(roster_data, dict):
         return
@@ -425,14 +778,14 @@ def enrich_missing_df_players(lines_data: dict, roster_data: dict, career_data: 
     existing_keys = set()
     for group in ("forwards", "defensemen", "goalies"):
         for p in roster_data.get(group, []):
-            full_name = f"{p.get('firstName', {}).get('default', '')} {p.get('lastName', {}).get('default', '')}"
+            full_name = f"{text_val(p.get('firstName'))} {text_val(p.get('lastName'))}"
             existing_keys.add(normalize_name(full_name))
 
     for df_key, df_info in lines_data.items():
         if any(names_match(df_key, ek) for ek in existing_keys):
             for group in ("forwards", "defensemen", "goalies"):
                 for p in roster_data.get(group, []):
-                    full_name = f"{p.get('firstName', {}).get('default', '')} {p.get('lastName', {}).get('default', '')}"
+                    full_name = f"{text_val(p.get('firstName'))} {text_val(p.get('lastName'))}"
                     if names_match(df_key, normalize_name(full_name)):
                         df_info["id"] = p.get("id")
             continue
@@ -478,10 +831,16 @@ def enrich_missing_df_players(lines_data: dict, roster_data: dict, career_data: 
             reg = landing.get("careerTotals", {}).get("regularSeason")
             if isinstance(reg, dict):
                 career_data[str(pid)] = reg
+
+            ahl = _extract_ahl_season_entry(landing.get("seasonTotals", []), season_id)
+            if ahl is not None:
+                ahl_data[str(pid)] = ahl
         except Exception as e:
             print(f"[Enrichissement DF -> LNH] Erreur pour {raw_name}: {e}", file=sys.stderr)
-            
+
+
 def main():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     prev = load_previous_nhl_data()
     services_status = {}
 
@@ -507,9 +866,11 @@ def main():
             "detail": f"Échec API ({e}) — cache conservé",
         }
 
-    # 2. Statistiques Saison LNH
+    # 2. Statistiques Saison LNH (avec conservation des joueurs suivis renvoyés à Laval)
+    tracked_ids = extract_ids_from_players_js()
     try:
-        stats_data = fetch_json(NHL_STATS_URL)
+        fresh_stats = fetch_json(NHL_STATS_URL)
+        stats_data = merge_preserved_club_stats(fresh_stats, prev.get("stats", {}), tracked_ids)
         s_count = len(stats_data.get("skaters", [])) + len(stats_data.get("goalies", []))
         services_status["nhlStats"] = {
             "ok": s_count > 0,
@@ -525,8 +886,11 @@ def main():
             "detail": f"Échec API ({e}) — cache conservé",
         }
 
-    # 3. Statistiques Carrière LNH (en parallèle)
-    all_ids = extract_ids_from_data_js()
+    season_id = str(stats_data.get("season", "20262027"))
+    game_type = int(stats_data.get("gameType", 2))
+
+    # 3. Fiches joueur : Carrière LNH + Stats LAH (Rocket) + Portraits (en parallèle)
+    all_ids = set(tracked_ids)
     for group in ("forwards", "defensemen", "goalies"):
         for p in roster_data.get(group, []):
             if "id" in p:
@@ -537,26 +901,35 @@ def main():
                 all_ids.add(int(p["playerId"]))
 
     career_data = dict(prev.get("career", {}))
+    ahl_data = dict(prev.get("ahlStats", {}))
+    profiles_data = dict(prev.get("profiles", {}))
     fetched_career_count = 0
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [pool.submit(fetch_career_for_player, pid) for pid in sorted(all_ids)]
+        futures = [
+            pool.submit(fetch_player_landing_bundle, pid, season_id)
+            for pid in sorted(all_ids)
+        ]
         for fut in as_completed(futures):
-            pid_str, reg = fut.result()
+            pid_str, reg, ahl, profile = fut.result()
             if reg is not None:
                 career_data[pid_str] = reg
                 fetched_career_count += 1
+            if ahl is not None:
+                ahl_data[pid_str] = ahl
+            if profile is not None:
+                profiles_data[pid_str] = profile
 
     services_status["nhlCareer"] = {
         "ok": fetched_career_count > 0,
         "count": fetched_career_count,
-        "detail": f"Opérationnel ({fetched_career_count}/{len(all_ids)} fiches carrière à jour)",
+        "detail": f"Opérationnel ({fetched_career_count}/{len(all_ids)} carrière, {len(ahl_data)} fiches LAH)",
     }
 
     # 4. Daily Faceoff (Trios, Hors alignement, SN/IN)
     try:
         lines_data = fetch_daily_faceoff_lines()
-        enrich_missing_df_players(lines_data, roster_data, career_data)
+        enrich_missing_df_players(lines_data, roster_data, career_data, ahl_data, season_id)
         for group in ("forwards", "defensemen", "goalies"):
             for p in roster_data.get(group, []):
                 if "id" in p:
@@ -579,25 +952,25 @@ def main():
         }
 
     # 5. Statistiques temps réel (mises en échec, tirs bloqués, revirements)
-    season_id = str(stats_data.get("season", "20262027"))
-    game_type = int(stats_data.get("gameType", 2))
     goalie_ids = {int(p["id"]) for p in roster_data.get("goalies", []) if "id" in p}
     goalie_ids.update(int(g["playerId"]) for g in stats_data.get("goalies", []) if "playerId" in g)
     skater_ids = {pid for pid in all_ids if pid not in goalie_ids}
 
     prev_realtime = prev.get("realtime", {"season": {}, "career": {}})
     try:
-        realtime_data = fetch_realtime_stats(skater_ids, season_id, game_type)
+        realtime_data, fresh_rt_count = fetch_realtime_stats(
+            skater_ids, season_id, game_type, prev_realtime
+        )
         rt_season_count = len(realtime_data.get("season", {}))
         rt_career_count = len(realtime_data.get("career", {}))
-        if rt_season_count == 0 and prev_realtime.get("season"):
-            realtime_data["season"] = prev_realtime["season"]
-        if rt_career_count == 0 and prev_realtime.get("career"):
-            realtime_data["career"] = prev_realtime["career"]
         services_status["nhlRealtime"] = {
-            "ok": rt_season_count > 0,
-            "count": rt_season_count,
-            "detail": f"Opérationnel ({rt_season_count} saison, {rt_career_count} carrière)",
+            "ok": fresh_rt_count > 0,
+            "count": fresh_rt_count,
+            "detail": (
+                f"Opérationnel ({fresh_rt_count} à jour, {rt_season_count} saison, {rt_career_count} carrière)"
+                if fresh_rt_count > 0
+                else "Échec API — cache conservé"
+            ),
         }
     except Exception as e:
         print(f"[Realtime LNH] Erreur: {e}", file=sys.stderr)
@@ -632,24 +1005,77 @@ def main():
         ),
     }
 
+    # 7. Classements LNH (32 équipes + teamGP)
+    mtl_gp = None
+    try:
+        standings_data, mtl_gp = fetch_standings()
+        services_status["nhlStandings"] = {
+            "ok": len(standings_data) > 0,
+            "count": len(standings_data),
+            "detail": f"Opérationnel ({len(standings_data)} équipes classées)",
+        }
+    except Exception as e:
+        print(f"[Classements LNH] Erreur: {e}", file=sys.stderr)
+        standings_data = prev.get("standings", [])
+        services_status["nhlStandings"] = {
+            "ok": False,
+            "count": len(standings_data),
+            "detail": f"Échec API ({e}) — cache conservé",
+        }
+
+    # 8. Matchs précédents des Canadiens (mise à jour incrémentale)
+    try:
+        games_data, new_games_fetched = fetch_mtl_games(prev.get("games", []))
+        services_status["nhlSchedule"] = {
+            "ok": True,
+            "count": len(games_data),
+            "detail": f"Opérationnel ({len(games_data)} matchs, {new_games_fetched} téléchargés)",
+        }
+    except Exception as e:
+        print(f"[Calendrier LNH] Erreur: {e}", file=sys.stderr)
+        games_data = prev.get("games", [])
+        services_status["nhlSchedule"] = {
+            "ok": False,
+            "count": len(games_data),
+            "detail": f"Échec API ({e}) — cache conservé",
+        }
+
+    # Calcul de teamGP (nombre de matchs joués par le CH pour les bornes dynamiques)
+    if mtl_gp is None:
+        reg_games = sum(1 for g in games_data if g.get("gameType") == 2)
+        if reg_games > 0:
+            mtl_gp = reg_games
+        else:
+            skater_gps = [int(s.get("gamesPlayed") or 0) for s in stats_data.get("skaters", [])]
+            mtl_gp = max(skater_gps) if skater_gps else int(prev.get("teamGP") or 24)
+
     output = {
         "meta": {
             "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "services": services_status,
         },
+        "teamGP": mtl_gp,
         "roster": roster_data,
         "stats": stats_data,
         "career": career_data,
+        "ahlStats": ahl_data,
+        "profiles": profiles_data,
         "realtime": realtime_data,
         "edge": edge_data,
         "lines": lines_data,
+        "standings": standings_data,
+        "games": games_data,
     }
 
     OUTPUT_JSON_PATH.write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"nhl-data.json généré avec succès ({len(all_ids)} joueurs).")
+    print(
+        f"data/nhl-live.json généré avec succès "
+        f"({len(all_ids)} joueurs, {len(games_data)} matchs, {len(standings_data)} équipes, teamGP={mtl_gp})."
+    )
+
 
 if __name__ == "__main__":
     main()

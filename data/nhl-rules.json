@@ -1,0 +1,1053 @@
+{
+  "version": "2026-2027",
+  "categories": [
+    { "id": "goals-review", "label": "Buts & Reprises vidéo" },
+    { "id": "game-flow", "label": "Déroulement, Hors-jeu & Dégagements" },
+    { "id": "penalties-types", "label": "Types de pénalités & Procédures" },
+    { "id": "minor-stick", "label": "Pénalités de bâton & d'entrave" },
+    { "id": "physical-major", "label": "Jeu physique, Majeures & Bagarres" },
+    { "id": "goalies", "label": "Gardiens de but" },
+    { "id": "ot-shootout", "label": "Prolongation & Fusillade" }
+  ],
+  "rules": [
+    {
+      "id": "rule-37",
+      "number": "37",
+      "category": "goals-review",
+      "titleFr": "Reprise vidéo (Salle de situation)",
+      "titleEn": "Video Review",
+      "aliases": ["salle de situation", "toronto", "war room", "revision video", "but revisable"],
+      "penalty": "Aucune (initiée par la LNH / les officiels)",
+      "summary": [
+        "La Salle de situation de la LNH à Toronto peut déclencher une révision vidéo sur tout but litigieux.",
+        "Dans la dernière minute de la 3e période et en prolongation, la LNH initie automatiquement les révisions d'obstruction sur le gardien et de hors-jeu.",
+        "Une décision sur la glace n'est renversée que devant une preuve vidéo concluante."
+      ],
+      "details": [
+        {
+          "heading": "Situations révisables par la LNH (Règle 37.3)",
+          "text": "Franchissement complet de la ligne de but ; rondelle entrée avant le déplacement du filet ou la fin du chronomètre ; rondelle dirigée volontairement avec le patin (mouvement de botté) ou poussée avec la main ; déviation par un bâton élevé au-dessus de la barre transversale ; rondelle entrée par le côté ou le dessous du filet ; identification des marqueurs et passeurs."
+        },
+        {
+          "heading": "Révision obligatoire des pénalités majeures et doubles mineures",
+          "text": "Les arbitres doivent revoir sur tablette toute pénalité majeure (hors bagarre) et toute pénalité de match afin de confirmer la sanction ou de la réduire à une mineure (ils ne peuvent pas l'annuler complètement). Les doubles mineures pour bâton élevé peuvent aussi être revues pour confirmer si le contact venait bien du bâton adverse ou d'un suivi de lancer."
+        },
+        {
+          "heading": "Règle du filet déplacé avant le but",
+          "text": "Un but peut être accordé même si le filet est déplacé avant que la rondelle ne franchisse la ligne, à condition qu'un joueur défensif (ou son gardien) ait déplacé le filet et que la rondelle aurait autrement pénétré dans le cadre normal du but sur une trajectoire imminente."
+        }
+      ]
+    },
+    {
+      "id": "rule-38",
+      "number": "38",
+      "category": "goals-review",
+      "titleFr": "Contestation de l'entraîneur",
+      "titleEn": "Coach's Challenge",
+      "aliases": ["challenge", "but conteste", "contestation", "puck over glass challenge", "offside challenge"],
+      "penalty": "Mineure (2 min) au 1er échec ; double mineure (4 min) à tout échec suivant",
+      "summary": [
+        "Quatre motifs admissibles : hors-jeu menant au but, arrêt de jeu manqué menant au but, obstruction sur le gardien, et pénalité de rondelle hors jeu déviée.",
+        "Nombre de contestations illimité tant que l'entraîneur a raison ; un temps d'arrêt n'est plus requis.",
+        "Un échec entraîne 2 min pour avoir retardé le match (4 min à partir du 2e échec dans le même match)."
+      ],
+      "details": [
+        {
+          "heading": "1. Hors-jeu (Off-side Play)",
+          "text": "Vérifie si l'équipe offensive était hors-jeu à son entrée de zone avant le but, sans que la rondelle n'ait quitté la zone offensive entre-temps. Si le hors-jeu est confirmé, le but est annulé et le chronomètre est ramené au moment de l'infraction."
+        },
+        {
+          "heading": "2. Arrêt de jeu manqué (Missed Game Stoppage)",
+          "text": "Couvre une passe avec la main, un bâton élevé sur la rondelle ou une rondelle ayant touché le filet protecteur ou le banc en zone offensive avant le but, sans qu'elle soit ressortie de la zone depuis."
+        },
+        {
+          "heading": "3. Obstruction envers le gardien (Goalkeeper Interference)",
+          "text": "Permet de contester un but accordé malgré une obstruction sur le gardien, ou un but refusé par l'arbitre sur la glace pour obstruction (sauf si le sifflet a retenti avant le tir, sauf situation d'intention de siffler révisable)."
+        },
+        {
+          "heading": "4. Rondelle hors jeu — Retarder le match (Règle 38.2 d)",
+          "text": "Permet de contester une pénalité mineure imposée pour rondelle envoyée par-dessus la baie vitrée afin de vérifier uniquement si la rondelle a dévié sur un joueur, un bâton, la baie vitrée ou la bande avant de sortir. Ne s'applique pas aux jugements sur l'endroit exact du dégagement. En cas d'échec, une seconde mineure (2 min) s'ajoute, plaçant l'équipe à 5 contre 3."
+        }
+      ]
+    },
+    {
+      "id": "rule-69",
+      "number": "69",
+      "category": "goals-review",
+      "titleFr": "Obstruction envers le gardien",
+      "titleEn": "Goalkeeper Interference",
+      "aliases": ["goalie interference", "interference sur le gardien", "zone bleue", "crease", "enceinte"],
+      "penalty": "But refusé et/ou pénalité mineure (2 min) si contact délibéré",
+      "summary": [
+        "Dans l'enceinte (zone bleue) : un contact accidentel initié par l'attaquant qui nuit à la capacité du gardien de faire l'arrêt annule le but.",
+        "Hors de l'enceinte : un contact accidentel n'annule pas le but ; seul un contact délibéré ou évitable l'invalide.",
+        "Si un défenseur pousse l'attaquant sur son propre gardien, le but est généralement valide si l'attaquant tente d'éviter le contact."
+      ],
+      "details": [
+        {
+          "heading": "Attaquant dans l'enceinte du gardien",
+          "text": "Si un attaquant s'établit dans la zone bleue et entrave les déplacements du gardien (même sans contact violent), le but est refusé. Si l'attaquant est dans la zone bleue mais ne gêne aucunement le gardien (ni visuellement par contact, ni physiquement), le but est bon : un écran légal sans contact reste permis."
+        },
+        {
+          "heading": "Contact poussé par un défenseur",
+          "text": "Lorsque le joueur défensif pousse, fait trébucher ou commet une faute sur l'attaquant et l'envoie dans le gardien, le but est accordé à condition que l'attaquant n'ait pas eu le temps ou l'espace raisonnable pour éviter la collision ou sortir de l'enceinte."
+        },
+        {
+          "heading": "Rebond et réinitialisation du gardien",
+          "text": "Un contact léger survenu plusieurs secondes avant le tir peut être jugé sans incidence si la Salle de situation estime que le gardien a eu suffisamment de temps pour se replacer avant que la rondelle ne soit tirée."
+        }
+      ]
+    },
+    {
+      "id": "rule-78",
+      "number": "78",
+      "category": "goals-review",
+      "titleFr": "Validité d'un but (patin, main, bâton élevé)",
+      "titleEn": "Goals (Kicking, Hand, High Stick)",
+      "aliases": ["distinct kicking motion", "mouvement de botte", "but du patin", "but de la main", "barre transversale", "crossbar"],
+      "penalty": "Aucune (but accordé ou refusé)",
+      "summary": [
+        "La rondelle doit franchir entièrement la ligne rouge entre les poteaux.",
+        "Patin : une déviation ou un pivotement du patin est légal ; un mouvement de botté distinct annule le but.",
+        "Main : un but volontairement poussé ou frappé de la main est refusé ; un rebond involontaire sur le corps est bon."
+      ],
+      "details": [
+        {
+          "heading": "But du patin (Mouvement de botté distinct)",
+          "text": "Un joueur peut orienter son patin pour rediriger la rondelle ou freiner vers le filet. Le but n'est refusé que s'il y a un mouvement de pendule ou de propulsion délibéré du patin vers la rondelle afin de la pousser dans le but. Un joueur qui botte la rondelle sur son propre bâton puis dans le filet marque un but valide."
+        },
+        {
+          "heading": "But de la main ou du gant",
+          "text": "Un attaquant ne peut jamais diriger volontairement la rondelle dans le filet avec sa main ou son gant. Si la rondelle ricoche accidentellement sur le gant ou le corps d'un attaquant (sans mouvement de frappe ni de poussée), le but est accordé."
+        },
+        {
+          "heading": "But d'un bâton élevé (Règle 80.3)",
+          "text": "Pour un but, la référence est la hauteur de la barre transversale (4 pieds / 1,22 m) et non la hauteur des épaules. Le point de contact entre le bâton et la rondelle doit se situer à ou sous le niveau de la barre transversale. Exception : si un défenseur fait dévier une rondelle frappée par un bâton élevé adverse dans son propre filet, le but reste refusé (sauf si le défenseur en reprend d'abord le contrôle)."
+        }
+      ]
+    },
+    {
+      "id": "rule-25",
+      "number": "25",
+      "category": "goals-review",
+      "titleFr": "But accordé automatiquement",
+      "titleEn": "Awarded Goals",
+      "aliases": ["but automatique", "filet desert", "empty net penalty", "but accorde"],
+      "penalty": "But accordé directement sans tir de pénalité",
+      "summary": [
+        "Accordé lorsqu'un joueur en échappée vers un filet désert (gardien retiré) subit une infraction par derrière.",
+        "S'applique aussi si un joueur défensif lance son bâton vers la rondelle ou déplace intentionnellement le filet désert pour empêcher un but."
+      ],
+      "details": [
+        {
+          "heading": "Conditions (Filet désert)",
+          "text": "Lorsque le gardien a été retiré au profit d'un attaquant supplémentaire et qu'une faute qui aurait normalement entraîné un tir de pénalité (accrocher, faire trébucher, retenir, lancer son bâton, déplacer volontairement la cage) empêche une occasion claire de marquer dans le filet désert, l'arbitre accorde immédiatement le but."
+        },
+        {
+          "heading": "Joueur quittant le banc illégalement",
+          "text": "Un but est également accordé automatiquement si un joueur quitte le banc des joueurs ou des punitions illégalement pour intervenir contre un adversaire en échappée vers un filet désert."
+        }
+      ]
+    },
+    {
+      "id": "rule-83",
+      "number": "83",
+      "category": "game-flow",
+      "titleFr": "Hors-jeu",
+      "titleEn": "Off-side",
+      "aliases": ["offside", "ligne bleue", "hors jeu differe", "delayed offside", "tag up", "controle"],
+      "penalty": "Arrêt de jeu et mise au jeu en zone neutre (ou zone défensive si intentionnel)",
+      "summary": [
+        "La rondelle doit franchir entièrement la ligne bleue avant les joueurs offensifs.",
+        "La ligne bleue est un plan vertical : un patin en l'air au-dessus ou derrière la ligne bleue garde le joueur en jeu.",
+        "Un joueur en plein contrôle de la rondelle peut entrer en zone offensive à reculons avant la rondelle."
+      ],
+      "details": [
+        {
+          "heading": "Plan vertical de la ligne bleue",
+          "text": "Un joueur n'est pas hors-jeu tant qu'un de ses patins est en contact avec la ligne bleue ou en l'air au-dessus du plan vertical de la ligne bleue (ou en zone neutre) au moment où la rondelle franchit complètement la ligne. Une fois la rondelle en zone offensive, la ligne bleue sert de limite pour garder la rondelle en zone."
+        },
+        {
+          "heading": "Hors-jeu différé (Delayed Off-side)",
+          "text": "Si la rondelle entre en zone offensive alors qu'un attaquant s'y trouve déjà, le juge de lignes lève le bras. Le jeu continue tant qu'aucun attaquant ne touche la rondelle ni ne fait pression sur le porteur adverse. Tous les attaquants doivent toucher la ligne bleue en même temps (tag up) pour annuler le hors-jeu."
+        },
+        {
+          "heading": "Hors-jeu intentionnel et retour par un défenseur",
+          "text": "Si un joueur touche délibérément la rondelle ou tire au filet pendant un hors-jeu différé, le hors-jeu est jugé intentionnel et la mise au jeu recule en zone défensive de l'équipe fautive. À l'inverse, si un défenseur transporte ou passe lui-même la rondelle dans sa propre zone défensive, il n'y a pas de hors-jeu."
+        }
+      ]
+    },
+    {
+      "id": "rule-81",
+      "number": "81",
+      "category": "game-flow",
+      "titleFr": "Dégagement refusé (Hybride)",
+      "titleEn": "Icing",
+      "aliases": ["icing", "degagement", "hybride", "ligne rouge", "changement interdit"],
+      "penalty": "Mise au jeu en zone défensive ; l'équipe fautive ne peut pas changer de joueurs",
+      "summary": [
+        "Sifflé lorsqu'un joueur dégage la rondelle derrière la ligne rouge centrale et qu'elle franchit la ligne des buts adverse sans être touchée.",
+        "Dégagement hybride : le juge de lignes détermine à la hauteur des cercles de mise au jeu quel patineur gagnera la course.",
+        "L'équipe fautive ne peut effectuer aucun changement de trio (sauf pour remplacer un joueur blessé ou ramener son gardien)."
+      ],
+      "details": [
+        {
+          "heading": "Fonctionnement du dégagement hybride",
+          "text": "Pour éviter les collisions près de la bande, l'officiel siffle dès que la rondelle franchit la ligne des buts si un défenseur est en avance (ou à égalité) à la ligne imaginaire reliant les deux points de mise au jeu. Si l'attaquant est clairement en avance, le dégagement est annulé (waved off) et le jeu se poursuit."
+        },
+        {
+          "heading": "Exceptions qui annulent le dégagement refusé",
+          "text": "Il n'y a pas de dégagement refusé lorsque : l'équipe est en infériorité numérique ; la rondelle touche un adversaire ou un bâton avant de franchir la ligne ; la rondelle provient directement d'une mise au jeu ; le gardien quitte son enceinte (ou feint d'aller la jouer) ; un défenseur aurait manifestement pu intercepter la rondelle avant la ligne des buts et choisit de la laisser passer."
+        },
+        {
+          "heading": "Équipe qui refuse de changer de temps d'arrêt",
+          "text": "L'équipe fautive peut utiliser son unique temps d'arrêt pour reposer ses joueurs sur la glace, mais ne peut toujours pas remplacer les patineurs déjà présents."
+        }
+      ]
+    },
+    {
+      "id": "rule-76",
+      "number": "76",
+      "category": "game-flow",
+      "titleFr": "Mises au jeu",
+      "titleEn": "Face-offs",
+      "aliases": ["mise en jeu", "faceoff", "cercle", "expulsion du cercle", "avertissement"],
+      "penalty": "Expulsion du centre ; 2e violation de la même équipe = mineure (2 min) pour retarder le match",
+      "summary": [
+        "L'équipe qui défend (ou l'équipe visiteuse au centre) place son bâton en premier, sauf en zone offensive où le centre défensif place le sien en premier.",
+        "Deux infractions de la même équipe lors d'une même mise au jeu entraînent une pénalité mineure de 2 min.",
+        "Après un dégagement refusé, les deux centres (défensif et offensif) reçoivent un avertissement au lieu d'être chassés."
+      ],
+      "details": [
+        {
+          "heading": "Choix du côté en avantage numérique",
+          "text": "Au début d'un avantage numérique (ou après un dégagement refusé), l'équipe offensive choisit le côté (gauche ou droit) où aura lieu la mise au jeu en zone offensive."
+        },
+        {
+          "heading": "Procédure après un dégagement refusé (Règle 76.4)",
+          "text": "Pour éviter que l'équipe fatiguée ne gagne du temps en se faisant chasser volontairement du cercle, le centre défensif reçoit un avertissement au lieu d'être remplacé. Depuis 2024-2025, le centre offensif bénéficie également d'un avertissement avant sanction. Une deuxième faute de la même équipe entraîne une pénalité mineure de 2 minutes."
+        },
+        {
+          "heading": "Retrait du gardien / filet déplacé",
+          "text": "Si le défenseur déplace le filet ou que le gardien gèle la rondelle sur un tir de l'extérieur de la ligne bleue, la mise au jeu reste en zone défensive (et l'équipe offensive choisit le côté dans le cas d'un filet déplacé)."
+        }
+      ]
+    },
+    {
+      "id": "rule-79",
+      "number": "79",
+      "category": "game-flow",
+      "titleFr": "Passe avec la main",
+      "titleEn": "Hand Pass",
+      "aliases": ["hand pass", "passe de la main", "gant", "zone defensive"],
+      "penalty": "Arrêt de jeu (aucune pénalité) ; mise au jeu en zone neutre ou défensive",
+      "summary": [
+        "Autorisée uniquement lorsque le geste ET la réception par le coéquipier se produisent tous deux en zone défensive.",
+        "En zone neutre ou offensive, diriger la rondelle de la main vers un coéquipier provoque un arrêt de jeu dès que le coéquipier la touche."
+      ],
+      "details": [
+        {
+          "heading": "Différence avec un arrêt de la rondelle",
+          "text": "Un joueur peut toujours rabattre ou arrêter une rondelle dans les airs avec la main ouverte pour la faire tomber devant lui et la jouer lui-même. L'infraction ne survient que si la rondelle est dirigée vers un coéquipier qui en prend possession en premier (hors zone défensive)."
+        },
+        {
+          "heading": "Pénalité pour fermer la main (Règle 67)",
+          "text": "Un patineur ne peut pas refermer son gant sur la rondelle et la transporter ou la lancer : cela entraîne une pénalité mineure de 2 minutes (fermer la main sur la rondelle)."
+        }
+      ]
+    },
+    {
+      "id": "rule-80",
+      "number": "80",
+      "category": "game-flow",
+      "titleFr": "Bâton élevé sur la rondelle",
+      "titleEn": "High-sticking the Puck",
+      "aliases": ["high stick puck", "baton eleve rondelle", "hauteur des epaules", "epaule"],
+      "penalty": "Arrêt de jeu (aucune pénalité)",
+      "summary": [
+        "Toucher la rondelle avec un bâton au-dessus de la hauteur normale des épaules entraîne un arrêt de jeu si le joueur ou un coéquipier la touche ensuite.",
+        "Le jeu continue si un adversaire touche la rondelle en premier (sauf si elle entre dans le filet).",
+        "Attention : pour valider un but, la limite est la barre transversale, plus basse que les épaules."
+      ],
+      "details": [
+        {
+          "heading": "Lieu de la mise au jeu",
+          "text": "Si le bâton élevé est commis en zone offensive, la mise au jeu recule en zone neutre. S'il est commis en zone défensive ou neutre par l'équipe qui défend, la mise au jeu a lieu dans la zone défensive de l'équipe fautive."
+        },
+        {
+          "heading": "Hauteur de référence",
+          "text": "On évalue la hauteur normale des épaules du joueur lorsqu'il est debout (et non accroupi ou sauté dans les airs). Pour un but, c'est exclusivement le niveau horizontal de la barre transversale qui fait foi."
+        }
+      ]
+    },
+    {
+      "id": "rule-85",
+      "number": "85",
+      "category": "game-flow",
+      "titleFr": "Rondelle hors jeu",
+      "titleEn": "Puck Out of Bounds",
+      "aliases": ["puck out of play", "filet protecteur", "hors des limites", "baie vitree"],
+      "penalty": "Arrêt de jeu (sauf si dégagée directement en zone défensive -> Règle 63)",
+      "summary": [
+        "Le jeu s'arrête dès que la rondelle touche le filet protecteur, le tableau indicateur, le banc des joueurs ou quitte la patinoire.",
+        "Si la rondelle frappe la partie supérieure de la baie vitrée et retombe sur la glace, le jeu continue."
+      ],
+      "details": [
+        {
+          "heading": "Placement de la mise au jeu",
+          "text": "Si la rondelle est envoyée hors jeu par l'équipe offensive (ex. tir dévié par un attaquant), la mise au jeu a lieu dans la zone neutre ou au point le plus proche selon l'origine. Si elle dévie sur un défenseur ou le gardien depuis la zone défensive, la mise au jeu demeure en zone défensive."
+        },
+        {
+          "heading": "Rondelle coincée dans l'équipement ou sur le filet",
+          "text": "Si la rondelle se loge sur le dessus du filet plus de 3 secondes (sans être délogée) ou disparaît dans l'équipement d'un joueur, l'arbitre siffle l'arrêt de jeu."
+        }
+      ]
+    },
+    {
+      "id": "rule-74",
+      "number": "74",
+      "category": "game-flow",
+      "titleFr": "Trop de joueurs sur la glace",
+      "titleEn": "Too Many Men on the Ice",
+      "aliases": ["too many men", "trop de joueurs", "changement", "banc", "5 pieds"],
+      "penalty": "Mineure de banc (2 min)",
+      "summary": [
+        "Pénalité de banc si plus de 6 joueurs (5 patineurs + gardien, ou moins lors d'une infériorité) participent au jeu simultanément.",
+        "Un remplaçant peut sauter sur la glace lorsque le joueur sortant est à moins de 5 pieds (1,5 m) de son banc, à condition que le sortant ne joue pas la rondelle."
+      ],
+      "details": [
+        {
+          "heading": "Règle des 5 pieds lors d'un changement",
+          "text": "Pendant un changement à la volée, si la rondelle touche accidentellement le joueur qui sort dans la zone des 5 pieds alors qu'il se dirige directement au banc sans tenter de la jouer, le jeu continue. Si l'un des deux joueurs joue délibérément la rondelle ou met en échec un adversaire pendant que l'autre est encore sur la glace, la pénalité est appelée."
+        },
+        {
+          "heading": "Qui purge la pénalité ?",
+          "text": "S'agissant d'une mineure de banc, l'entraîneur désigne n'importe quel patineur (qui était sur la glace ou au banc selon les cas, habituellement un attaquant) pour purger les 2 minutes."
+        }
+      ]
+    },
+    {
+      "id": "rule-63",
+      "number": "63",
+      "category": "game-flow",
+      "titleFr": "Retarder le match",
+      "titleEn": "Delaying the Game",
+      "aliases": ["delay of game", "puck over glass", "baie vitree", "filet deplace", "dislodged net"],
+      "penalty": "Mineure (2 min)",
+      "summary": [
+        "Envoyer directement la rondelle par-dessus la baie vitrée depuis sa propre zone défensive (sans déviation et hors zone des bancs) = 2 min automatiques.",
+        "Déplacer délibérément son propre filet entraîne une mineure (ou un tir de pénalité dans les 2 dernières minutes / prolongation).",
+        "Si un joueur défensif ou le gardien déplace le filet accidentellement, l'équipe défensive ne peut pas effectuer de changement de trio."
+      ],
+      "details": [
+        {
+          "heading": "Rondelle par-dessus la baie vitrée (Puck over glass)",
+          "text": "La pénalité s'applique uniquement si le joueur se trouve dans sa zone défensive au moment du contact et que la rondelle sort directement au-dessus de la baie vitrée (et non dans le banc des joueurs). Elle peut faire l'objet d'une contestation de l'entraîneur (Règle 38.2 d) uniquement pour vérifier une éventuelle déviation."
+        },
+        {
+          "heading": "Filet déplacé accidentellement (Règle 63.8)",
+          "text": "Tout comme après un dégagement refusé, si un patineur ou le gardien de l'équipe défensive déplace accidentellement son propre filet et provoque un arrêt de jeu, l'équipe défensive a interdiction de changer ses joueurs sur la glace et l'équipe offensive choisit le côté de la mise au jeu."
+        },
+        {
+          "heading": "Autres cas de retardement",
+          "text": "Échec d'une contestation d'entraîneur ; 2e infraction consécutive lors d'une mise au jeu ; fermer la main sur la rondelle ; s'allonger volontairement sur la rondelle pour geler le jeu ; gardien jouant la rondelle hors du trapèze."
+        }
+      ]
+    },
+    {
+      "id": "rule-16-18",
+      "number": "16 / 18",
+      "category": "penalties-types",
+      "titleFr": "Pénalité mineure et double mineure",
+      "titleEn": "Minor & Double-Minor Penalties",
+      "aliases": ["mineure", "double mineure", "2 minutes", "4 minutes", "avantage numerique", "power play"],
+      "penalty": "2 min (mineure) ou 4 min (double mineure)",
+      "summary": [
+        "Mineure (2 min) : se termine immédiatement si l'équipe adverse marque un but en avantage numérique.",
+        "Double mineure (4 min, ex. bâton élevé avec sang) : composée de deux pénalités consécutives de 2 minutes.",
+        "Si un but est marqué dans les 2 premières minutes d'une double mineure, seule la 1re tranche de 2 min prend fin (il reste 2 min pleines)."
+      ],
+      "details": [
+        {
+          "heading": "Effet d'un but sur une double mineure",
+          "text": "Exemple : sur un 4 minutes, si l'équipe en avantage numérique marque après 0:40 (il restait 3:20), la première tranche de 2 minutes expire et le chronomètre passe immédiatement à 2:00 restantes. Si le premier but est marqué après 2:30 (dans la 2e tranche), la pénalité se termine complètement."
+        },
+        {
+          "heading": "Pénalité de banc (Règle 17)",
+          "text": "Infligée à l'équipe plutôt qu'à un joueur précis (ex. trop de joueurs sur la glace, contestation ratée, conduite antisportive du banc). N'importe quel patineur sur la glace au moment de l'infraction (ou choisi par l'entraîneur) la purge."
+        }
+      ]
+    },
+    {
+      "id": "rule-19",
+      "number": "19",
+      "category": "penalties-types",
+      "titleFr": "Pénalités coïncidentes",
+      "titleEn": "Coincidental Penalties",
+      "aliases": ["coincidental", "4 contre 4", "5 contre 5", "penalites simultanees", "annulation"],
+      "penalty": "Jeu à 4 contre 4 (une mineure chacun à 5v5) ou 5 contre 5 (plusieurs pénalités égales)",
+      "summary": [
+        "Une seule mineure simultanée de chaque côté à 5 contre 5 : on joue à 4 contre 4 pendant 2 minutes (sans fin sur un but).",
+        "Deux pénalités majeures simultanées (ex. bagarre) ou plusieurs mineures égales de chaque côté : elles s'annulent sur la glace et le jeu reste à 5 contre 5.",
+        "Les joueurs pénalisés sortent du banc des punitions au premier arrêt de jeu suivant l'expiration de leur temps."
+      ],
+      "details": [
+        {
+          "heading": "Pourquoi parfois 4v4 et parfois 5v5 ?",
+          "text": "À 5 contre 5, si exactement un joueur de chaque équipe reçoit une mineure (et aucune autre pénalité n'est appelée), la règle réduit les effectifs à 4 contre 4 pour ouvrir le jeu. En revanche, si le jeu était déjà en infériorité, ou s'il y a deux paires de mineures (ou des majeures comme une bagarre), les pénalités s'annulent et les équipes conservent le même nombre de patineurs."
+        },
+        {
+          "heading": "Différentiel (ex. 2 min vs 4 min)",
+          "text": "Si le joueur A reçoit 4 minutes (double mineure) et le joueur B reçoit 2 minutes au même arrêt de jeu, les deux premières minutes s'annulent et l'équipe de B profite d'un avantage numérique de 2 minutes à 5 contre 4 (un coéquipier de A doit accompagner A au banc si nécessaire pour sortir à la fin de l'avantage)."
+        }
+      ]
+    },
+    {
+      "id": "rule-20-21",
+      "number": "20 / 21",
+      "category": "penalties-types",
+      "titleFr": "Pénalité majeure et pénalité de match",
+      "titleEn": "Major & Match Penalties",
+      "aliases": ["majeure", "5 minutes", "match penalty", "penalite de match", "expulsion"],
+      "penalty": "5 min (avantage numérique complet, non annulé par les buts) + souvent expulsion",
+      "summary": [
+        "Une pénalité majeure dure 5 minutes complètes : elle ne prend PAS fin même si l'équipe en avantage numérique marque un ou plusieurs buts.",
+        "Toute majeure (hors bagarre) est obligatoirement revue à la vidéo par les arbitres.",
+        "Une pénalité de match (intent to injure) entraîne 5 min, expulsion immédiate et suspension automatique jusqu'à décision du commissaire."
+      ],
+      "details": [
+        {
+          "heading": "Majeure vs Pénalité de match",
+          "text": "La majeure (Règle 20) sanctionne une infraction grave ou dangereuse (5 minutes, souvent accompagnée d'une inconduite de partie qui expulse le joueur). La pénalité de match (Règle 21) sanctionne une tentative délibérée de blesser ou une blessure volontaire ; elle déclenche automatiquement une révision disciplinaire de la LNH."
+        },
+        {
+          "heading": "Purger la pénalité en cas d'expulsion",
+          "text": "Lorsque le joueur fautif est expulsé (inconduite de partie ou pénalité de match), un coéquipier qui était sur la glace doit prendre place au banc des punitions pour purger les 5 minutes."
+        }
+      ]
+    },
+    {
+      "id": "rule-22-23",
+      "number": "22 / 23",
+      "category": "penalties-types",
+      "titleFr": "Inconduite (10 min) et inconduite de partie",
+      "titleEn": "Misconduct & Game Misconduct",
+      "aliases": ["inconduite", "10 minutes", "game misconduct", "expulsion", "vestiaire"],
+      "penalty": "10 min au banc (sans désavantage numérique) ou expulsion du match",
+      "summary": [
+        "Une inconduite de 10 minutes retire le joueur du jeu, mais son équipe ne joue PAS en infériorité numérique (sauf si une mineure ou majeure l'accompagne).",
+        "Une inconduite de partie expulse immédiatement le joueur vers le vestiaire pour le reste du match.",
+        "Deux inconduites de 10 minutes dans un même match entraînent automatiquement une inconduite de partie."
+      ],
+      "details": [
+        {
+          "heading": "Sortie après une inconduite de 10 minutes",
+          "text": "Le joueur ne peut revenir au jeu qu'au premier arrêt de jeu suivant l'expiration des 10 minutes. S'il a reçu un 2+10 (ex. instigateur ou mise en échec illégale), un coéquipier purge le 2 minutes pendant que le fautif commence son 10 minutes dès la fin du 2 minutes."
+        },
+        {
+          "heading": "Déclencheurs automatiques d'inconduite de partie",
+          "text": "Accumuler 3 pénalités majeures (ou 2 majeures hors bagarre) dans un même match, devenir le 3e homme dans une bagarre, ou commettre une majeure pour coup de bâton, double-échec, donner de la bande ou coup de genou."
+        }
+      ]
+    },
+    {
+      "id": "rule-24",
+      "number": "24",
+      "category": "penalties-types",
+      "titleFr": "Tir de pénalité",
+      "titleEn": "Penalty Shot",
+      "aliases": ["penalty shot", "lancer de punition", "echappee", "breakaway"],
+      "penalty": "Face-à-face direct contre le gardien",
+      "summary": [
+        "Accordé lorsqu'un joueur en échappée subit une infraction par derrière qui lui retire une chance claire de marquer.",
+        "Quatre critères cumulatifs doivent être réunis.",
+        "La rondelle doit progresser continuellement vers le filet ; un seul tir est permis (aucun rebond)."
+      ],
+      "details": [
+        {
+          "heading": "Les 4 critères de l'échappée",
+          "text": "1) L'infraction se produit au-delà de la ligne bleue défensive du porteur (en zone neutre ou offensive). 2) Le joueur avait le plein contrôle de la rondelle. 3) Aucun défenseur adverse ne se trouvait entre lui et le gardien. 4) L'infraction commise par derrière (ou sur le côté) l'a privé d'une occasion raisonnable de marquer."
+        },
+        {
+          "heading": "Autres situations donnant un tir de pénalité",
+          "text": "Un patineur (autre que le gardien) qui couvre ou saisit la rondelle avec la main dans sa propre enceinte du gardien ; un joueur qui lance son bâton vers la rondelle en zone défensive pour contrer une chance de marquer ; un déplacement délibéré du filet dans les 2 dernières minutes de la 3e période ou en prolongation."
+        },
+        {
+          "heading": "Exécution et lien avec la pénalité",
+          "text": "Le spin-o-rama est interdit. Que le tir réussisse ou non, la pénalité mineure à l'origine du tir de pénalité n'est pas purgée (en revanche, une majeure ou inconduite associée reste purgée)."
+        }
+      ]
+    },
+    {
+      "id": "rule-26",
+      "number": "26",
+      "category": "penalties-types",
+      "titleFr": "Pénalité différée",
+      "titleEn": "Delayed Penalty",
+      "aliases": ["delayed penalty", "bras leve", "6e attaquant", "6 contre 5", "prise de possession"],
+      "penalty": "Sifflée dès que l'équipe fautive obtient le contrôle de la rondelle",
+      "summary": [
+        "L'arbitre lève le bras et laisse le jeu continuer tant que l'équipe non fautive conserve la rondelle ; celle-ci peut retirer son gardien pour un 6e patineur.",
+        "Une simple déviation ou un arrêt du gardien ne suffit pas : l'équipe fautive doit contrôler la rondelle pour arrêter le jeu.",
+        "Si l'équipe non fautive marque pendant une pénalité différée, une mineure en attente est annulée (sauf si elle marque déjà en AN, auquel cas la 1re pénalité active saute et la différée est purgée)."
+      ],
+      "details": [
+        {
+          "heading": "Double mineure ou majeure en attente",
+          "text": "Si un but est marqué pendant qu'une double mineure est différée, seule la première tranche de 2 minutes est annulée ; l'équipe fautive purge tout de même les 2 minutes restantes. Une pénalité majeure différée n'est jamais annulée par un but."
+        },
+        {
+          "heading": "But contre son camp pendant une pénalité différée",
+          "text": "Si l'équipe non fautive a retiré son gardien et envoie accidentellement la rondelle dans son propre filet désert sans que l'adversaire ait eu le contrôle, le but compte quand même contre elle (crédité au dernier adversaire ayant touché la rondelle)."
+        }
+      ]
+    },
+    {
+      "id": "rule-15",
+      "number": "15",
+      "category": "penalties-types",
+      "titleFr": "Pénalités empilées (5 contre 3 et 3e pénalité)",
+      "titleEn": "Stacked / Delayed Penalties (5-on-3)",
+      "aliases": ["5 contre 3", "5 on 3", "3e penalite", "penalites empilees", "minimum 3 patineurs"],
+      "penalty": "Minimum 3 patineurs par équipe sur la glace en tout temps",
+      "summary": [
+        "Une équipe ne peut jamais jouer avec moins de 3 patineurs (+ gardien) sur la glace.",
+        "Si une 3e pénalité est infligée alors que deux joueurs purgent déjà, le chronomètre de la 3e pénalité ne démarre qu'à la fin de la 1re.",
+        "Lorsqu'une pénalité expire pendant un 3e empilement, le premier joueur reste au banc jusqu'au prochain arrêt de jeu."
+      ],
+      "details": [
+        {
+          "heading": "Effet d'un but à 5 contre 3",
+          "text": "Lorsque l'équipe en avantage numérique marque à 5 contre 3, seule la pénalité mineure ayant le moins de temps restant prend fin ; l'équipe poursuit ensuite à 5 contre 4 pour la durée restante de la deuxième pénalité."
+        },
+        {
+          "heading": "Expiration avec 3 joueurs au banc",
+          "text": "Dès que la 1re pénalité se termine (par le temps ou par un but), la 3e pénalité commence immédiatement son décompte pour maintenir le 5 contre 3. Le 1er joueur ne peut toutefois quitter le banc des punitions qu'au prochain coup de sifflet."
+        }
+      ]
+    },
+    {
+      "id": "rule-55",
+      "number": "55",
+      "category": "minor-stick",
+      "titleFr": "Accrocher",
+      "titleEn": "Hooking",
+      "aliases": ["hooking", "accrocher", "crochet", "mains"],
+      "penalty": "Mineure (2 min) ; tir de pénalité si échappée",
+      "summary": [
+        "Utiliser la palette ou le manche du bâton pour ralentir la progression d'un adversaire.",
+        "Accrocher les gants ou les mains du porteur de la rondelle est systématiquement pénalisé, même brièvement."
+      ],
+      "details": [
+        {
+          "heading": "Critères d'application",
+          "text": "Le contact du bâton au niveau du corps, de la taille ou des mains qui provoque un déséquilibre, un ralentissement ou empêche un tir entraîne 2 minutes. Soulever le bâton adverse par en dessous (stick lift) demeure parfaitement légal tant qu'il ne frappe pas les mains."
+        }
+      ]
+    },
+    {
+      "id": "rule-54",
+      "number": "54",
+      "category": "minor-stick",
+      "titleFr": "Retenir / Retenir le bâton",
+      "titleEn": "Holding / Holding the Stick",
+      "aliases": ["holding", "tenir", "retenir le baton", "chandail"],
+      "penalty": "Mineure (2 min)",
+      "summary": [
+        "Saisir le chandail, le corps ou le bras d'un adversaire avec la main libre ou l'enserrer contre la bande sans jouer la rondelle.",
+        "Coincer ou saisir le bâton de l'adversaire sous son bras ou avec sa main est également sanctionné de 2 minutes."
+      ],
+      "details": [
+        {
+          "heading": "Contact légal vs Retenir",
+          "text": "Un défenseur peut placer brièvement la main libre sur la hanche ou le dos pour guider un attaquant, mais dès que la main se referme, tire le chandail ou empêche l'adversaire de patiner librement, la pénalité est appelée."
+        }
+      ]
+    },
+    {
+      "id": "rule-56",
+      "number": "56",
+      "category": "minor-stick",
+      "titleFr": "Obstruction",
+      "titleEn": "Interference",
+      "aliases": ["interference", "obstruction", "pick", "ecran", "late hit", "mise en echec tardive"],
+      "penalty": "Mineure (2 min) ; majeure (5 min) + expulsion si blessure grave",
+      "summary": [
+        "Empêcher un joueur qui n'est PAS en possession de la rondelle de progresser sur la glace.",
+        "Inclut les écrans illégaux (picks), les mises en échec tardives après que la rondelle a été dégagée, et le fait de projeter au loin le bâton échappé d'un adversaire."
+      ],
+      "details": [
+        {
+          "heading": "Possession et mise en échec tardive",
+          "text": "Un joueur qui vient de passer ou de dégager la rondelle peut recevoir une mise en échec si le contact est déjà amorcé et survient immédiatement (environ 0,6 seconde selon les standards d'arbitrage). Passé ce délai, il s'agit d'obstruction."
+        },
+        {
+          "heading": "Droit à sa glace vs Écran (Pick)",
+          "text": "Un patineur a droit à sa trajectoire établie et n'est pas obligé de s'écarter. En revanche, dévier volontairement sa course pour bloquer un poursuivant ou ralentir un joueur lors d'une entrée de zone (dump and chase) constitue de l'obstruction."
+        }
+      ]
+    },
+    {
+      "id": "rule-57",
+      "number": "57",
+      "category": "minor-stick",
+      "titleFr": "Faire trébucher",
+      "titleEn": "Tripping",
+      "aliases": ["tripping", "trebucher", "croche-pied", "plongeon defensif"],
+      "penalty": "Mineure (2 min) ; tir de pénalité si échappée",
+      "summary": [
+        "Utiliser son bâton, sa jambe, son patin ou son corps pour faire chuter un adversaire.",
+        "Même si le défenseur touche d'abord la rondelle en plongeant, faire tomber l'adversaire ensuite entraîne tout de même une pénalité."
+      ],
+      "details": [
+        {
+          "heading": "L'exception « rondelle en premier » n'existe plus",
+          "text": "Depuis 2014, un défenseur qui se jette sur la glace et balaie la rondelle avant de faucher les patins de l'attaquant est pénalisé pour avoir fait trébucher. En situation d'échappée, cela peut toutefois réduire la sanction d'un tir de pénalité à une simple pénalité mineure si la rondelle a clairement été dégagée en premier."
+        }
+      ]
+    },
+    {
+      "id": "rule-60",
+      "number": "60",
+      "category": "minor-stick",
+      "titleFr": "Bâton élevé",
+      "titleEn": "High-sticking",
+      "aliases": ["high sticking", "baton eleve", "visage", "sang", "follow through", "suivi de lancer"],
+      "penalty": "Mineure (2 min) ; double mineure (4 min) si blessure / sang",
+      "summary": [
+        "Tout contact du bâton au-dessus de la hauteur des épaules sur un adversaire = 2 min (4 min si coupure ou blessure visible).",
+        "Exception du suivi de lancer (follow-through) : aucune pénalité si le bâton touche le visage lors du mouvement naturel d'un tir ou d'une passe.",
+        "Les arbitres peuvent revoir à la vidéo toute double mineure pour vérifier si le bâton appartenait bien à l'adversaire."
+      ],
+      "details": [
+        {
+          "heading": "Responsabilité du bâton",
+          "text": "Chaque joueur est responsable de son bâton en tout temps, même si le contact est accidentel ou si un adversaire soulève son bâton. Seul le suivi naturel d'un lancer ou d'une passe (et le mouvement d'élan arrière sur une mise au jeu dans certains cas précis) exonère le joueur."
+        },
+        {
+          "heading": "Révision vidéo d'une double mineure (Règle 60.3)",
+          "text": "Lorsque les officiels décernent 4 minutes pour bâton élevé, ils ont le droit de consulter la reprise vidéo pour confirmer que le contact ne provenait pas du propre bâton de la victime, d'un coéquipier, de la rondelle ou d'un suivi de lancer. Ils peuvent annuler ou maintenir le 4 minutes, mais ne peuvent pas réduire un 4 minutes à un 2 minutes si le bâton fautif est confirmé."
+        }
+      ]
+    },
+    {
+      "id": "rule-61",
+      "number": "61",
+      "category": "minor-stick",
+      "titleFr": "Coup de bâton",
+      "titleEn": "Slashing",
+      "aliases": ["slashing", "coup de baton", "baton brise", "gants", "poignets"],
+      "penalty": "Mineure (2 min) ; majeure (5 min) + expulsion si blessure ou geste violent",
+      "summary": [
+        "Frapper avec force le corps, les gants ou le bâton d'un adversaire.",
+        "Briser le bâton de l'adversaire par un coup de bâton ou le lui faire tomber des mains entraîne quasi automatiquement 2 minutes."
+      ],
+      "details": [
+        {
+          "heading": "Coup sur les mains et les bâtons",
+          "text": "Tout coup donné aux mains ou aux poignets du porteur de la rondelle est strictement pénalisé. Un simple tapotement léger sur la palette pour contester la rondelle reste légal tant qu'il ne brise pas le bâton ni ne gêne les mains."
+        }
+      ]
+    },
+    {
+      "id": "rule-59",
+      "number": "59",
+      "category": "minor-stick",
+      "titleFr": "Double-échec",
+      "titleEn": "Cross-checking",
+      "aliases": ["cross checking", "cross-check", "double echec", "devant le filet"],
+      "penalty": "Mineure (2 min) ; majeure (5 min) + expulsion si violence ou blessure",
+      "summary": [
+        "Frapper un adversaire avec le manche du bâton tenu à deux mains, sans aucune partie du bâton sur la glace.",
+        "Particulièrement surveillé devant le filet et le long des bandes."
+      ],
+      "details": [
+        {
+          "heading": "Poussée vs Double-échec",
+          "text": "Un défenseur peut utiliser son corps ou une pression continue des bras pour déplacer un attaquant devant le gardien, mais un coup sec d'extension des bras avec le manche dans le dos, les côtes ou le cou constitue un double-échec punissable."
+        }
+      ]
+    },
+    {
+      "id": "rule-58-62",
+      "number": "58 / 62",
+      "category": "minor-stick",
+      "titleFr": "Darder et Piquer du bout du bâton",
+      "titleEn": "Spearing & Butt-ending",
+      "aliases": ["spearing", "darder", "butt ending", "piquer", "bout du baton"],
+      "penalty": "Double mineure (4 min) si tentative ; majeure (5 min) + expulsion dès qu'il y a contact",
+      "summary": [
+        "Darder (Spearing) : frapper un adversaire avec la pointe de la palette.",
+        "Piquer (Butt-ending) : frapper avec l'extrémité supérieure du manche du bâton.",
+        "Tout contact effectif entraîne automatiquement une majeure de 5 minutes et une inconduite de partie."
+      ],
+      "details": [
+        {
+          "heading": "Sanction sévère",
+          "text": "Ces deux gestes font partie des rares infractions de bâton où la simple tentative (sans contact) vaut déjà une double mineure de 4 minutes, et tout contact vaut au minimum une majeure de 5 minutes + expulsion (ou pénalité de match)."
+        }
+      ]
+    },
+    {
+      "id": "rule-64",
+      "number": "64",
+      "category": "minor-stick",
+      "titleFr": "Plongeon / Embellissement",
+      "titleEn": "Diving / Embellishment",
+      "aliases": ["diving", "embellishment", "plongeon", "simulation", "embellissement"],
+      "penalty": "Mineure (2 min), souvent coïncidente avec la faute adverse + amendes progressives",
+      "summary": [
+        "Sanctionne un joueur qui simule une faute inexistante (plongeon) ou exagère une faute réelle (embellissement) pour soutirer une punition.",
+        "Lorsque l'embellissement accompagne une vraie faute adverse, les deux joueurs reçoivent 2 minutes (jeu à 4 contre 4)."
+      ],
+      "details": [
+        {
+          "heading": "Système d'amendes cumulatives",
+          "text": "La LNH tient un registre sur la saison : avertissement à la 1re infraction, puis amendes croissantes à partir de la 2e (2 000 $, 3 000 $, etc.) ; à partir de la 5e infraction d'un même club, l'entraîneur est également mis à l'amende."
+        }
+      ]
+    },
+    {
+      "id": "rule-75",
+      "number": "75",
+      "category": "minor-stick",
+      "titleFr": "Conduite antisportive",
+      "titleEn": "Unsportsmanlike Conduct",
+      "aliases": ["unsportsmanlike", "antisportive", "banc", "bande", "sitting on boards", "contestation arbitre"],
+      "penalty": "Mineure (2 min) ou inconduite (10 min)",
+      "summary": [
+        "Couvre les propos abusifs envers les officiels, l'arrosage délibéré du gardien (snow shower), le lancer d'équipement ou les provocations après le sifflet.",
+        "S'asseoir sur la bande au banc des joueurs : un avertissement est donné aux deux équipes, puis mineure de banc à la récidive (Règle 75.3)."
+      ],
+      "details": [
+        {
+          "heading": "Gestes spécifiques sanctionnés",
+          "text": "Agiter la main ou le bâton devant le visage du gardien pour lui cacher la vue (règle Sean Avery), frapper la bande ou la glace de frustration pour contester un appel, projeter la rondelle au loin après le sifflet ou quitter le banc pour argumenter."
+        }
+      ]
+    },
+    {
+      "id": "rule-41",
+      "number": "41",
+      "category": "physical-major",
+      "titleFr": "Donner de la bande",
+      "titleEn": "Boarding",
+      "aliases": ["boarding", "bande", "projeter dans la bande", "rampe"],
+      "penalty": "Mineure (2 min) ou majeure (5 min) + expulsion",
+      "summary": [
+        "Projeter violemment ou dangereusement un adversaire sans défense contre la bande.",
+        "Le degré de violence de l'impact et la vulnérabilité de la victime déterminent si la faute est mineure ou majeure."
+      ],
+      "details": [
+        {
+          "heading": "Responsabilité de l'attaquant et de la victime",
+          "text": "L'arbitre évalue si le joueur plaqué s'est volontairement mis en position vulnérable (ex. en se tournant dos au jeu à la toute dernière fraction de seconde) avant le contact. En cas de blessure au visage ou à la tête lors d'une majeure, l'inconduite de partie est automatique."
+        }
+      ]
+    },
+    {
+      "id": "rule-42",
+      "number": "42",
+      "category": "physical-major",
+      "titleFr": "Assaut",
+      "titleEn": "Charging",
+      "aliases": ["charging", "assaut", "sauter", "elance", "enjambées"],
+      "penalty": "Mineure (2 min) ou majeure (5 min) + expulsion",
+      "summary": [
+        "Effectuer une mise en échec violente en parcourant une longue distance pour prendre de la vitesse ou en quittant la glace (saut) avant l'impact.",
+        "S'applique aussi à toute mise en échec volontaire sur un gardien."
+      ],
+      "details": [
+        {
+          "heading": "Critères clés",
+          "text": "Il n'y a pas de nombre fixe de coups de patin dans le règlement : l'arbitre juge si le joueur continue d'accélérer jusqu'à l'impact plutôt que de glisser, ou s'il propulse son corps vers le haut en décollant ses deux patins avant le contact."
+        }
+      ]
+    },
+    {
+      "id": "rule-43",
+      "number": "43",
+      "category": "physical-major",
+      "titleFr": "Mise en échec par derrière",
+      "titleEn": "Checking from Behind",
+      "aliases": ["checking from behind", "par derriere", "numeros", "dos"],
+      "penalty": "Majeure (5 min) + inconduite de partie (ou pénalité de match)",
+      "summary": [
+        "Frapper un adversaire dans le dos alors qu'il n'est pas en mesure de se protéger ou de voir le coup venir.",
+        "Il n'existe PAS de pénalité mineure pour cette infraction : si l'arbitre appelle une mise en échec par derrière, c'est automatiquement 5 min + expulsion."
+      ],
+      "details": [
+        {
+          "heading": "Différence avec Donner de la bande",
+          "text": "Lorsqu'un contact dans le dos est jugé moins violent ou que le joueur plaqué s'est retourné juste avant le coup, les arbitres utilisent plutôt la règle 41 (Donner de la bande, 2 min) car la règle 43 impose obligatoirement une majeure et une expulsion."
+        }
+      ]
+    },
+    {
+      "id": "rule-45",
+      "number": "45",
+      "category": "physical-major",
+      "titleFr": "Coup de coude",
+      "titleEn": "Elbowing",
+      "aliases": ["elbowing", "coude", "coup de coude"],
+      "penalty": "Mineure (2 min) ou majeure (5 min) + expulsion",
+      "summary": [
+        "Utiliser son coude étendu pour frapper un adversaire, en particulier à la tête ou au visage."
+      ],
+      "details": [
+        {
+          "heading": "Application",
+          "text": "Une mise en échec légale se fait le coude replié contre le corps. Étendre le coude pour rattraper un joueur qui esquive ou viser le haut du corps entraîne 2 minutes, ou 5 minutes + inconduite de partie s'il y a blessure."
+        }
+      ]
+    },
+    {
+      "id": "rule-46",
+      "number": "46",
+      "category": "physical-major",
+      "titleFr": "Bagarre (et Instigateur)",
+      "titleEn": "Fighting & Instigator",
+      "aliases": ["fighting", "bagarre", "combat", "instigateur", "instigator", "agresseur", "3e homme"],
+      "penalty": "Majeure (5 min) chacun ; Instigateur = 2 + 5 + 10 min",
+      "summary": [
+        "Deux joueurs qui jettent les gants reçoivent 5 minutes chacun (pénalités coïncidentes : le jeu reste à 5 contre 5).",
+        "Instigateur (déclencher un combat contre un adversaire réticent) : 2 min mineure + 5 min majeure + 10 min inconduite.",
+        "Retirer son propre casque volontairement avant une bagarre ajoute 2 minutes pour conduite antisportive."
+      ],
+      "details": [
+        {
+          "heading": "Agresseur et 3e homme",
+          "text": "Continuer de frapper un adversaire sans défense ou au sol entraîne une pénalité d'agresseur (inconduite de partie). Être le premier à intervenir comme 3e homme dans une bagarre déjà engagée entraîne une expulsion automatique."
+        },
+        {
+          "heading": "Instigateur dans les 5 dernières minutes",
+          "text": "Déclencher une bagarre comme instigateur dans les 5 dernières minutes du temps réglementaire (ou en prolongation) entraîne automatiquement une inconduite de partie, une suspension d'un match pour le joueur et une amende de 10 000 $ pour l'entraîneur (sauf annulation par la LNH)."
+        }
+      ]
+    },
+    {
+      "id": "rule-48",
+      "number": "48",
+      "category": "physical-major",
+      "titleFr": "Mise en échec illégale à la tête",
+      "titleEn": "Illegal Check to the Head",
+      "aliases": ["check to the head", "coup a la tete", "headshot", "point de contact principal"],
+      "penalty": "Mineure (2 min) ou pénalité de match (5 min + expulsion)",
+      "summary": [
+        "Coup dont la tête est le point de contact principal ET où ce contact à la tête était évitable.",
+        "Note particulière : cette règle prévoit soit 2 min, soit une pénalité de match (pas de majeure simple sans pénalité de match)."
+      ],
+      "details": [
+        {
+          "heading": "Critères d'évitabilité",
+          "text": "La LNH vérifie trois éléments : 1) le joueur a-t-il tenté de frapper à travers le corps (full body check) plutôt que d'isoler la tête ? 2) la victime s'est-elle exposée en penchant fortement la tête juste avant l'impact ? 3) le plaqueur a-t-il modifié sa trajectoire pour viser la tête ? Même si la tête est touchée en premier dans un contact inévitable à travers le corps, la mise en échec peut être jugée légale."
+        }
+      ]
+    },
+    {
+      "id": "rule-50",
+      "number": "50",
+      "category": "physical-major",
+      "titleFr": "Coup de genou",
+      "titleEn": "Kneeing",
+      "aliases": ["kneeing", "genou", "genou contre genou", "coup de genou"],
+      "penalty": "Mineure (2 min) ou majeure (5 min) + expulsion",
+      "summary": [
+        "Sortir son genou pour initier le contact contre la jambe ou le genou d'un adversaire.",
+        "Très souvent appelé lorsqu'un défenseur tente de rattraper un attaquant qui le contourne."
+      ],
+      "details": [
+        {
+          "heading": "Gravité",
+          "text": "Si le contact genou contre genou est jugé téméraire ou cause une blessure, les arbitres imposent une majeure de 5 minutes accompagnée d'une inconduite de partie (sujette à révision vidéo)."
+        }
+      ]
+    },
+    {
+      "id": "rule-51",
+      "number": "51",
+      "category": "physical-major",
+      "titleFr": "Rudesse",
+      "titleEn": "Roughing",
+      "aliases": ["roughing", "rudesse", "coups de poing", "melee", "arracher le casque"],
+      "penalty": "Mineure (2 min) ou double mineure (4 min)",
+      "summary": [
+        "Coups de poing avec les gants, bousculades excessives après le sifflet ou arracher volontairement le casque d'un adversaire.",
+        "Un joueur qui initie une altercation alors que l'adversaire ne réplique pas peut recevoir une double mineure (4 min)."
+      ],
+      "details": [
+        {
+          "heading": "Règle du casque arraché",
+          "text": "Enlever intentionnellement le casque d'un adversaire lors d'une mêlée ou d'une bataille le long de la bande vaut automatiquement 2 minutes pour rudesse (et oblige en plus la victime à remettre son casque ou quitter la glace)."
+        }
+      ]
+    },
+    {
+      "id": "rule-52-44",
+      "number": "52 / 44",
+      "category": "physical-major",
+      "titleFr": "Balayage (Slew-footing) et Couper les jambes (Clipping)",
+      "titleEn": "Slew-footing & Clipping",
+      "aliases": ["slew foot", "slew-footing", "balayage", "clipping", "couper les jambes", "hip check"],
+      "penalty": "Slew-footing : pénalité de match (5 min + expulsion) ; Clipping : mineure ou majeure",
+      "summary": [
+        "Balayage (Règle 52) : faucher les patins par derrière tout en poussant le haut du corps vers l'arrière ; sanctionné par une pénalité de match.",
+        "Couper les jambes (Règle 44) : se baisser pour frapper un adversaire au niveau ou sous les genoux (les mises en échec de la hanche légales se font aux hanches/cuisses)."
+      ],
+      "details": [
+        {
+          "heading": "Pourquoi le slew-footing est souvent appelé « faire trébucher »",
+          "text": "Comme la règle 52 n'offre que la pénalité de match (expulsion), les arbitres appellent parfois une mineure pour avoir fait trébucher (Règle 57) lorsqu'il manque la poussée simultanée du haut du corps, laissant ensuite la sécurité des joueurs (DoPS) réviser la séquence."
+        }
+      ]
+    },
+    {
+      "id": "rule-27",
+      "number": "27",
+      "category": "goalies",
+      "titleFr": "Pénalités de gardien et règle du trapèze",
+      "titleEn": "Goalkeeper's Penalties & Trapezoid",
+      "aliases": ["trapeze", "trapezoid", "zone restreinte", "gardien penalite", "restricted area", "ligne rouge gardien"],
+      "penalty": "Mineure (2 min) purgée par un patineur sur la glace",
+      "summary": [
+        "Un gardien ne peut jamais toucher la rondelle derrière la ligne des buts à l'extérieur du trapèze (2 min pour avoir retardé le match).",
+        "Le gardien ne purge jamais ses pénalités mineures ou majeures : un coéquipier qui était sur la glace la purge à sa place.",
+        "Un gardien ne peut pas participer au jeu de l'autre côté de la ligne rouge centrale (2 min)."
+      ],
+      "details": [
+        {
+          "heading": "Précision sur le trapèze (Règle 27.8)",
+          "text": "La position de la RONDELLE (et non celle des patins du gardien) détermine l'infraction : un gardien peut avoir un patin hors du trapèze tant que la rondelle qu'il joue est sur la ligne ou à l'intérieur du trapèze, ou devant la ligne des buts."
+        },
+        {
+          "heading": "Expulsion d'un gardien",
+          "text": "Si un gardien reçoit une inconduite de partie ou une pénalité de match, il est expulsé et doit être remplacé par le gardien auxiliaire ; un patineur purge la pénalité de temps associée."
+        }
+      ]
+    },
+    {
+      "id": "rule-67",
+      "number": "67",
+      "category": "goalies",
+      "titleFr": "Immobilisation de la rondelle par le gardien",
+      "titleEn": "Handling / Freezing the Puck",
+      "aliases": ["geler la rondelle", "freeze", "hors de son enceinte", "gardien gele"],
+      "penalty": "Mineure (2 min) si gel illégal hors de la zone protégée",
+      "summary": [
+        "Dans son enceinte (ou lors d'un arrêt sur un tir menaçant), le gardien peut geler la rondelle pour obtenir un arrêt de jeu.",
+        "S'il quitte son enceinte pour récupérer une rondelle libre sans pression immédiate et la gèle, il reçoit 2 minutes pour avoir retardé le match."
+      ],
+      "details": [
+        {
+          "heading": "Zone permise et pression adverse",
+          "text": "Si le gardien sort de sa zone bleue pour bloquer une rondelle alors qu'un attaquant le presse directement (et qu'il n'a pas le temps de la dégager), l'arbitre siffle simplement l'arrêt de jeu. En revanche, s'il tombe sur la rondelle derrière la ligne des buts ou loin de son filet sans menace réelle, la pénalité s'applique."
+        }
+      ]
+    },
+    {
+      "id": "rule-9-6",
+      "number": "9.6",
+      "category": "goalies",
+      "titleFr": "Casque du gardien (ou d'un patineur) perdu",
+      "titleEn": "Helmets & Goalkeeper Mask",
+      "aliases": ["casque", "masque", "helmet", "mask dislodged", "gardien masque"],
+      "penalty": "Arrêt immédiat (gardien) ; mineure (2 min) si un patineur continue de jouer sans casque",
+      "summary": [
+        "Gardien : l'arbitre siffle immédiatement si le masque tombe, SAUF si l'adversaire dispose d'une chance imminente de marquer (l'arbitre attend la fin du tir).",
+        "Patineur : s'il perd son casque pendant le jeu, il doit immédiatement le remettre ou se diriger directement au banc, sous peine de 2 min."
+      ],
+      "details": [
+        {
+          "heading": "Exception pour le patineur sans casque",
+          "text": "Un patineur qui perd son casque peut achever un jeu immédiat (ex. dégager une rondelle dans ses patins) mais ne peut pas patiner pour participer à une nouvelle séquence. Si le gardien retire volontairement son propre masque pour provoquer un arrêt de jeu, il reçoit 2 minutes (ou un tir de pénalité dans les 2 dernières minutes)."
+        }
+      ]
+    },
+    {
+      "id": "rule-8-5",
+      "number": "5 / 8",
+      "category": "goalies",
+      "titleFr": "Gardien blessé, protocole de commotion et EBUG",
+      "titleEn": "Injured Goalkeeper, Concussion Protocol & EBUG",
+      "aliases": ["ebug", "gardien urgence", "commotion", "concussion spotter", "echauffement"],
+      "penalty": "Aucune",
+      "summary": [
+        "Si un gardien est retiré obligatoirement par l'observateur des commotions de la LNH, le gardien remplaçant dispose d'une courte période d'échauffement.",
+        "Si les deux gardiens d'une équipe sont incapables de jouer, elle fait appel au gardien d'urgence (EBUG) présent à l'aréna."
+      ],
+      "details": [
+        {
+          "heading": "Remplacement sur blessure standard vs commotion",
+          "text": "Lors d'un changement de gardien en cours de match (stratégique ou blessure ordinaire), le gardien qui entre n'a pas droit à un échauffement sur la glace, sauf lorsqu'il remplace un gardien retiré obligatoirement par le protocole des commotions cérébrales (règle ajustée pour la sécurité des gardiens)."
+        }
+      ]
+    },
+    {
+      "id": "rule-84-ot",
+      "number": "84.1 – 84.3",
+      "category": "ot-shootout",
+      "titleFr": "Prolongation en saison régulière (3 contre 3)",
+      "titleEn": "Regular Season Overtime (3-on-3)",
+      "aliases": ["prolongation", "overtime", "3 contre 3", "3v3", "4 contre 3", "gardien retire prolongation"],
+      "penalty": "Perte du point de prolongation si but accordé dans un filet désert (hors pénalité différée)",
+      "summary": [
+        "Période de 5 minutes à 3 contre 3 en mort subite (changement de côté par rapport à la 3e période).",
+        "Une pénalité en 3v3 fait passer le jeu à 4 contre 3 (jamais 3 contre 2) ; à la fin de la pénalité, on joue à 4 contre 4 jusqu'au prochain arrêt de jeu.",
+        "Si une équipe retire volontairement son gardien en prolongation (hors pénalité différée) et encaisse un but dans le filet désert, elle perd son point garanti."
+      ],
+      "details": [
+        {
+          "heading": "Gestion des pénalités à 3 contre 3",
+          "text": "Comme une équipe ne peut jamais descendre sous 3 patineurs, l'équipe en avantage numérique ajoute un 4e patineur (4 contre 3 ; ou 5 contre 3 s'il y a deux pénalités). Lorsque le joueur pénalisé revient sur la glace, les équipes évoluent à 4 contre 4 (ou 5 contre 4 / 5 contre 5) jusqu'au premier arrêt de jeu, moment où l'on revient au 3 contre 3."
+        },
+        {
+          "heading": "Retrait du gardien en prolongation (Règle 84.2)",
+          "text": "Une équipe peut tenter le tout pour le tout en retirant son gardien pour jouer à 4 contre 3, mais si l'adversaire marque dans le filet désert, l'équipe fautive perd le point habituellement accordé pour avoir atteint la prolongation (cela ne s'applique pas si le gardien a été retiré sur une pénalité différée)."
+        }
+      ]
+    },
+    {
+      "id": "rule-84-so",
+      "number": "84.4",
+      "category": "ot-shootout",
+      "titleFr": "Fusillade (Tirs de barrage)",
+      "titleEn": "Shootout",
+      "aliases": ["fusillade", "shootout", "tirs de barrage", "spin-o-rama", "mort subite"],
+      "penalty": "Aucune",
+      "summary": [
+        "Déclenchée si l'égalité persiste après les 5 minutes de prolongation en saison régulière.",
+        "3 tireurs par équipe, puis rondes de mort subite 1 contre 1 ; tous les patineurs admissibles doivent tirer avant qu'un joueur puisse revenir.",
+        "La rondelle doit avancer continuellement vers le but et le spin-o-rama est interdit."
+      ],
+      "details": [
+        {
+          "heading": "Ordre des tireurs et exclusions",
+          "text": "L'équipe à domicile choisit si elle tire en premier ou en second. Tout joueur encore au banc des punitions à la fin de la prolongation (ou expulsé) est inadmissible à la fusillade."
+        },
+        {
+          "heading": "Impact sur les statistiques individuelles",
+          "text": "Les buts inscrits en fusillade ne comptent pas dans les totaux de buts ou de points des joueurs, ni dans les buts alloués des gardiens. Un blanchissage n'est toutefois accordé au gardien que si le score était de 0-0 après la prolongation, même s'il perd en fusillade."
+        }
+      ]
+    },
+    {
+      "id": "rule-84-po",
+      "number": "84.5",
+      "category": "ot-shootout",
+      "titleFr": "Prolongation en séries éliminatoires",
+      "titleEn": "Playoff Overtime",
+      "aliases": ["series", "playoffs", "mort subite", "20 minutes", "5 contre 5"],
+      "penalty": "Aucune fusillade",
+      "summary": [
+        "Aucune fusillade en séries : périodes successives de 20 minutes à 5 contre 5 en mort subite jusqu'au but gagnant.",
+        "Entracte de 15 minutes avec resurfaçage de la glace entre chaque période de prolongation."
+      ],
+      "details": [
+        {
+          "heading": "Pénalités et pauses publicitaires",
+          "text": "Il n'y a pas de pauses publicitaires télévisées en prolongation des séries (uniquement un bref nettoyage de la neige autour des filets après le premier arrêt suivant 10:00). Toutes les pénalités non purgées en fin de période se poursuivent normalement au début de la période suivante."
+        }
+      ]
+    }
+  ]
+}

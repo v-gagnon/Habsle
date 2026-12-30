@@ -1,0 +1,43 @@
+{
+  "divisionOrder": ["Atlantique", "Métropolitaine", "Centrale", "Pacifique"],
+  "divisionNamesFr": {
+    "Atlantic": "Atlantique",
+    "Metropolitan": "Métropolitaine",
+    "Central": "Centrale",
+    "Pacific": "Pacifique"
+  },
+  "teams": {
+    "ANA": { "shortName": "Ducks", "fullName": "Ducks d'Anaheim", "division": "Pacifique", "conference": "Ouest" },
+    "BOS": { "shortName": "Bruins", "fullName": "Bruins de Boston", "division": "Atlantique", "conference": "Est" },
+    "BUF": { "shortName": "Sabres", "fullName": "Sabres de Buffalo", "division": "Atlantique", "conference": "Est" },
+    "CAR": { "shortName": "Hurricanes", "fullName": "Hurricanes de la Caroline", "division": "Métropolitaine", "conference": "Est" },
+    "CBJ": { "shortName": "Blue Jackets", "fullName": "Blue Jackets de Columbus", "division": "Métropolitaine", "conference": "Est" },
+    "CGY": { "shortName": "Flames", "fullName": "Flames de Calgary", "division": "Pacifique", "conference": "Ouest" },
+    "CHI": { "shortName": "Blackhawks", "fullName": "Blackhawks de Chicago", "division": "Centrale", "conference": "Ouest" },
+    "COL": { "shortName": "Avalanche", "fullName": "Avalanche du Colorado", "division": "Centrale", "conference": "Ouest" },
+    "DAL": { "shortName": "Stars", "fullName": "Stars de Dallas", "division": "Centrale", "conference": "Ouest" },
+    "DET": { "shortName": "Red Wings", "fullName": "Red Wings de Détroit", "division": "Atlantique", "conference": "Est" },
+    "EDM": { "shortName": "Oilers", "fullName": "Oilers d'Edmonton", "division": "Pacifique", "conference": "Ouest" },
+    "FLA": { "shortName": "Panthers", "fullName": "Panthers de la Floride", "division": "Atlantique", "conference": "Est" },
+    "LAK": { "shortName": "Kings", "fullName": "Kings de Los Angeles", "division": "Pacifique", "conference": "Ouest" },
+    "MIN": { "shortName": "Wild", "fullName": "Wild du Minnesota", "division": "Centrale", "conference": "Ouest" },
+    "MTL": { "shortName": "Canadiens", "fullName": "Canadiens de Montréal", "division": "Atlantique", "conference": "Est" },
+    "NJD": { "shortName": "Devils", "fullName": "Devils du New Jersey", "division": "Métropolitaine", "conference": "Est" },
+    "NSH": { "shortName": "Predators", "fullName": "Predators de Nashville", "division": "Centrale", "conference": "Ouest" },
+    "NYI": { "shortName": "Islanders", "fullName": "Islanders de New York", "division": "Métropolitaine", "conference": "Est" },
+    "NYR": { "shortName": "Rangers", "fullName": "Rangers de New York", "division": "Métropolitaine", "conference": "Est" },
+    "OTT": { "shortName": "Sénateurs", "fullName": "Sénateurs d'Ottawa", "division": "Atlantique", "conference": "Est" },
+    "PHI": { "shortName": "Flyers", "fullName": "Flyers de Philadelphie", "division": "Métropolitaine", "conference": "Est" },
+    "PIT": { "shortName": "Penguins", "fullName": "Penguins de Pittsburgh", "division": "Métropolitaine", "conference": "Est" },
+    "SEA": { "shortName": "Kraken", "fullName": "Kraken de Seattle", "division": "Pacifique", "conference": "Ouest" },
+    "SJS": { "shortName": "Sharks", "fullName": "Sharks de San José", "division": "Pacifique", "conference": "Ouest" },
+    "STL": { "shortName": "Blues", "fullName": "Blues de Saint-Louis", "division": "Centrale", "conference": "Ouest" },
+    "TBL": { "shortName": "Lightning", "fullName": "Lightning de Tampa Bay", "division": "Atlantique", "conference": "Est" },
+    "TOR": { "shortName": "Maple Leafs", "fullName": "Maple Leafs de Toronto", "division": "Atlantique", "conference": "Est" },
+    "UTA": { "shortName": "Mammoth", "fullName": "Mammoth de l'Utah", "division": "Centrale", "conference": "Ouest" },
+    "VAN": { "shortName": "Canucks", "fullName": "Canucks de Vancouver", "division": "Pacifique", "conference": "Ouest" },
+    "VGK": { "shortName": "Golden Knights", "fullName": "Golden Knights de Vegas", "division": "Pacifique", "conference": "Ouest" },
+    "WPG": { "shortName": "Jets", "fullName": "Jets de Winnipeg", "division": "Centrale", "conference": "Ouest" },
+    "WSH": { "shortName": "Capitals", "fullName": "Capitals de Washington", "division": "Métropolitaine", "conference": "Est" }
+  }
+}

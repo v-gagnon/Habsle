@@ -1,4 +1,10 @@
-// Générateur pseudo-aléatoire déterministe pour les défis quotidiens
+// État global, records, préférences, générateurs de colonnes et défis quotidiens
+
+function normalizeStr(str) {
+  return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+// --- GÉNÉRATEUR PSEUDO-ALÉATOIRE DÉTERMINISTE & COLONNES ---
 function createSeededRNG(seedStr) {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < seedStr.length; i++) {
@@ -38,6 +44,13 @@ function generateExpertColumns(rng = Math.random) {
   return sortColumnsInCanonicalOrder([...keptBase, ...pickedStats]);
 }
 
+function buildColumnsForVariant(variant) {
+  if (variant === "remix") return generateRemixedColumns();
+  if (variant === "expert") return generateExpertColumns();
+  if (variant === "image") return [];
+  return [...CLASSIC_COLUMNS];
+}
+
 function pickRandomPlayablePlayer(excludeId = null) {
   const pool = getPlayablePlayers();
   if (pool.length <= 1 || excludeId === null) {
@@ -47,7 +60,10 @@ function pickRandomPlayablePlayer(excludeId = null) {
   return filtered[Math.floor(Math.random() * filtered.length)];
 }
 
-// --- PALIERS DU MODE SURVIE ---
+// --- PALIERS DU MODE SURVIE & FORMATAGE CHRONO ---
+const INITIAL_BLUR_PX = 17.5;
+const IMAGE_MAX_ATTEMPTS = 6;
+
 function getSurvivalMaxAttempts(variant, roundNumber) {
   const r = Math.max(1, roundNumber);
 
@@ -163,7 +179,7 @@ function updateRecordIfBetter(mode, variant, value) {
   return false;
 }
 
-// Préférences de la Partie Personnalisée
+// --- PRÉFÉRENCES PARTIE PERSONNALISÉE ---
 let customSelectedColumns = [...CLASSIC_COLUMNS];
 let customShowArrows = true;
 
@@ -194,11 +210,13 @@ function saveCustomPrefs() {
 
 loadCustomPrefs();
 
-let practiceImageRounds = 6;
-let pendingImageRounds = 6;
+let practiceImageRounds = IMAGE_MAX_ATTEMPTS;
+let pendingImageRounds = IMAGE_MAX_ATTEMPTS;
 
-let currentView = "menu"; // "menu" | "daily" | "dailyRemix" | "dailyExpert" | "dailyImage" | "practice" | "custom" | "study" | "survival" | "speedrun"
-let activeGameMode = "daily"; // "daily" | "dailyRemix" | "dailyExpert" | "dailyImage" | "practice" | "custom" | "survival" | "speedrun"
+// --- ÉTAT DE NAVIGATION ET SESSIONS ---
+let currentView = "menu";          // "menu" | "daily" | "dailyRemix" | "dailyExpert" | "dailyImage" | "practice" | "custom" | "study" | "survival" | "speedrun"
+let currentStudySection = "roster"; // "roster" | "games" | "standings" | "rules"
+let activeGameMode = "daily";
 
 const sessions = {
   daily: {
@@ -242,7 +260,7 @@ const sessions = {
     guesses: [],
     gameOver: false,
     endReason: null,
-    variant: "classic", // "classic" | "remix" | "expert" | "image"
+    variant: "classic",
     hideArrows: false,
     columns: [...CLASSIC_COLUMNS]
   },
@@ -260,7 +278,7 @@ const sessions = {
     guesses: [],
     gameOver: false,
     endReason: null,
-    variant: "classic", // "classic" | "remix" | "expert" | "image"
+    variant: "classic",
     hideArrows: false,
     columns: [...CLASSIC_COLUMNS],
     roundNumber: 1,
@@ -276,7 +294,7 @@ const sessions = {
     guesses: [],
     gameOver: false,
     endReason: null,
-    variant: "classic", // "classic" | "remix" | "expert" | "image"
+    variant: "classic",
     hideArrows: false,
     columns: [...CLASSIC_COLUMNS],
     roundNumber: 1,
@@ -304,7 +322,7 @@ function isChallengeMode(modeKey) {
 }
 
 function isImageSession(session) {
-  return session && session.variant === "image";
+  return Boolean(session && session.variant === "image");
 }
 
 function isExpertSession(session) {
@@ -328,6 +346,20 @@ function hasExtendedClose(session) {
   return false;
 }
 
+function getMaxAttempts(session) {
+  if (session === sessions.survival) {
+    return session.maxAttempts || getSurvivalMaxAttempts(session.variant, session.roundNumber || 1);
+  }
+  if (isImageSession(session)) {
+    if (session === sessions.practice) {
+      return session.imageMaxAttempts || practiceImageRounds || IMAGE_MAX_ATTEMPTS;
+    }
+    return IMAGE_MAX_ATTEMPTS;
+  }
+  return MAX_ATTEMPTS;
+}
+
+// --- DÉFIS QUOTIDIENS & COMPTE À REBOURS ---
 function getTodayKey() {
   const now = new Date();
   const y = now.getFullYear();
@@ -420,6 +452,26 @@ function saveDailySession(modeKey) {
   localStorage.setItem(storageKey, JSON.stringify(payload));
 }
 
+function restoreDailyProgress(modeKey, todayKey) {
+  const session = sessions[modeKey];
+  try {
+    const raw = localStorage.getItem(getStorageKeyForDailyMode(modeKey));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.dateKey === todayKey) {
+        session.guesses = Array.isArray(parsed.guesses) ? parsed.guesses : [];
+        session.gameOver = Boolean(parsed.gameOver);
+        session.endReason = parsed.endReason || null;
+        return;
+      }
+    }
+  } catch (e) {}
+
+  session.guesses = [];
+  session.gameOver = false;
+  session.endReason = null;
+}
+
 function loadDailySession() {
   const todayKey = getTodayKey();
   sessions.daily.dateKey = todayKey;
@@ -427,23 +479,7 @@ function loadDailySession() {
   sessions.daily.variant = "classic";
   sessions.daily.hideArrows = false;
   sessions.daily.columns = [...CLASSIC_COLUMNS];
-
-  try {
-    const raw = localStorage.getItem(DAILY_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.dateKey === todayKey) {
-        sessions.daily.guesses = Array.isArray(parsed.guesses) ? parsed.guesses : [];
-        sessions.daily.gameOver = Boolean(parsed.gameOver);
-        sessions.daily.endReason = parsed.endReason || null;
-        return;
-      }
-    }
-  } catch (e) {}
-
-  sessions.daily.guesses = [];
-  sessions.daily.gameOver = false;
-  sessions.daily.endReason = null;
+  restoreDailyProgress("daily", todayKey);
 }
 
 function loadDailyRemixSession() {
@@ -454,23 +490,7 @@ function loadDailyRemixSession() {
   sessions.dailyRemix.variant = "remix";
   sessions.dailyRemix.hideArrows = false;
   sessions.dailyRemix.columns = setup.columns;
-
-  try {
-    const raw = localStorage.getItem(DAILY_REMIX_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.dateKey === todayKey) {
-        sessions.dailyRemix.guesses = Array.isArray(parsed.guesses) ? parsed.guesses : [];
-        sessions.dailyRemix.gameOver = Boolean(parsed.gameOver);
-        sessions.dailyRemix.endReason = parsed.endReason || null;
-        return;
-      }
-    }
-  } catch (e) {}
-
-  sessions.dailyRemix.guesses = [];
-  sessions.dailyRemix.gameOver = false;
-  sessions.dailyRemix.endReason = null;
+  restoreDailyProgress("dailyRemix", todayKey);
 }
 
 function loadDailyExpertSession() {
@@ -481,23 +501,7 @@ function loadDailyExpertSession() {
   sessions.dailyExpert.variant = "expert";
   sessions.dailyExpert.hideArrows = true;
   sessions.dailyExpert.columns = setup.columns;
-
-  try {
-    const raw = localStorage.getItem(DAILY_EXPERT_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.dateKey === todayKey) {
-        sessions.dailyExpert.guesses = Array.isArray(parsed.guesses) ? parsed.guesses : [];
-        sessions.dailyExpert.gameOver = Boolean(parsed.gameOver);
-        sessions.dailyExpert.endReason = parsed.endReason || null;
-        return;
-      }
-    }
-  } catch (e) {}
-
-  sessions.dailyExpert.guesses = [];
-  sessions.dailyExpert.gameOver = false;
-  sessions.dailyExpert.endReason = null;
+  restoreDailyProgress("dailyExpert", todayKey);
 }
 
 function loadDailyImageSession() {
@@ -507,21 +511,24 @@ function loadDailyImageSession() {
   sessions.dailyImage.variant = "image";
   sessions.dailyImage.hideArrows = true;
   sessions.dailyImage.columns = [];
-
-  try {
-    const raw = localStorage.getItem(DAILY_IMAGE_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.dateKey === todayKey) {
-        sessions.dailyImage.guesses = Array.isArray(parsed.guesses) ? parsed.guesses : [];
-        sessions.dailyImage.gameOver = Boolean(parsed.gameOver);
-        sessions.dailyImage.endReason = parsed.endReason || null;
-        return;
-      }
-    }
-  } catch (e) {}
-
-  sessions.dailyImage.guesses = [];
-  sessions.dailyImage.gameOver = false;
-  sessions.dailyImage.endReason = null;
+  restoreDailyProgress("dailyImage", todayKey);
 }
+
+function updateDailyCountdown() {
+  const dailyCountdownEl = document.getElementById("daily-countdown");
+  if (!dailyCountdownEl) return;
+
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const diffMs = Math.max(0, midnight - now);
+
+  const hours = String(Math.floor(diffMs / 3600000)).padStart(2, "0");
+  const minutes = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, "0");
+  const seconds = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, "0");
+
+  dailyCountdownEl.textContent = `${hours}:${minutes}:${seconds}`;
+}
+
+setInterval(updateDailyCountdown, 1000);
+updateDailyCountdown();

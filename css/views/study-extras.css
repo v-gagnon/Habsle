@@ -1,0 +1,631 @@
+/* État vide / chargement commun aux sous-vues Étude */
+.study-empty-state {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.accordion-caret {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   1. MATCHS PRÉCÉDENTS (ACCORDÉONS)
+   ========================================================= */
+.games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.game-accordion {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.game-accordion.open {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.game-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-left: 4px solid var(--wrong-gray);
+  color: var(--text-main);
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.game-accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.game-accordion.result-win .game-accordion-trigger {
+  border-left-color: var(--exact-green);
+}
+
+.game-accordion.result-otl .game-accordion-trigger {
+  border-left-color: var(--close-yellow);
+}
+
+.game-accordion.result-loss .game-accordion-trigger {
+  border-left-color: var(--rouge-ch);
+}
+
+.game-accordion.open .accordion-caret {
+  transform: rotate(180deg);
+  color: var(--text-main);
+}
+
+.game-summary-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  min-width: 0;
+}
+
+.game-date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 68px;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-matchup {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.game-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.game-result-badge {
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 0.24rem 0.65rem;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.game-result-badge.win {
+  background: rgba(31, 139, 76, 0.24);
+  color: #86efac;
+  border: 1px solid rgba(31, 139, 76, 0.55);
+}
+
+.game-result-badge.otl {
+  background: rgba(200, 138, 20, 0.24);
+  color: #fde68a;
+  border: 1px solid rgba(200, 138, 20, 0.55);
+}
+
+.game-result-badge.loss {
+  background: rgba(175, 30, 45, 0.24);
+  color: #ffadb6;
+  border: 1px solid rgba(175, 30, 45, 0.55);
+}
+
+.game-accordion-body {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(12, 17, 32, 0.58);
+  padding: 1rem 1.2rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.game-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.game-period-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.game-period-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.game-goal-row {
+  display: grid;
+  grid-template-columns: 48px 46px 1fr;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.86rem;
+}
+
+.game-goal-row.is-mtl {
+  background: rgba(175, 30, 45, 0.14);
+  border: 1px solid rgba(175, 30, 45, 0.28);
+}
+
+.goal-time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-team-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.goal-team-tag.is-mtl {
+  background: var(--rouge-ch);
+  color: #fff;
+}
+
+.goal-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  line-height: 1.35;
+}
+
+.goal-scorer {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.goal-assists {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+.goal-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: rgba(59, 76, 202, 0.28);
+  color: #c4ceff;
+  border: 1px solid rgba(92, 112, 242, 0.45);
+}
+
+.game-stars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+}
+
+.game-star-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.game-star-card.is-mtl {
+  border-color: rgba(175, 30, 45, 0.45);
+  background: rgba(175, 30, 45, 0.12);
+}
+
+.star-rank {
+  font-size: 0.78rem;
+  color: #fbbf24;
+  letter-spacing: 1px;
+}
+
+.star-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.star-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   2. CLASSEMENTS LNH
+   ========================================================= */
+.standings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.standings-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.standings-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.4rem 0.55rem 0.55rem;
+}
+
+.standings-table {
+  width: 100%;
+  min-width: 590px;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.standings-table thead th.col-team {
+  text-align: left;
+  padding-left: 0.75rem;
+}
+
+.standings-table tbody td {
+  padding: 0.55rem 0.5rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.025);
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  vertical-align: middle;
+}
+
+.standings-table tbody td:first-child {
+  border-left: 2px solid transparent;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 42px;
+}
+
+.standings-table tbody td:last-child {
+  border-right: 2px solid transparent;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Contours du portrait des séries (sans légende) */
+.standings-table tbody tr.playoff-division td {
+  border-top-color: rgba(34, 160, 90, 0.7);
+  border-bottom-color: rgba(34, 160, 90, 0.7);
+  background: rgba(34, 160, 90, 0.09);
+}
+
+.standings-table tbody tr.playoff-division td:first-child {
+  border-left-color: var(--playoff-division);
+  color: #86efac;
+}
+
+.standings-table tbody tr.playoff-division td:last-child {
+  border-right-color: rgba(34, 160, 90, 0.7);
+}
+
+.standings-table tbody tr.playoff-wildcard td {
+  border-top-color: rgba(224, 145, 27, 0.75);
+  border-bottom-color: rgba(224, 145, 27, 0.75);
+  background: rgba(224, 145, 27, 0.09);
+}
+
+.standings-table tbody tr.playoff-wildcard td:first-child {
+  border-left-color: var(--playoff-wildcard);
+  color: #fde68a;
+}
+
+.standings-table tbody tr.playoff-wildcard td:last-child {
+  border-right-color: rgba(224, 145, 27, 0.75);
+}
+
+/* Mise en évidence discrète des Canadiens */
+.standings-table tbody tr.is-mtl td {
+  background: rgba(175, 30, 45, 0.18);
+}
+
+.standings-table tbody tr.is-mtl .standings-team-name {
+  color: #fff;
+  font-weight: 800;
+}
+
+.standings-team-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  padding-left: 0.25rem;
+}
+
+.standings-team-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.standings-team-name {
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.standings-pts-cell {
+  font-weight: 800;
+  color: #fff;
+}
+
+.diff-pos {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.diff-neg {
+  color: #ff9aa5;
+  font-weight: 700;
+}
+
+.diff-zero {
+  color: var(--text-muted);
+}
+
+.streak-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+  min-width: 38px;
+}
+
+.streak-pill.win {
+  background: rgba(31, 139, 76, 0.22);
+  color: #86efac;
+}
+
+.streak-pill.loss {
+  background: rgba(175, 30, 45, 0.22);
+  color: #ffadb6;
+}
+
+.streak-pill.otl {
+  background: rgba(200, 138, 20, 0.22);
+  color: #fde68a;
+}
+
+/* =========================================================
+   3. RÈGLES DE LA LNH (RECHERCHE BILINGUE & ACCORDÉONS)
+   ========================================================= */
+.rules-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.rules-filter-chip {
+  background: var(--card-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rules-filter-chip:hover {
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.rules-filter-chip.active {
+  background: var(--rouge-ch);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rule-accordion {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rule-accordion.open {
+  border-color: rgba(175, 30, 45, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.rule-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.rule-accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rule-accordion.open .accordion-caret {
+  transform: rotate(180deg);
+  color: #ff9aa5;
+}
+
+.rule-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.rule-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.rule-num-badge {
+  background: rgba(175, 30, 45, 0.24);
+  color: #ffadb6;
+  border: 1px solid rgba(175, 30, 45, 0.5);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.rule-title-fr {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rule-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.rule-penalty-line {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.rule-penalty-line strong {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.rule-accordion-body {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(12, 17, 32, 0.58);
+  padding: 1rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rule-summary-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--rouge-ch);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+}
+
+.rule-summary-title {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #ff9aa5;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.rule-summary-list {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.rule-details-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.rule-detail-block h4 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 0.25rem;
+}
+
+.rule-detail-block p {
+  font-size: 0.86rem;
+  color: #c2cde6;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  .game-accordion-trigger {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .game-goal-row {
+    grid-template-columns: 42px 42px 1fr;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+  }
+}
