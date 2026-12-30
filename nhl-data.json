@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T10:55:55Z",
+    "updatedAt": "2026-12-30T15:18:55Z",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -2506,18 +2506,18 @@
       ],
       "id": 8483424
     },
-    "mike matheson": {
-      "name": "Mike Matheson",
+    "lane hutson": {
+      "name": "Lane Hutson",
       "unit": "Paire 1",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
+        "SN 1"
       ],
-      "number": 8,
-      "id": 8476875
+      "number": 48,
+      "id": 8483457
     },
     "noah dobson": {
       "name": "Noah Dobson",
@@ -2533,31 +2533,31 @@
       "number": 8,
       "id": 8480865
     },
-    "lane hutson": {
-      "name": "Lane Hutson",
+    "mike matheson": {
+      "name": "Mike Matheson",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "IN 1"
       ],
-      "number": 48,
-      "id": 8483457
+      "number": 8,
+      "id": 8476875
     },
-    "adam engstrom": {
-      "name": "Adam Engstrom",
+    "alexandre carrier": {
+      "name": "Alexandre Carrier",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "Aucune"
+        "IN 1"
       ],
-      "number": 42,
-      "id": 8483686
+      "number": 45,
+      "id": 8478851
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
@@ -2572,31 +2572,18 @@
       "number": 72,
       "id": 8482964
     },
-    "alexandre carrier": {
-      "name": "Alexandre Carrier",
+    "adam engstrom": {
+      "name": "Adam Engstrom",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "IN 1"
-      ],
-      "number": 45,
-      "id": 8478851
-    },
-    "jakub dobes": {
-      "name": "Jakub Dobes",
-      "unit": "Gardien",
-      "pos": null,
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
         "Aucune"
       ],
-      "number": 75,
-      "id": 8482487
+      "number": 42,
+      "id": 8483686
     },
     "jacob fowler": {
       "name": "Jacob Fowler",
@@ -2610,6 +2597,19 @@
       ],
       "number": 32,
       "id": 8484170
+    },
+    "jakub dobes": {
+      "name": "Jakub Dobes",
+      "unit": "Gardien",
+      "pos": null,
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "Aucune"
+      ],
+      "number": 75,
+      "id": 8482487
     },
     "ivan demidov": {
       "name": "Ivan Demidov",
