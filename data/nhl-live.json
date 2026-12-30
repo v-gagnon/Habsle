@@ -1,6 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T19:28:48Z",
+    "updatedAt": "2026-12-30T21:29:34Z",
+    "mode": "lines",
     "services": {
       "nhlRoster": {
         "ok": true,
