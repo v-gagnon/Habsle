@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T15:51:38Z",
+    "updatedAt": "2026-12-30T02:05:44Z",
     "services": {
       "nhlRoster": {
         "ok": true,
-        "count": 24,
-        "detail": "Opérationnel (24 joueurs reçus)"
+        "count": 26,
+        "detail": "Opérationnel (26 joueurs reçus)"
       },
       "nhlStats": {
         "ok": true,
@@ -404,6 +404,31 @@
           "default": "Saint-Martin-d'Hères"
         },
         "birthCountry": "FRA"
+      },
+      {
+        "id": 8484403,
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8484403.png",
+        "firstName": {
+          "default": "Florian"
+        },
+        "lastName": {
+          "default": "Xhekaj"
+        },
+        "sweaterNumber": 63,
+        "positionCode": "L",
+        "shootsCatches": "L",
+        "heightInInches": 75,
+        "weightInPounds": 195,
+        "heightInCentimeters": 191,
+        "weightInKilograms": 88,
+        "birthDate": "2004-06-27",
+        "birthCity": {
+          "default": "Hamilton"
+        },
+        "birthCountry": "CAN",
+        "birthStateProvince": {
+          "default": "ON"
+        }
       }
     ],
     "defensemen": [
@@ -457,6 +482,28 @@
         "birthStateProvince": {
           "default": "PE"
         }
+      },
+      {
+        "id": 8483686,
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483686.png",
+        "firstName": {
+          "default": "Adam"
+        },
+        "lastName": {
+          "default": "Engstrom"
+        },
+        "sweaterNumber": 42,
+        "positionCode": "D",
+        "shootsCatches": "L",
+        "heightInInches": 74,
+        "weightInPounds": 193,
+        "heightInCentimeters": 188,
+        "weightInKilograms": 88,
+        "birthDate": "2003-11-17",
+        "birthCity": {
+          "default": "Jarna"
+        },
+        "birthCountry": "SWE"
       },
       {
         "id": 8482087,
@@ -2421,8 +2468,8 @@
       "number": 17,
       "id": 8476981
     },
-    "brett berard": {
-      "name": "Brett Berard",
+    "florian xhekaj": {
+      "name": "Florian Xhekaj",
       "unit": "Trio 4",
       "pos": "AG",
       "injured": false,
@@ -2431,8 +2478,8 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 65,
-      "id": 8482132
+      "number": 63,
+      "id": 8484403
     },
     "phillip danault": {
       "name": "Phillip Danault",
@@ -2499,8 +2546,8 @@
       "number": 48,
       "id": 8483457
     },
-    "david reinbacher": {
-      "name": "David Reinbacher",
+    "adam engstrom": {
+      "name": "Adam Engstrom",
       "unit": "Paire 2",
       "pos": "D",
       "injured": false,
@@ -2509,8 +2556,8 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 64,
-      "id": 8484220
+      "number": 42,
+      "id": 8483686
     },
     "arber xhekaj": {
       "name": "Arber Xhekaj",
