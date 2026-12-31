@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T09:00:04Z",
-    "mode": "full",
+    "updatedAt": "2026-12-31T18:48:01Z",
+    "mode": "lines",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -2747,23 +2747,10 @@
       "number": 76,
       "id": 8482737
     },
-    "alexandre texier": {
-      "name": "Alexandre Texier",
-      "unit": "Trio 2",
-      "pos": "AG",
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "SN 2"
-      ],
-      "number": 85,
-      "id": 8480074
-    },
     "alex newhook": {
       "name": "Alex Newhook",
       "unit": "Trio 2",
-      "pos": "C",
+      "pos": "AG",
       "injured": false,
       "scratched": false,
       "outStatus": null,
@@ -2773,6 +2760,19 @@
       ],
       "number": 15,
       "id": 8481618
+    },
+    "phillip danault": {
+      "name": "Phillip Danault",
+      "unit": "Trio 2",
+      "pos": "C",
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "IN 1"
+      ],
+      "number": 24,
+      "id": 8476479
     },
     "oliver kapanen": {
       "name": "Oliver Kapanen",
@@ -2838,23 +2838,10 @@
       "number": 63,
       "id": 8484403
     },
-    "phillip danault": {
-      "name": "Phillip Danault",
-      "unit": "Trio 4",
-      "pos": "C",
-      "injured": false,
-      "scratched": false,
-      "outStatus": null,
-      "specialTeams": [
-        "IN 1"
-      ],
-      "number": 24,
-      "id": 8476479
-    },
     "owen beck": {
       "name": "Owen Beck",
       "unit": "Trio 4",
-      "pos": "AD",
+      "pos": "C",
       "injured": false,
       "scratched": false,
       "outStatus": null,
@@ -2862,6 +2849,19 @@
         "Aucune"
       ],
       "id": 8483424
+    },
+    "brett berard": {
+      "name": "Brett Berard",
+      "unit": "Trio 4",
+      "pos": "AD",
+      "injured": false,
+      "scratched": false,
+      "outStatus": null,
+      "specialTeams": [
+        "SN 2"
+      ],
+      "number": 65,
+      "id": 8482132
     },
     "lane hutson": {
       "name": "Lane Hutson",
@@ -2929,8 +2929,8 @@
       "number": 72,
       "id": 8482964
     },
-    "adam engstrom": {
-      "name": "Adam Engstrom",
+    "david reinbacher": {
+      "name": "David Reinbacher",
       "unit": "Paire 3",
       "pos": "D",
       "injured": false,
@@ -2939,8 +2939,8 @@
       "specialTeams": [
         "Aucune"
       ],
-      "number": 42,
-      "id": 8483686
+      "number": 64,
+      "id": 8484220
     },
     "jacob fowler": {
       "name": "Jacob Fowler",
