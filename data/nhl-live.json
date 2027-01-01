@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T00:00:06Z",
-    "mode": "stats",
+    "updatedAt": "2027-01-01T09:00:04Z",
+    "mode": "full",
     "services": {
       "nhlRoster": {
         "ok": true,
@@ -41,7 +41,7 @@
       "nhlSchedule": {
         "ok": true,
         "count": 42,
-        "detail": "Opérationnel (42 matchs, 1 téléchargés)"
+        "detail": "Opérationnel (42 matchs, 0 téléchargés)"
       }
     }
   },
@@ -2755,7 +2755,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 2",
+        "SN 1",
         "IN 2"
       ],
       "number": 15,
@@ -2794,7 +2794,7 @@
       "scratched": false,
       "outStatus": null,
       "specialTeams": [
-        "SN 1"
+        "SN 2"
       ],
       "number": 22,
       "id": 8475184
@@ -3148,13 +3148,13 @@
       "divisionSeq": 2,
       "wildcardSeq": 0,
       "leagueSeq": 8,
-      "gp": 38,
+      "gp": 39,
       "w": 23,
-      "l": 10,
+      "l": 11,
       "otl": 5,
       "pts": 51,
-      "goalDiff": 38,
-      "streakCode": "W",
+      "goalDiff": 37,
+      "streakCode": "L",
       "streakCount": 1
     },
     {
@@ -3192,13 +3192,30 @@
       "streakCount": 1
     },
     {
-      "abbrev": "STL",
-      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "abbrev": "UTA",
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
       "division": "Central",
       "conference": "Western",
       "divisionSeq": 4,
       "wildcardSeq": 1,
       "leagueSeq": 11,
+      "gp": 42,
+      "w": 22,
+      "l": 15,
+      "otl": 5,
+      "pts": 49,
+      "goalDiff": -6,
+      "streakCode": "W",
+      "streakCount": 2
+    },
+    {
+      "abbrev": "STL",
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "division": "Central",
+      "conference": "Western",
+      "divisionSeq": 5,
+      "wildcardSeq": 2,
+      "leagueSeq": 12,
       "gp": 42,
       "w": 22,
       "l": 16,
@@ -3213,43 +3230,43 @@
       "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
       "division": "Central",
       "conference": "Western",
-      "divisionSeq": 5,
-      "wildcardSeq": 2,
-      "leagueSeq": 12,
-      "gp": 38,
-      "w": 22,
-      "l": 13,
-      "otl": 3,
-      "pts": 47,
-      "goalDiff": 12,
-      "streakCode": "L",
-      "streakCount": 1
-    },
-    {
-      "abbrev": "UTA",
-      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
-      "division": "Central",
-      "conference": "Western",
       "divisionSeq": 6,
       "wildcardSeq": 3,
       "leagueSeq": 13,
-      "gp": 41,
-      "w": 21,
-      "l": 15,
-      "otl": 5,
+      "gp": 39,
+      "w": 22,
+      "l": 14,
+      "otl": 3,
       "pts": 47,
-      "goalDiff": -7,
+      "goalDiff": 11,
+      "streakCode": "L",
+      "streakCount": 2
+    },
+    {
+      "abbrev": "NYR",
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "division": "Metropolitan",
+      "conference": "Eastern",
+      "divisionSeq": 3,
+      "wildcardSeq": 0,
+      "leagueSeq": 14,
+      "gp": 41,
+      "w": 22,
+      "l": 16,
+      "otl": 3,
+      "pts": 47,
+      "goalDiff": -9,
       "streakCode": "W",
-      "streakCount": 1
+      "streakCount": 4
     },
     {
       "abbrev": "WSH",
       "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
       "division": "Metropolitan",
       "conference": "Eastern",
-      "divisionSeq": 3,
-      "wildcardSeq": 0,
-      "leagueSeq": 14,
+      "divisionSeq": 4,
+      "wildcardSeq": 1,
+      "leagueSeq": 15,
       "gp": 38,
       "w": 23,
       "l": 15,
@@ -3265,8 +3282,8 @@
       "division": "Atlantic",
       "conference": "Eastern",
       "divisionSeq": 4,
-      "wildcardSeq": 1,
-      "leagueSeq": 15,
+      "wildcardSeq": 2,
+      "leagueSeq": 16,
       "gp": 40,
       "w": 20,
       "l": 14,
@@ -3282,8 +3299,8 @@
       "division": "Atlantic",
       "conference": "Eastern",
       "divisionSeq": 5,
-      "wildcardSeq": 2,
-      "leagueSeq": 16,
+      "wildcardSeq": 3,
+      "leagueSeq": 17,
       "gp": 41,
       "w": 20,
       "l": 15,
@@ -3292,23 +3309,6 @@
       "goalDiff": -7,
       "streakCode": "L",
       "streakCount": 1
-    },
-    {
-      "abbrev": "NYR",
-      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
-      "division": "Metropolitan",
-      "conference": "Eastern",
-      "divisionSeq": 4,
-      "wildcardSeq": 3,
-      "leagueSeq": 17,
-      "gp": 40,
-      "w": 21,
-      "l": 16,
-      "otl": 3,
-      "pts": 45,
-      "goalDiff": -10,
-      "streakCode": "W",
-      "streakCount": 3
     },
     {
       "abbrev": "NYI",
@@ -3335,14 +3335,14 @@
       "divisionSeq": 7,
       "wildcardSeq": 4,
       "leagueSeq": 19,
-      "gp": 41,
+      "gp": 42,
       "w": 20,
-      "l": 16,
+      "l": 17,
       "otl": 5,
       "pts": 45,
-      "goalDiff": -6,
+      "goalDiff": -9,
       "streakCode": "L",
-      "streakCount": 1
+      "streakCount": 2
     },
     {
       "abbrev": "SJS",
@@ -3447,13 +3447,30 @@
       "streakCount": 1
     },
     {
+      "abbrev": "CGY",
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "division": "Pacific",
+      "conference": "Western",
+      "divisionSeq": 7,
+      "wildcardSeq": 8,
+      "leagueSeq": 26,
+      "gp": 41,
+      "w": 17,
+      "l": 20,
+      "otl": 4,
+      "pts": 38,
+      "goalDiff": -36,
+      "streakCode": "W",
+      "streakCount": 3
+    },
+    {
       "abbrev": "PHI",
       "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
       "division": "Metropolitan",
       "conference": "Eastern",
       "divisionSeq": 7,
       "wildcardSeq": 7,
-      "leagueSeq": 26,
+      "leagueSeq": 27,
       "gp": 41,
       "w": 15,
       "l": 19,
@@ -3461,23 +3478,6 @@
       "pts": 37,
       "goalDiff": -19,
       "streakCode": "L",
-      "streakCount": 2
-    },
-    {
-      "abbrev": "CGY",
-      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
-      "division": "Pacific",
-      "conference": "Western",
-      "divisionSeq": 7,
-      "wildcardSeq": 8,
-      "leagueSeq": 27,
-      "gp": 40,
-      "w": 16,
-      "l": 20,
-      "otl": 4,
-      "pts": 36,
-      "goalDiff": -39,
-      "streakCode": "W",
       "streakCount": 2
     },
     {
